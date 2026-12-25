@@ -12,14 +12,21 @@ android {
         applicationId = "com.dayarc.journal"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
     }
     buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}"; excludes += "**/*.knm"; excludes += "nonJvmMain/**"; excludes += "commonMain/**"; excludes += "**/default/**"; pickFirsts += "META-INF/**" } }
+}
+// Room generates DayarcDb_Impl / EntryDao_Impl / FavouriteDao_Impl.
+// Generate them as Kotlin so they are compiled by kotlinc. Never disable
+// the javac tasks to work around sandbox limits: that shipped APKs without
+// those classes and the app crashed on launch opening the database.
+ksp {
+    arg("room.generateKotlin", "true")
 }
 configurations.configureEach {
     exclude(group = "androidx.datastore", module = "datastore-core-jvm")
