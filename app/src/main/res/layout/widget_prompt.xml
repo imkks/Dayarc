@@ -4,7 +4,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@drawable/widget_bg_paper"
-    android:padding="18dp">
+    android:padding="20dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:gravity="center_vertical">
         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
@@ -15,7 +15,7 @@
     </LinearLayout>
     <TextView android:id="@+id/widget_prompt_text"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:layout_marginTop="10dp" android:gravity="center_vertical"
+        android:layout_marginTop="12dp" android:gravity="center_vertical"
         android:text="What is within my control today?"
         android:textColor="@color/dayarc_ink" android:textSize="20sp"
         android:lineSpacingMultiplier="1.2" android:fontFamily="serif" />

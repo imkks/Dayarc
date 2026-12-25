@@ -128,7 +128,7 @@ fun WeeklyReviewScreen(
                 }
                 Text(
                     "WEEKLY REVIEW",
-                    fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 2.sp,
+                    fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp,
                     color = Muted, textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
                 )
@@ -138,7 +138,7 @@ fun WeeklyReviewScreen(
             Spacer(Modifier.height(16.dp))
             Text(
                 state.headline,
-                fontFamily = serifFamily, fontSize = 40.sp, lineHeight = 46.sp, color = Ink,
+                fontFamily = serifFamily, fontSize = 40.sp, lineHeight = 44.sp, color = Ink,
             )
             Spacer(Modifier.height(8.dp))
             Text(
@@ -148,15 +148,15 @@ fun WeeklyReviewScreen(
             Spacer(Modifier.height(24.dp))
 
             WeekArcCard(state, serifFamily, sansFamily)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             MoodArcCard(state, serifFamily, sansFamily)
-            Spacer(Modifier.height(26.dp))
+            Spacer(Modifier.height(24.dp))
 
             Text("Top themes", fontFamily = sansFamily, fontSize = 16.sp, color = Muted)
             Spacer(Modifier.height(12.dp))
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 state.topThemes.forEach { theme ->
                     Row(
@@ -168,7 +168,7 @@ fun WeeklyReviewScreen(
                             .semantics {
                                 contentDescription = "${theme.label}, ${theme.count} times"
                             }
-                            .padding(horizontal = 18.dp, vertical = 12.dp),
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(theme.label, fontFamily = sansFamily, fontSize = 16.sp, color = Ink)
@@ -181,9 +181,9 @@ fun WeeklyReviewScreen(
                 }
             }
 
-            Spacer(Modifier.height(26.dp))
+            Spacer(Modifier.height(24.dp))
             QuotePoster(state, serifFamily, sansFamily)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             NextSeriesCard(state, onStartNextSeries, serifFamily, sansFamily)
             Spacer(Modifier.height(24.dp))
 
@@ -202,7 +202,7 @@ fun WeeklyReviewScreen(
                     fontFamily = sansFamily, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
                 )
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             TextButton(
                 onClick = onNotNow,
                 modifier = Modifier
@@ -223,7 +223,7 @@ private fun ReviewCard(content: @Composable () -> Unit) {
             .clip(RoundedCornerShape(20.dp))
             .background(CardWhite)
             .border(1.dp, Hairline, RoundedCornerShape(20.dp))
-            .padding(22.dp),
+            .padding(24.dp),
     ) { content() }
 }
 
@@ -240,7 +240,7 @@ private fun WeekArcCard(
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(84.dp)
+                    .height(80.dp)
                     .semantics {
                         contentDescription =
                             "${state.daysJournaled} of 7 days journaled this week"
@@ -253,7 +253,7 @@ private fun WeekArcCard(
                     color = Hairline, startAngle = 180f, sweepAngle = 180f,
                     useCenter = false, topLeft = topLeft, size = arcSize,
                     style = Stroke(
-                        width = 2.5.dp.toPx(), cap = StrokeCap.Round,
+                        width = 2.4.dp.toPx(), cap = StrokeCap.Round,
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 10f)),
                     ),
                 )
@@ -262,7 +262,7 @@ private fun WeekArcCard(
                 drawArc(
                     color = Clay, startAngle = 180f, sweepAngle = 180f * fraction,
                     useCenter = false, topLeft = topLeft, size = arcSize,
-                    style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
+                    style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round),
                 )
                 // Sun dot at the end of the completed arc.
                 val angle = Math.toRadians(180.0 + 180.0 * fraction)
@@ -270,21 +270,21 @@ private fun WeekArcCard(
                     (arcSize.width / 2f * kotlin.math.cos(angle)).toFloat()
                 val cy = topLeft.y + arcSize.height / 2f +
                     (arcSize.height / 2f * kotlin.math.sin(angle)).toFloat()
-                drawCircle(Clay, radius = 5.dp.toPx(), center = Offset(cx, cy))
+                drawCircle(Clay, radius = 4.dp.toPx(), center = Offset(cx, cy))
             }
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     state.daysJournaled.toString(),
                     fontFamily = serifFamily, fontSize = 56.sp, color = Ink,
                 )
-                Spacer(Modifier.size(10.dp))
+                Spacer(Modifier.size(12.dp))
                 Text(
                     "of 7 days journaled",
                     fontFamily = sansFamily, fontSize = 18.sp, color = Muted,
                     modifier = Modifier.padding(bottom = 12.dp),
                 )
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -312,11 +312,11 @@ private fun WeekArcCard(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
                             modifier = Modifier
-                                .size(18.dp)
+                                .size(16.dp)
                                 .clip(CircleShape)
                                 .background(
                                     when (dayState) {
-                                        ReviewDayState.Journaled -> Clay
+                                        ReviewDayState.Journaled -> Ink
                                         ReviewDayState.Calm -> Sage
                                         ReviewDayState.Missed -> Color(0xFFF3EDE2)
                                     },
@@ -368,7 +368,7 @@ private fun MoodArcCard(
                 )
                 Text("Mon – Sun", fontFamily = sansFamily, fontSize = 15.sp, color = Muted)
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(
                     modifier = Modifier.height(96.dp),
@@ -377,7 +377,7 @@ private fun MoodArcCard(
                     Text("Light", fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                     Text(stringResource(R.string.mood_heavy), fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                 }
-                Spacer(Modifier.size(14.dp))
+                Spacer(Modifier.size(16.dp))
                 Canvas(
                     modifier = Modifier
                         .weight(1f)
@@ -412,14 +412,14 @@ private fun MoodArcCard(
                                 Sage,
                                 point(i, state.moodArc[i]),
                                 point(i + 1, state.moodArc[i + 1]),
-                                strokeWidth = 2.5.dp.toPx(), cap = StrokeCap.Round,
+                                strokeWidth = 2.4.dp.toPx(), cap = StrokeCap.Round,
                             )
                         }
                         state.moodArc.forEachIndexed { index, value ->
                             val isLast = index == state.moodArc.lastIndex
                             drawCircle(
                                 if (isLast) Clay else Sage,
-                                radius = if (isLast) 5.dp.toPx() else 4.dp.toPx(),
+                                radius = if (isLast) 4.dp.toPx() else 4.dp.toPx(),
                                 center = point(index, value),
                             )
                         }
@@ -427,14 +427,14 @@ private fun MoodArcCard(
                 }
             }
             if (state.insight.isNotBlank()) {
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(16.dp))
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .height(1.dp)
                         .background(Hairline),
                 )
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(16.dp))
                 Text(
                     state.insight,
                     fontFamily = sansFamily, fontSize = 17.sp, color = Ink,
@@ -458,26 +458,26 @@ private fun QuotePoster(
             .semantics {
                 contentDescription = "Quote: ${state.quote} ${state.quoteAttribution}"
             }
-            .padding(26.dp),
+            .padding(24.dp),
     ) {
         Column {
             Text(
                 "“${state.quote}”",
-                fontFamily = serifFamily, fontSize = 26.sp, lineHeight = 36.sp,
+                fontFamily = serifFamily, fontSize = 24.sp, lineHeight = 36.sp,
                 color = Color(0xFFF3EFE4),
             )
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(24.dp))
             Box(
                 Modifier
                     .fillMaxWidth()
                     .height(1.dp)
                     .background(Color(0xFF71806F)),
             )
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(16.dp))
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     state.quoteAttribution.uppercase(),
-                    fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 2.sp,
+                    fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp,
                     color = Color(0xFFF3EFE4), modifier = Modifier.weight(1f),
                 )
                 Text(

@@ -33,7 +33,7 @@ import kotlin.math.sin
 
 @Composable
 fun SectionLabel(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = color)
+    Text(text, style = MaterialTheme.typography.labelMedium, color = color)
 }
 
 @Composable
@@ -44,7 +44,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
     ) {
         Text(text, style = MaterialTheme.typography.labelLarge, fontSize = 16.sp)
-        if (icon != null) { Spacer(Modifier.width(10.dp)); Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp)) }
+        if (icon != null) { Spacer(Modifier.width(12.dp)); Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp)) }
     }
 }
 
@@ -59,11 +59,11 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 fun IconLabelButton(icon: ImageVector, label: String, onClick: () -> Unit, tint: Color = MaterialTheme.colorScheme.onSurface) {
     Row(
         Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
-            .heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = 12.dp)
+            .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 12.dp)
             .semantics { contentDescription = label },
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(21.dp))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
         Text(label, style = MaterialTheme.typography.labelLarge, color = tint)
     }
@@ -95,7 +95,7 @@ fun DayArc(progress: Float, ritualFraction: Float, streak: Int, modifier: Modifi
             drawCircle(clay, radius = 11f, center = Offset(cx, cy))
             drawCircle(Color.White.copy(alpha = 0.35f), radius = 17f, center = Offset(cx, cy))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(16.dp))
         Column(horizontalAlignment = Alignment.End) {
             Text("$streak", fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 44.sp, color = ink)
             Text(if (streak == 1) "day streak" else "day streak", style = MaterialTheme.typography.bodyMedium,
@@ -108,15 +108,15 @@ fun DayArc(progress: Float, ritualFraction: Float, streak: Int, modifier: Modifi
 fun QuotePoster(quote: Quote, modifier: Modifier = Modifier, dark: Boolean = false, big: Boolean = false) {
     val bg = if (dark) PosterDark else SageDeep
     Column(
-        modifier.clip(RoundedCornerShape(20.dp)).background(bg).padding(if (big) 30.dp else 24.dp)
+        modifier.clip(RoundedCornerShape(20.dp)).background(bg).padding(if (big) 32.dp else 24.dp)
     ) {
         Canvas(Modifier.size(width = 44.dp, height = 20.dp)) {
             drawArc(Cream, 180f, 180f, false, Offset(2f, 2f), Size(size.width - 4f, size.height * 1.7f), style = Stroke(2.5f, cap = StrokeCap.Round))
             drawLine(Cream, Offset(0f, size.height - 2f), Offset(size.width, size.height - 2f), 2.5f, StrokeCap.Round)
         }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
         Text("“${quote.text}”", fontFamily = Serif, fontWeight = FontWeight.Medium,
-            fontSize = if (big) 31.sp else 23.sp, lineHeight = if (big) 40.sp else 32.sp, color = Cream)
+            fontSize = if (big) 32.sp else 24.sp, lineHeight = if (big) 40.sp else 32.sp, color = Cream)
         Spacer(Modifier.height(16.dp))
         Text(quote.displayAttribution.uppercase(), style = MaterialTheme.typography.labelMedium, color = Cream.copy(alpha = 0.75f))
     }
@@ -126,8 +126,8 @@ fun QuotePoster(quote: Quote, modifier: Modifier = Modifier, dark: Boolean = fal
 @Composable
 fun SeriesCover(index: Int, modifier: Modifier = Modifier) {
     val palettes = listOf(
-        Color(0xFFDCE5DA) to Sage, Color(0xFFF0DFCE) to Clay, Color(0xFFE4E0D2) to Color(0xFF8A6A2F),
-        Color(0xFFD8DEE4) to Color(0xFF4A5D6B), Color(0xFFEAD9D2) to ClayDark, Color(0xFFDDE3D5) to SageDeep
+        Color(0xFFDCE5DA) to Sage, Color(0xFFF0DFCE) to Clay, Color(0xFFE4E0D2) to SageDeep,
+        Color(0xFFF3EDE1) to Sage, Color(0xFFEAD9D2) to ClayDark, Color(0xFFDDE3D5) to SageDeep
     )
     val (bg, fg) = palettes[index % palettes.size]
     Canvas(modifier.clip(RoundedCornerShape(16.dp)).background(bg)) {
@@ -193,7 +193,7 @@ fun MoodFace(mood: Int, selected: Boolean, onClick: () -> Unit) {
                 drawPath(path, c, style = Stroke(3f, cap = StrokeCap.Round))
             }
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(MoodLabels[mood], style = MaterialTheme.typography.labelSmall,
             color = if (selected) clay else MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)

@@ -8,7 +8,7 @@
     <string name="widget_prompt_desc">Seu tema de diário de hoje</string>
     <string name="widget_streak_name">Sequência Dayarc</string>
     <string name="widget_streak_desc">Dias constantes, de relance</string>
-    <string name="widget_daily_stoic">ESTOICO DO DIA</string>
+    <string name="widget_daily_stoic">Estoico do dia</string>
     <string name="widget_prompt_label">Tema</string>
     <string name="widget_streak_label">Sequência</string>
 </resources>

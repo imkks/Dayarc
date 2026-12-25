@@ -422,28 +422,28 @@ private fun BottomBar(current: Route, onSelect: (Route) -> Unit) {
     Row(
         Modifier.fillMaxWidth()
             .background(if (dark) PosterDark else MaterialTheme.colorScheme.background)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         tabs.forEach { (route, icon, label) ->
             val selected = current == route
             Column(
                 Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
-                    .background(if (selected) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent)
+                    .background(when { !selected -> androidx.compose.ui.graphics.Color.Transparent; dark -> Cream.copy(alpha = 0.14f); else -> MaterialTheme.colorScheme.surfaceVariant })
                     .clickable { onSelect(route) }
-                    .heightIn(min = 56.dp).padding(vertical = 7.dp),
+                    .heightIn(min = 56.dp).padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Icon(icon, contentDescription = label, modifier = Modifier.size(23.dp),
+                Icon(icon, contentDescription = label, modifier = Modifier.size(24.dp),
                     tint = when {
-                        selected -> MaterialTheme.colorScheme.onPrimary
+                        selected -> if (dark) Cream else MaterialTheme.colorScheme.primary
                         dark -> Cream.copy(alpha = 0.75f)
                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                     })
-                Spacer(Modifier.height(3.dp))
+                Spacer(Modifier.height(4.dp))
                 Text(label, style = MaterialTheme.typography.labelSmall,
                     color = when {
-                        selected -> MaterialTheme.colorScheme.onPrimary
+                        selected -> if (dark) Cream else MaterialTheme.colorScheme.primary
                         dark -> Cream.copy(alpha = 0.75f)
                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                     })

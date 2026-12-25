@@ -57,7 +57,6 @@ private val Paper = Color(0xFFFAF6EF)
 private val Ink = Color(0xFF23201B)
 private val Muted = Color(0xFF6E675C)
 private val Clay = Color(0xFFB4552D)
-private val ClaySoft = Color(0xFFF6E3D8)
 private val Hairline = Color(0xFFE7DECF)
 private val CardWhite = Color.White
 
@@ -158,7 +157,7 @@ private fun WelcomeLanguageStep(
             fontFamily = serifFamily, fontSize = 40.sp, fontWeight = FontWeight.SemiBold,
             color = Ink,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
             "STOIC JOURNAL",
             fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 3.sp, color = Muted,
@@ -166,7 +165,7 @@ private fun WelcomeLanguageStep(
         Spacer(Modifier.height(48.dp))
         Text(
             "The still point of your day.",
-            fontFamily = serifFamily, fontSize = 32.sp, lineHeight = 38.sp,
+            fontFamily = serifFamily, fontSize = 32.sp, lineHeight = 36.sp,
             color = Ink, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(12.dp))
@@ -199,7 +198,7 @@ private fun WelcomeLanguageStep(
                             contentDescription =
                                 "${language.nativeName}${if (selected) ", selected" else ""}"
                         }
-                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -289,12 +288,12 @@ private fun GoalsStep(
         Spacer(Modifier.height(24.dp))
         Text(
             "GETTING TO KNOW YOU",
-            fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 2.sp, color = Muted,
+            fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp, color = Muted,
         )
         Spacer(Modifier.height(8.dp))
         Text(
             "What brings you here?",
-            fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 42.sp, color = Ink,
+            fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 40.sp, color = Ink,
         )
         Spacer(Modifier.height(12.dp))
         Text(
@@ -307,7 +306,7 @@ private fun GoalsStep(
         goals.chunked(2).forEach { rowGoals ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 rowGoals.forEach { goal ->
                     GoalCard(
@@ -320,12 +319,12 @@ private fun GoalsStep(
                 }
                 if (rowGoals.size == 1) Spacer(Modifier.weight(1f))
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(16.dp))
         }
 
         Spacer(Modifier.height(28.dp))
         PrimaryButton(text = "Continue", sansFamily = sansFamily, onClick = onContinue)
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         Text(
             "Your answers stay on this phone.",
             fontFamily = sansFamily, fontSize = 14.sp, color = Muted,
@@ -348,20 +347,20 @@ private fun GoalCard(
         modifier = modifier
             .heightIn(min = 128.dp)
             .clip(shape)
-            .background(if (selected) ClaySoft else CardWhite)
+            .background(if (selected) Color(0xFFF3EDE2) else CardWhite)
             .border(
                 width = if (selected) 2.dp else 1.dp,
-                color = if (selected) Clay else Hairline,
+                color = if (selected) Ink else Hairline,
                 shape = shape,
             )
             .toggleable(value = selected, role = Role.Checkbox, onValueChange = onToggle)
             .semantics {
                 contentDescription = "${goal.label}${if (selected) ", selected" else ""}"
             }
-            .padding(18.dp),
+            .padding(16.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        GoalGlyph(goal = goal, tint = if (selected) Clay else Muted)
+        GoalGlyph(goal = goal, tint = if (selected) Ink else Muted)
         Spacer(Modifier.height(28.dp))
         Text(
             goal.label,
@@ -440,7 +439,7 @@ private fun SelectionDot(selected: Boolean) {
             .size(28.dp)
             .clip(CircleShape)
             .background(if (selected) Clay else Color.Transparent)
-            .border(1.5.dp, if (selected) Clay else Hairline, CircleShape),
+            .border(1.4.dp, if (selected) Clay else Hairline, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
@@ -453,7 +452,7 @@ private fun SelectionDot(selected: Boolean) {
 @Composable
 private fun DayArcMark(modifier: Modifier = Modifier) {
     Canvas(modifier.semantics { contentDescription = "Dayarc" }) {
-        val strokeWidth = 2.5.dp.toPx()
+        val strokeWidth = 2.4.dp.toPx()
         drawArc(
             color = Clay,
             startAngle = 180f,

@@ -47,9 +47,7 @@ private val Paper = Color(0xFFFAF6EF)
 private val Ink = Color(0xFF23201B)
 private val Muted = Color(0xFF6E675C)
 private val Clay = Color(0xFFB4552D)
-private val ClaySoft = Color(0xFFF6E3D8)
 private val Sage = Color(0xFF5F7161)
-private val SageSoft = Color(0xFFDCE5DC)
 private val Hairline = Color(0xFFE7DECF)
 private val CardWhite = Color.White
 
@@ -110,7 +108,7 @@ fun StatsScreen(
             ) {
                 Text(
                     "Dayarc",
-                    fontFamily = serifFamily, fontSize = 26.sp,
+                    fontFamily = serifFamily, fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold, color = Ink,
                     modifier = Modifier.weight(1f),
                 )
@@ -127,28 +125,28 @@ fun StatsScreen(
 
             Spacer(Modifier.height(20.dp))
             Text(
-                "${state.currentStreakDays} DAYS STEADY",
-                fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 2.sp, color = Clay,
+                "${state.currentStreakDays} days steady",
+                fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp, color = Muted,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Text(
                 "Your practice",
-                fontFamily = serifFamily, fontSize = 38.sp, lineHeight = 44.sp, color = Ink,
+                fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 44.sp, color = Ink,
             )
             Spacer(Modifier.height(24.dp))
 
             NumeralsCard(state, serifFamily, sansFamily)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             MoodCard(state.moodLast14Days, serifFamily, sansFamily)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             WeeklyRhythmCard(state.weeklyRhythm, serifFamily, sansFamily)
             Spacer(Modifier.height(28.dp))
 
             Text(
                 "Badges",
-                fontFamily = serifFamily, fontSize = 26.sp, color = Ink,
+                fontFamily = serifFamily, fontSize = 24.sp, color = Ink,
             )
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             state.badges.chunked(3).forEach { rowBadges ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -164,7 +162,7 @@ fun StatsScreen(
                     }
                     repeat(3 - rowBadges.size) { Spacer(Modifier.weight(1f)) }
                 }
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(24.dp))
             }
             Spacer(Modifier.height(12.dp))
         }
@@ -179,7 +177,7 @@ private fun StatsCard(content: @Composable () -> Unit) {
             .clip(RoundedCornerShape(20.dp))
             .background(CardWhite)
             .border(1.dp, Hairline, RoundedCornerShape(20.dp))
-            .padding(22.dp),
+            .padding(24.dp),
     ) { content() }
 }
 
@@ -253,20 +251,20 @@ private fun MoodCard(mood: List<Float?>, serifFamily: FontFamily, sansFamily: Fo
     StatsCard {
         Column {
             Text("Mood, last 14 days", fontFamily = serifFamily, fontSize = 24.sp, color = Ink)
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(
-                    modifier = Modifier.height(110.dp),
+                    modifier = Modifier.height(112.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(stringResource(R.string.mood_bright), fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                     Text(stringResource(R.string.mood_heavy), fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                 }
-                Spacer(Modifier.size(14.dp))
+                Spacer(Modifier.size(16.dp))
                 Canvas(
                     modifier = Modifier
                         .weight(1f)
-                        .height(110.dp)
+                        .height(112.dp)
                         .semantics { contentDescription = summary },
                 ) {
                     if (mood.size < 2) return@Canvas
@@ -281,14 +279,14 @@ private fun MoodCard(mood: List<Float?>, serifFamily: FontFamily, sansFamily: Fo
                         } else {
                             val p = point(index, value)
                             previous?.let { prev ->
-                                drawLine(Sage, prev, p, strokeWidth = 2.5.dp.toPx(), cap = StrokeCap.Round)
+                                drawLine(Sage, prev, p, strokeWidth = 2.4.dp.toPx(), cap = StrokeCap.Round)
                             }
                             previous = p
                         }
                     }
                     mood.forEachIndexed { index, value ->
                         if (value != null) {
-                            drawCircle(Sage, radius = 3.5.dp.toPx(), center = point(index, value))
+                            drawCircle(Sage, radius = 3.4.dp.toPx(), center = point(index, value))
                         }
                     }
                 }
@@ -325,13 +323,13 @@ private fun WeeklyRhythmCard(
                     val done = rhythm.getOrNull(index) == true
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(letter, fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(12.dp))
                         Box(
                             modifier = Modifier
                                 .size(44.dp)
                                 .clip(CircleShape)
-                                .background(if (done) Clay else Color(0xFFF3EDE2))
-                                .border(1.dp, if (done) Clay else Hairline, CircleShape),
+                                .background(if (done) Ink else Color(0xFFF3EDE2))
+                                .border(1.dp, if (done) Ink else Hairline, CircleShape),
                         )
                     }
                 }
@@ -347,11 +345,7 @@ private fun BadgeItem(
     sansFamily: FontFamily,
     modifier: Modifier = Modifier,
 ) {
-    val fill = when {
-        !badge.earned -> CardWhite
-        badge.icon == BadgeIcon.EarlyRiser -> SageSoft
-        else -> ClaySoft
-    }
+    val fill = if (badge.earned) Color(0xFFF3EDE2) else CardWhite
     Column(
         modifier = modifier
             .heightIn(min = 48.dp)
@@ -366,24 +360,24 @@ private fun BadgeItem(
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(modifier = Modifier.size(84.dp), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.size(80.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
                 val radius = size.minDimension / 2f
                 drawCircle(fill, radius = radius, center = center)
                 drawCircle(
-                    color = if (badge.earned) Clay else Hairline,
+                    color = if (badge.earned) Ink else Hairline,
                     radius = radius - 1.dp.toPx(),
                     center = center,
                     style = Stroke(
-                        width = 1.5.dp.toPx(),
+                        width = 1.4.dp.toPx(),
                         pathEffect = if (badge.earned) null
                         else PathEffect.dashPathEffect(floatArrayOf(6f, 6f)),
                     ),
                 )
             }
-            BadgeGlyph(badge.icon, tint = if (badge.earned) Clay else Muted)
+            BadgeGlyph(badge.icon, tint = if (badge.earned) Ink else Muted)
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         Text(
             badge.label,
             fontFamily = sansFamily, fontSize = 15.sp, color = Ink, textAlign = TextAlign.Center,
@@ -394,7 +388,7 @@ private fun BadgeItem(
 /** Simple line glyphs; replace with the app icon family when integrating. */
 @Composable
 private fun BadgeGlyph(icon: BadgeIcon, tint: Color) {
-    Canvas(Modifier.size(34.dp)) {
+    Canvas(Modifier.size(32.dp)) {
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
         val w = size.width
         val h = size.height
@@ -449,7 +443,7 @@ private fun BadgeGlyph(icon: BadgeIcon, tint: Color) {
 
 @Composable
 private fun GearGlyph() {
-    Canvas(Modifier.size(26.dp)) {
+    Canvas(Modifier.size(24.dp)) {
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
         drawCircle(Muted, radius = size.minDimension * 0.20f, center = center, style = stroke)
         for (i in 0 until 8) {

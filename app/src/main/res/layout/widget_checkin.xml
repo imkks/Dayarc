@@ -12,20 +12,20 @@
             <TextView android:id="@+id/widget_checkin_title"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:text="Morning check-in" android:textColor="@color/dayarc_ink"
-                android:textSize="21sp" android:fontFamily="serif" />
+                android:textSize="20sp" android:fontFamily="serif" />
             <TextView android:id="@+id/widget_checkin_subtitle"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="2dp" android:text="12-day streak"
+                android:layout_marginTop="4dp" android:text="12-day streak"
                 android:textColor="@color/dayarc_muted" android:textSize="14sp" />
         </LinearLayout>
         <TextView android:id="@+id/widget_checkin_begin"
             android:layout_width="wrap_content" android:layout_height="48dp"
-            android:minWidth="88dp" android:gravity="center"
+            android:minWidth="88dp" android:gravity="center" android:paddingHorizontal="20dp"
             android:background="@drawable/widget_bg_begin"
             android:text="Begin" android:textColor="@android:color/white" android:textSize="16sp" />
     </LinearLayout>
     <ImageView android:id="@+id/widget_checkin_arc"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:layout_marginTop="6dp" android:scaleType="fitCenter"
+        android:layout_marginTop="8dp" android:scaleType="fitCenter"
         android:contentDescription="Day Arc ritual progress" />
 </LinearLayout>
