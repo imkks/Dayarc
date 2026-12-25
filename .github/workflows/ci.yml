@@ -1,27 +1,33 @@
+# Dayarc — manual-only Android CI (standard template, same as Pi Dangal).
+#
+# Runs ONLY when triggered by hand (Actions tab -> Android CI -> Run
+# workflow). No push/PR/tag triggers, by design: builds are on-demand.
+#
+# Toolchain, all pinned explicitly (no action defaults):
+#   JDK 17 (Temurin), Android SDK 36 + build-tools 36.0.0,
+#   Gradle via the committed wrapper (8.14.5; AGP 8.9.1 needs >= 8.11.1).
+# Fonts and the wrapper jar are committed in the repo, so CI fetches
+# nothing extra and regenerates nothing.
+#
+# Note: this file must be added to GitHub by the developer; the automation
+# that prepared it cannot push workflow files.
+
 name: Android CI
 
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: android-ci-${{ github.ref }}
-  cancel-in-progress: true
+  contents: read
 
 jobs:
   build:
-    name: Test & Build APK (API 35)
+    name: Unit tests, lint, debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
+      - name: Check out source
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -29,76 +35,25 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
 
-      - name: Install Android 35 Platform & Build-Tools
-        shell: bash
-        run: |
-          set +o pipefail
-          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(ls "${ANDROID_HOME}"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)"
-          fi
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
-      # Fonts are bundled binaries; fetch them if they are not in the repo yet.
-      - name: Fetch bundled fonts if missing
-        shell: bash
-        run: |
-          mkdir -p app/src/main/res/font
-          if [ ! -f app/src/main/res/font/inter.ttf ]; then
-            curl -fL "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" -o app/src/main/res/font/inter.ttf
-          fi
-          if [ ! -f app/src/main/res/font/newsreader.ttf ]; then
-            curl -fL "https://github.com/google/fonts/raw/main/ofl/newsreader/Newsreader%5Bopsz%2Cwght%5D.ttf" -o app/src/main/res/font/newsreader.ttf
-          fi
-          ls -lh app/src/main/res/font/
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Set up Android SDK 36
+        uses: android-actions/setup-android@v3
         with:
-          gradle-version: "8.9"
-
-      # Regenerate the wrapper jar if it is not committed yet.
-      - name: Generate Gradle wrapper if missing
-        shell: bash
-        run: |
-          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            gradle wrapper --gradle-version 8.9
-          fi
-          chmod +x gradlew
+          packages: "platforms;android-36 build-tools;36.0.0 platform-tools"
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --no-daemon
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Run lint
+        run: ./gradlew :app:lintDebug --stacktrace
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --stacktrace
 
-      - name: Build release APK (unsigned)
-        run: ./gradlew assembleRelease --no-daemon
-
-      - name: Rename APKs
-        shell: bash
-        run: |
-          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          cp app/build/outputs/apk/debug/app-debug.apk "Dayarc-v${VERSION}-debug.apk"
-          cp app/build/outputs/apk/release/app-release-unsigned.apk "Dayarc-v${VERSION}-release-unsigned.apk"
-          ls -lh Dayarc-*.apk
-
-      - name: Upload APK artifacts
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Dayarc-v${{ env.VERSION }}-apks
-          path: Dayarc-*.apk
+          name: dayarc-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          retention-days: 30
-
-      # Pushing a tag like v0.2.0 publishes a GitHub Release with the APKs.
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: Dayarc-*.apk
-          generate_release_notes: true
+          retention-days: 14
