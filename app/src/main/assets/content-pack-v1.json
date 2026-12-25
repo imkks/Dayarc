@@ -1,0 +1,6110 @@
+{
+  "packId": "dayarc-content-v1",
+  "language": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "note": "Dayarc clean-room content pack v1. Prompts/affirmations/questions original. Quotes public-domain Stoics; paraphrase-flagged items must be shown as 'after Author', not verbatim. Audio entries are metadata only.",
+  "taxonomy": {
+    "themes": [
+      "gratitude",
+      "courage",
+      "patience",
+      "perspective",
+      "relationships",
+      "purpose"
+    ],
+    "extensionThemes": [
+      "calm",
+      "sleep",
+      "anger",
+      "grief",
+      "focus",
+      "money",
+      "parenting",
+      "loneliness",
+      "health",
+      "work"
+    ],
+    "moods": [
+      "heavy",
+      "low",
+      "steady",
+      "light",
+      "bright"
+    ],
+    "contextTags": [
+      "anxious",
+      "tired",
+      "angry",
+      "grieving",
+      "overwhelmed",
+      "bored",
+      "proud"
+    ],
+    "difficulty": [
+      "gentle",
+      "steady",
+      "deep"
+    ],
+    "length": [
+      "spark",
+      "standard",
+      "deep-dive"
+    ],
+    "checkinSlots": [
+      "morning",
+      "midday",
+      "evening",
+      "any"
+    ],
+    "checkinFilters": [
+      "recommended",
+      "gratitude",
+      "stoicism",
+      "productivity",
+      "happiness",
+      "calm"
+    ]
+  },
+  "counts": {
+    "prompts": 180,
+    "affirmations": 60,
+    "series": 12,
+    "checkinQuestions": 60,
+    "quotes": 60,
+    "breathingPatterns": 16,
+    "meditationSounds": 12,
+    "meditationChimes": 11
+  },
+  "prompts": [
+    {
+      "id": "prompt.gratitude.001",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one ordinary thing that worked today exactly as it should.",
+      "followUp": "Who made that possible, even indirectly?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.002",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What did your body quietly do for you today without being asked?",
+      "followUp": "How could you thank it with one small act tonight?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.003",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Think of a meal, a roof, or a road you used today. What did it spare you?",
+      "followUp": "What would today have cost without it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.004",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who taught you something you still use every week?",
+      "followUp": "Have you ever told them? What would you say?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.005",
+      "theme": "gratitude",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What is one hard thing from last year that now protects or helps you?",
+      "followUp": "What did it teach you that comfort could not?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.006",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Look around the room. Choose one object with a story.",
+      "followUp": "Whose hands brought it into your life?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.007",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What small kindness did a stranger show you recently?",
+      "followUp": "How could you pass the same kindness on this week?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.008",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name three sounds from today you would miss if they vanished.",
+      "followUp": "Which one can you listen to on purpose tomorrow?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.009",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What do you have today that you once only wished for?",
+      "followUp": "When did it start feeling normal?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.010",
+      "theme": "gratitude",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Write a thank-you note you will never send.",
+      "followUp": "What changes in you after writing it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.001",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What is one honest sentence you have been avoiding saying?",
+      "followUp": "What is the smallest safe way to say it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.002",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name a task that scares you because it matters, not because it is dangerous.",
+      "followUp": "What is its first ten-minute step?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.003",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "When did you last do the right thing while your hands shook?",
+      "followUp": "What carried you through that moment?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.004",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What would you attempt this month if embarrassment cost nothing?",
+      "followUp": "What is the real cost of trying?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.005",
+      "theme": "courage",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Write down a fear. Then write what it is trying to protect.",
+      "followUp": "Is there a braver way to protect the same thing?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.006",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who needs an apology, a boundary, or a thank-you from you?",
+      "followUp": "Which one can happen in the next 24 hours?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.007",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What opinion of yours would survive if nobody applauded it?",
+      "followUp": "Why do you hold it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.008",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Recall a time you began before you felt ready.",
+      "followUp": "What did starting teach you that waiting could not?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.009",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What is one comfort you could give up for a week to grow stronger?",
+      "followUp": "What will you do with the space it frees?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.010",
+      "theme": "courage",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "If today were a training day for your character, what is the exercise?",
+      "followUp": "How will you know you completed it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.001",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What are you waiting for right now that you cannot hurry?",
+      "followUp": "What useful thing can grow in this waiting time?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.002",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Describe a delay that once annoyed you and later helped you.",
+      "followUp": "What might today's delay be protecting?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.003",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Where do you demand instant results from a slow process?",
+      "followUp": "What would steady progress look like this week?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.004",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Think of a person who tests your patience. What might their day be like?",
+      "followUp": "What response would your calmest self choose?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.005",
+      "theme": "patience",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What seed did you plant recently that has not sprouted yet?",
+      "followUp": "What does it need from you: water, light, or simply time?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.006",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "When did rushing cost you more than waiting would have?",
+      "followUp": "What signal tells you to slow down next time?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.007",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one thing in nature that cannot be rushed.",
+      "followUp": "What does its pace teach your current problem?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.008",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What conversation deserves a night of sleep before you reply?",
+      "followUp": "What will you do with the pause?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.009",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Where are you judging a whole journey by one hard day?",
+      "followUp": "What does the longer story say?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.010",
+      "theme": "patience",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Write about a skill you built slowly, almost without noticing.",
+      "followUp": "What are you building now the same way?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.001",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Split today's biggest worry into two lists: in my control, not in my control.",
+      "followUp": "Which list deserves your next hour?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.002",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "How will this problem look in ten years? In ten days?",
+      "followUp": "What size is it, honestly, today?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.003",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What story are you telling about a recent setback?",
+      "followUp": "Write the same facts as a neutral reporter would.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.004",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Whose opinion are you carrying that you never agreed to carry?",
+      "followUp": "What happens if you set it down for one day?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.005",
+      "theme": "perspective",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one thing that went wrong and one thing it revealed.",
+      "followUp": "What will you do differently because of the reveal?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.006",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Imagine a wise friend watching your week from far away.",
+      "followUp": "What would they say matters most, and least?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.007",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What do you own that quietly owns some of your attention?",
+      "followUp": "What would enough look like?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.008",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Describe your current challenge as weather, not as identity.",
+      "followUp": "What do you do while this weather passes?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.009",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What would you advise someone you love in your exact situation?",
+      "followUp": "Why is that advice harder to take yourself?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.010",
+      "theme": "perspective",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Zoom out: what is this season of life actually about?",
+      "followUp": "Does today's schedule agree with that answer?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.001",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who made your life easier this week in a way they may not notice?",
+      "followUp": "How can you make their next week easier?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.002",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Think of a recent disagreement. What was the other person protecting?",
+      "followUp": "What were you protecting?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.003",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "When did you last listen to someone without preparing your reply?",
+      "followUp": "Who deserves that quality of listening next?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.004",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one person you admire. What exactly do they do that you could copy?",
+      "followUp": "What is your first small copy?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.005",
+      "theme": "relationships",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What small repair could you make in a relationship today?",
+      "followUp": "What is stopping you, honestly?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.006",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who would you call at 2 a.m., and who would call you?",
+      "followUp": "When did you last invest in that bond?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.007",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Describe a kindness you received as a child that still echoes.",
+      "followUp": "Who could receive the same from you now?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.008",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Where do you keep score in a relationship that should be a gift?",
+      "followUp": "What changes if you stop counting?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.009",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What question could help you know a familiar person more deeply?",
+      "followUp": "When will you ask it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.010",
+      "theme": "relationships",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Write one sentence of appreciation for someone difficult.",
+      "followUp": "What does writing it loosen in you?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.001",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "If today had a title, what would you want it to be?",
+      "followUp": "What one action earns that title?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.002",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What work makes you lose track of time in a good way?",
+      "followUp": "How can this week hold more of it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.003",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Imagine yourself at eighty, looking back at this year.",
+      "followUp": "What would you beg yourself to start, stop, or savour?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.004",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What is one thing only you can do for the people around you?",
+      "followUp": "Did today get any of it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.005",
+      "theme": "purpose",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name a value you claim. Where did it show up in yesterday's choices?",
+      "followUp": "Where did it not, and why?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.006",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What would a good ordinary day look like, hour by hour?",
+      "followUp": "Which hour can you claim tomorrow?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.007",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What are you practising, whether you chose it or not?",
+      "followUp": "Is that the practice you want to master?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.008",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Write your own one-line job description for this season of life.",
+      "followUp": "What task today does not belong in it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.009",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What legacy fits in a single sentence?",
+      "followUp": "What did you do this week that belongs in that sentence?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.010",
+      "theme": "purpose",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Time is the one budget everyone spends. Where did yours go today?",
+      "followUp": "What purchase was worth it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.011",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one comfort you stopped noticing because it is always there.",
+      "followUp": "What would one day without it teach you?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.012",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "steady",
+        "light"
+      ],
+      "text": "Who prepared something for you recently, however small?",
+      "followUp": "What part of their effort was invisible?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.013",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "heavy",
+        "low"
+      ],
+      "text": "What part of your home feels most like shelter today?",
+      "followUp": "How can you care for that corner this week?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.014",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Recall a useful mistake someone forgave you for.",
+      "followUp": "What did their patience make possible?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.015",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "tired",
+        "steady"
+      ],
+      "text": "What did nature give you today without asking anything back?",
+      "followUp": "How can you return a little care?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.016",
+      "theme": "gratitude",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "anxious",
+        "steady"
+      ],
+      "text": "Name a tool, book, or song that arrived at the right time.",
+      "followUp": "Who or what brought it to you?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.017",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What ability did you use today that a younger you would envy?",
+      "followUp": "When did you first begin learning it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.018",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "low",
+        "steady"
+      ],
+      "text": "Think of a place that welcomed you when you needed it.",
+      "followUp": "What made it feel welcoming?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.019",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bright",
+        "light"
+      ],
+      "text": "What ordinary bill, repair, or duty quietly protects your future?",
+      "followUp": "Can you see it as care rather than burden?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.020",
+      "theme": "gratitude",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Who believes in you more steadily than you believe in yourself?",
+      "followUp": "What evidence do they see?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.021",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "overwhelmed",
+        "steady"
+      ],
+      "text": "Name one thing your past self arranged for your present self.",
+      "followUp": "What can present you arrange for next month?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.022",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What food, drink, or rest restored you recently?",
+      "followUp": "Did you receive it slowly enough to notice?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.023",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "grieving",
+        "low"
+      ],
+      "text": "Recall a door that closed and later looked like protection.",
+      "followUp": "What opened because it closed?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.024",
+      "theme": "gratitude",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "steady"
+      ],
+      "text": "What public thing do you use freely: a road, library, park, or light?",
+      "followUp": "Whose work keeps it ready for strangers?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.025",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Name a flaw in someone you love that also carries a gift.",
+      "followUp": "How does that change your judgement?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.026",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "angry",
+        "steady"
+      ],
+      "text": "What did you receive today before you earned anything?",
+      "followUp": "How does unearned good change the day?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.027",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "proud",
+        "bright"
+      ],
+      "text": "Think of a teacher, elder, or friend whose words still guide you.",
+      "followUp": "Which sentence returns most often?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.028",
+      "theme": "gratitude",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What is working in your life that needs no fixing today?",
+      "followUp": "Can you leave it alone and enjoy it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.029",
+      "theme": "gratitude",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bored",
+        "steady"
+      ],
+      "text": "Name one pleasure that costs little and harms no one.",
+      "followUp": "When will you make room for it again?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.gratitude.030",
+      "theme": "gratitude",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Write thanks to your body for one specific act today.",
+      "followUp": "What gentle request follows the thanks?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.011",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What truth becomes easier when you say it early and kindly?",
+      "followUp": "Who needs to hear it from you?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.012",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "steady",
+        "light"
+      ],
+      "text": "Name a small risk that could make your life larger.",
+      "followUp": "What is the safest first version of it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.013",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "heavy",
+        "low"
+      ],
+      "text": "Where are you waiting for permission you already have?",
+      "followUp": "What would acting without applause look like?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.014",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What did you once fear that now feels ordinary?",
+      "followUp": "What does that prove about the next fear?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.015",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "tired",
+        "steady"
+      ],
+      "text": "Choose one avoided message, bill, or conversation.",
+      "followUp": "What is the first line, number, or step?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.016",
+      "theme": "courage",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "anxious",
+        "steady"
+      ],
+      "text": "When is silence protecting peace, and when is it hiding fear?",
+      "followUp": "Which kind is yours today?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.017",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What would you do if being judged was guaranteed either way?",
+      "followUp": "Which judgement could you respect?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.018",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "low",
+        "steady"
+      ],
+      "text": "Name a boundary that would protect your time or energy.",
+      "followUp": "How can you state it in one calm sentence?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.019",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bright",
+        "light"
+      ],
+      "text": "What failure could teach you something success cannot?",
+      "followUp": "Why might it still be worth attempting?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.020",
+      "theme": "courage",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Recall a moment you stood alone for something right.",
+      "followUp": "What inner voice helped you stay?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.021",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "overwhelmed",
+        "steady"
+      ],
+      "text": "What part of your story are you ready to stop hiding?",
+      "followUp": "Who is a safe first witness?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.022",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Where does comfort cost more than effort would?",
+      "followUp": "What exchange are you making?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.023",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "grieving",
+        "low"
+      ],
+      "text": "Name one skill you are willing to be bad at in public.",
+      "followUp": "Who could practise beside you?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.024",
+      "theme": "courage",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "steady"
+      ],
+      "text": "What apology would free you even if it is not accepted?",
+      "followUp": "What words keep it honest and brief?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.025",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "If fear had useful information, what is it pointing to?",
+      "followUp": "What preparation answers it without obeying it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.026",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "angry",
+        "steady"
+      ],
+      "text": "What brave choice can fit inside ten minutes?",
+      "followUp": "When exactly will those minutes happen?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.027",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "proud",
+        "bright"
+      ],
+      "text": "Think of someone who changed late in life.",
+      "followUp": "What excuse does their example weaken?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.028",
+      "theme": "courage",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Where are you calling yourself lazy when you may be afraid?",
+      "followUp": "What smaller step tells the truth?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.029",
+      "theme": "courage",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bored",
+        "steady"
+      ],
+      "text": "What would integrity require if nobody ever knew?",
+      "followUp": "Can you do that part today?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.courage.030",
+      "theme": "courage",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Name the next hard thing. Shrink it until it is possible.",
+      "followUp": "What remains after the shrinking?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.011",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What result are you checking too often to help it grow?",
+      "followUp": "When will you check again, on purpose?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.012",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "steady",
+        "light"
+      ],
+      "text": "Describe a person who became trustworthy through slow consistency.",
+      "followUp": "What rhythm of yours deserves the same trust?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.013",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "heavy",
+        "low"
+      ],
+      "text": "Where can a pause prevent a problem today?",
+      "followUp": "What will you do during that pause?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.014",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What are you trying to finish before its season?",
+      "followUp": "What belongs to this season instead?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.015",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "tired",
+        "steady"
+      ],
+      "text": "Recall waiting for news that eventually arrived.",
+      "followUp": "What did the waiting reveal about your fears?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.016",
+      "theme": "patience",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "anxious",
+        "steady"
+      ],
+      "text": "Name one repair, recovery, or learning that needs repetition.",
+      "followUp": "What is today's single repetition?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.017",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who deserves a slower explanation from you?",
+      "followUp": "What might they understand with more time?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.018",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "low",
+        "steady"
+      ],
+      "text": "What urge becomes weaker when you wait ten minutes?",
+      "followUp": "How can you make those minutes kind?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.019",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bright",
+        "light"
+      ],
+      "text": "Where is comparison making your pace look wrong?",
+      "followUp": "Whose timeline are you borrowing?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.020",
+      "theme": "patience",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Think of a tree, river, or stone you have seen change slowly.",
+      "followUp": "What change in you is similarly quiet?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.021",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "overwhelmed",
+        "steady"
+      ],
+      "text": "What conversation should not be forced today?",
+      "followUp": "What condition would make it ready?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.022",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name a goal where boredom is part of the training.",
+      "followUp": "How can you make boredom easier to bear?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.023",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "grieving",
+        "low"
+      ],
+      "text": "When did patience save you money, pride, or friendship?",
+      "followUp": "What rule can you borrow from that day?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.024",
+      "theme": "patience",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "steady"
+      ],
+      "text": "What can you prepare while the answer is still unknown?",
+      "followUp": "Which preparation helps in every outcome?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.025",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Where do you confuse urgency with importance?",
+      "followUp": "What happens if it waits until tomorrow?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.026",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "angry",
+        "steady"
+      ],
+      "text": "Write about a scar, lesson, or habit that healed unevenly.",
+      "followUp": "What still needs gentleness?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.027",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "proud",
+        "bright"
+      ],
+      "text": "What would trusting the process look like this week?",
+      "followUp": "What evidence would you collect?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.028",
+      "theme": "patience",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one queue, delay, or slow reply you can use well.",
+      "followUp": "What useful thought can fill it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.029",
+      "theme": "patience",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bored",
+        "steady"
+      ],
+      "text": "Who is learning something at a pace you find frustrating?",
+      "followUp": "What support helps more than pressure?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.patience.030",
+      "theme": "patience",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "What part of life is asking for endurance, not solutions?",
+      "followUp": "How will you rest inside the endurance?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.011",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What fact are you treating as a verdict on your worth?",
+      "followUp": "What other meaning could the fact carry?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.012",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "steady",
+        "light"
+      ],
+      "text": "Describe today's problem without using always or never.",
+      "followUp": "How does the smaller language feel?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.013",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "heavy",
+        "low"
+      ],
+      "text": "What would this setback look like from a mountain, then from a year?",
+      "followUp": "Which view helps you act?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.014",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one desire that grows each time you feed it.",
+      "followUp": "What would enough require?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.015",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "tired",
+        "steady"
+      ],
+      "text": "Whose success are you comparing with your private struggle?",
+      "followUp": "What part of their story is invisible?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.016",
+      "theme": "perspective",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "anxious",
+        "steady"
+      ],
+      "text": "What can you influence, accept, or leave in this situation?",
+      "followUp": "Which verb fits each part?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.017",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Recall a crisis that became a story you now tell calmly.",
+      "followUp": "What helped time do its work?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.018",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "low",
+        "steady"
+      ],
+      "text": "Where are you arguing with reality instead of responding to it?",
+      "followUp": "What is reality asking for first?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.019",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bright",
+        "light"
+      ],
+      "text": "What would change if this difficulty were training, not punishment?",
+      "followUp": "What skill is being trained?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.020",
+      "theme": "perspective",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Name three explanations for someone's behaviour besides disrespect.",
+      "followUp": "Which explanation creates the wisest response?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.021",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "overwhelmed",
+        "steady"
+      ],
+      "text": "What part of today will matter least in a month?",
+      "followUp": "Why is it taking so much room now?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.022",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Imagine your life as a book. What chapter title fits this season?",
+      "followUp": "What should this chapter teach?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.023",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "grieving",
+        "low"
+      ],
+      "text": "What are you calling a failure that may be useful data?",
+      "followUp": "What does the data actually say?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.024",
+      "theme": "perspective",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "steady"
+      ],
+      "text": "Where does a label limit you: shy, late, difficult, behind?",
+      "followUp": "What behaviour could loosen the label?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.025",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "What would a calm observer notice that you are missing?",
+      "followUp": "Can you borrow their eyes for one hour?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.026",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "angry",
+        "steady"
+      ],
+      "text": "Name one thing you cannot control that still affects you.",
+      "followUp": "What boundary softens its effect?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.027",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "proud",
+        "bright"
+      ],
+      "text": "How might this obstacle protect a value you care about?",
+      "followUp": "What value deserves protection?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.028",
+      "theme": "perspective",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What opinion changed when you learned more facts?",
+      "followUp": "Where might you still be missing facts?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.029",
+      "theme": "perspective",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bored",
+        "steady"
+      ],
+      "text": "Describe a good life without mentioning status or wealth.",
+      "followUp": "Which parts are already present?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.perspective.030",
+      "theme": "perspective",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "What is true, what is feared, and what is merely possible?",
+      "followUp": "Which list should guide tonight?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.011",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who needs encouragement more than advice from you?",
+      "followUp": "What sentence could you send today?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.012",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "steady",
+        "light"
+      ],
+      "text": "Name a habit of yours that makes life harder for people nearby.",
+      "followUp": "What small change would ease it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.013",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "heavy",
+        "low"
+      ],
+      "text": "When did someone's honesty help you, even if it stung?",
+      "followUp": "How can you receive truth more gracefully?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.014",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What shared ritual keeps an important bond alive?",
+      "followUp": "When is the next one?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.015",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "tired",
+        "steady"
+      ],
+      "text": "Think of a person you judge quickly. What is their unseen burden?",
+      "followUp": "How could curiosity replace judgement?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.016",
+      "theme": "relationships",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "anxious",
+        "steady"
+      ],
+      "text": "Where do you expect mind-reading instead of asking clearly?",
+      "followUp": "What request can you make plainly?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.017",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who taught you how to apologise, forgive, or begin again?",
+      "followUp": "What did they model?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.018",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "low",
+        "steady"
+      ],
+      "text": "Name one person whose company leaves you steadier.",
+      "followUp": "What do they do that you can learn?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.019",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bright",
+        "light"
+      ],
+      "text": "What old misunderstanding could a short message soften?",
+      "followUp": "What words avoid reopening the wound?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.020",
+      "theme": "relationships",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Where can you give attention without fixing anything?",
+      "followUp": "Who needs that kind of presence?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.021",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "overwhelmed",
+        "steady"
+      ],
+      "text": "Recall a meal, walk, or journey that strengthened a bond.",
+      "followUp": "What made it more than time together?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.022",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What praise have you thought but never spoken?",
+      "followUp": "Why not speak it this week?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.023",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "grieving",
+        "low"
+      ],
+      "text": "Who is difficult because they are frightened, tired, or in pain?",
+      "followUp": "What response protects both of you?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.024",
+      "theme": "relationships",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "steady"
+      ],
+      "text": "Name a promise you should keep, renegotiate, or release.",
+      "followUp": "Which option is most honest?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.025",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "What question would help you understand an elder in your life?",
+      "followUp": "When can you ask and truly listen?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.026",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "angry",
+        "steady"
+      ],
+      "text": "Where do you compete when you could collaborate?",
+      "followUp": "What shared win is possible?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.027",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "proud",
+        "bright"
+      ],
+      "text": "Think of a friend you have outgrown or lost.",
+      "followUp": "What gratitude and grief can coexist?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.028",
+      "theme": "relationships",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What boundary would make a relationship kinder, not colder?",
+      "followUp": "How can you explain it with care?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.029",
+      "theme": "relationships",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bored",
+        "steady"
+      ],
+      "text": "Who would benefit from your practical help this week?",
+      "followUp": "What help is specific and doable?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.relationships.030",
+      "theme": "relationships",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Write one line you hope people remember about your presence.",
+      "followUp": "What action today matches that line?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.011",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What would make this week feel aligned, not merely busy?",
+      "followUp": "Which commitment proves the alignment?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.012",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "steady",
+        "light"
+      ],
+      "text": "Name a craft, duty, or role you want to serve better.",
+      "followUp": "What does better look like in one behaviour?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.013",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "heavy",
+        "low"
+      ],
+      "text": "Where does your calendar disagree with your values?",
+      "followUp": "What appointment can move or end?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.014",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What problem in the world keeps returning to your mind?",
+      "followUp": "What local, small response is yours?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.015",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "tired",
+        "steady"
+      ],
+      "text": "Recall work that left you tired and satisfied.",
+      "followUp": "What ingredients made it meaningful?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.016",
+      "theme": "purpose",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "anxious",
+        "steady"
+      ],
+      "text": "What are you building that may outlast your mood?",
+      "followUp": "What is today's brick?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.017",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Who benefits when you are at your best?",
+      "followUp": "How can you protect the conditions for that?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.018",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "low",
+        "steady"
+      ],
+      "text": "Name one distraction that steals from your main aim.",
+      "followUp": "What friction can you add against it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.019",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bright",
+        "light"
+      ],
+      "text": "What would you study if status and salary were removed?",
+      "followUp": "What curiosity is speaking?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.020",
+      "theme": "purpose",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Where can excellence be quiet and unseen today?",
+      "followUp": "Who will feel the difference?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.021",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "overwhelmed",
+        "steady"
+      ],
+      "text": "Think of a mentor's standard you still carry.",
+      "followUp": "Where can you apply it this week?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.022",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "What season are you in: planting, tending, harvesting, or resting?",
+      "followUp": "What work fits the season?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.023",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "grieving",
+        "low"
+      ],
+      "text": "Name a responsibility you chose and one you inherited.",
+      "followUp": "How do you honour each differently?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.024",
+      "theme": "purpose",
+      "difficulty": "deep",
+      "length": "standard",
+      "moods": [
+        "steady"
+      ],
+      "text": "What does a meaningful ordinary Tuesday contain for you?",
+      "followUp": "Which part can tomorrow include?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.025",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "Where are you busy avoiding the important task?",
+      "followUp": "What makes the important task feel large?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.026",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "angry",
+        "steady"
+      ],
+      "text": "Write a mission for the next ninety days in one sentence.",
+      "followUp": "What weekly proof will you collect?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.027",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "proud",
+        "bright"
+      ],
+      "text": "What gift, skill, or experience could serve others now?",
+      "followUp": "Who is the first person to offer it to?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.028",
+      "theme": "purpose",
+      "difficulty": "gentle",
+      "length": "standard",
+      "moods": [
+        "any"
+      ],
+      "text": "Name one thing to stop so purpose has room.",
+      "followUp": "What will you say no to, kindly?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.029",
+      "theme": "purpose",
+      "difficulty": "steady",
+      "length": "standard",
+      "moods": [
+        "bored",
+        "steady"
+      ],
+      "text": "Imagine your future self thanking you for one decision.",
+      "followUp": "What decision are they thanking you for?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "prompt.purpose.030",
+      "theme": "purpose",
+      "difficulty": "deep",
+      "length": "spark",
+      "moods": [
+        "any"
+      ],
+      "text": "What does enough success look like, in concrete terms?",
+      "followUp": "When will you allow yourself to feel it?",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "affirmation.001",
+      "theme": "gratitude",
+      "text": "I can do the next small thing.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.002",
+      "theme": "courage",
+      "text": "Steady is a speed too.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.003",
+      "theme": "patience",
+      "text": "I do not need today to be perfect to be worthwhile.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.004",
+      "theme": "perspective",
+      "text": "What I control is enough to begin.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.005",
+      "theme": "relationships",
+      "text": "I have survived every hard day so far.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.006",
+      "theme": "purpose",
+      "text": "Slow progress is still progress.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.007",
+      "theme": "gratitude",
+      "text": "I can wait without wasting the wait.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.008",
+      "theme": "courage",
+      "text": "One honest line is enough today.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.009",
+      "theme": "patience",
+      "text": "I am allowed to begin again.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.010",
+      "theme": "perspective",
+      "text": "My attention is mine to place.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.011",
+      "theme": "relationships",
+      "text": "I can be kind and firm at the same time.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.012",
+      "theme": "purpose",
+      "text": "This feeling is weather, not climate.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.013",
+      "theme": "gratitude",
+      "text": "I need less than I fear and have more than I notice.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.014",
+      "theme": "courage",
+      "text": "Courage can be quiet.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.015",
+      "theme": "patience",
+      "text": "I will judge today by effort, not outcome.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.016",
+      "theme": "perspective",
+      "text": "Rest is part of the work.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.017",
+      "theme": "relationships",
+      "text": "I can listen before I answer.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.018",
+      "theme": "purpose",
+      "text": "Enough is a place I can stand.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.019",
+      "theme": "gratitude",
+      "text": "I do not have to carry what is not mine.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.020",
+      "theme": "courage",
+      "text": "Small repairs matter.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.021",
+      "theme": "patience",
+      "text": "I can make this hour good.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.022",
+      "theme": "perspective",
+      "text": "Patience is strength with good timing.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.023",
+      "theme": "relationships",
+      "text": "I am becoming, not behind.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.024",
+      "theme": "purpose",
+      "text": "What is true can be faced.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.025",
+      "theme": "gratitude",
+      "text": "I choose the useful thought.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.026",
+      "theme": "courage",
+      "text": "My pace is allowed to be human.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.027",
+      "theme": "patience",
+      "text": "Gratitude makes ordinary things visible.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.028",
+      "theme": "perspective",
+      "text": "I can ask for help and still be strong.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.029",
+      "theme": "relationships",
+      "text": "Today gets my best, not my everything.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.030",
+      "theme": "purpose",
+      "text": "I will leave one thing better than I found it.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.031",
+      "theme": "gratitude",
+      "text": "I can notice one good thing without denying the hard things.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.032",
+      "theme": "courage",
+      "text": "I can speak clearly and still be kind.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.033",
+      "theme": "patience",
+      "text": "Waiting can be part of the work.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.034",
+      "theme": "perspective",
+      "text": "A hard moment is not the whole story.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.035",
+      "theme": "relationships",
+      "text": "I can repair what I can and release what I cannot.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.036",
+      "theme": "purpose",
+      "text": "My next hour can point in the right direction.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.037",
+      "theme": "gratitude",
+      "text": "Ordinary care still counts as care.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.038",
+      "theme": "courage",
+      "text": "I do not need certainty to take a first step.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.039",
+      "theme": "patience",
+      "text": "I can let answers arrive in their time.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.040",
+      "theme": "perspective",
+      "text": "I can hold facts and feelings separately.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.041",
+      "theme": "relationships",
+      "text": "Listening is something I can offer today.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.042",
+      "theme": "purpose",
+      "text": "Small faithful work builds a life.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.043",
+      "theme": "gratitude",
+      "text": "What I have can be enough for this moment.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.044",
+      "theme": "courage",
+      "text": "Being embarrassed is not the same as being harmed.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.045",
+      "theme": "patience",
+      "text": "Slow does not mean stopped.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.046",
+      "theme": "perspective",
+      "text": "I can question the story I am telling.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.047",
+      "theme": "relationships",
+      "text": "Kindness and boundaries can live together.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.048",
+      "theme": "purpose",
+      "text": "I can choose one meaningful task.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.049",
+      "theme": "gratitude",
+      "text": "I can receive help with gratitude, not shame.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.050",
+      "theme": "courage",
+      "text": "I can begin before I feel fully ready.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.051",
+      "theme": "patience",
+      "text": "I can rest without quitting.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.052",
+      "theme": "perspective",
+      "text": "This will look different with time.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.053",
+      "theme": "relationships",
+      "text": "I can ask clearly instead of hoping silently.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.054",
+      "theme": "purpose",
+      "text": "Today can be useful even if it is quiet.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.055",
+      "theme": "gratitude",
+      "text": "There is still something here to appreciate.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.056",
+      "theme": "courage",
+      "text": "My voice can shake and still be true.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.057",
+      "theme": "patience",
+      "text": "I can endure this stretch one part at a time.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.058",
+      "theme": "perspective",
+      "text": "Not everything urgent is important.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.059",
+      "theme": "relationships",
+      "text": "I can be present for one person well.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "affirmation.060",
+      "theme": "purpose",
+      "text": "I will tend what matters, gently and steadily.",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    }
+  ],
+  "series": [
+    {
+      "id": "series.01",
+      "title": "7 Days of Calm",
+      "promise": "A quieter nervous system in one week of small practices.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Arrive and breathe"
+        },
+        {
+          "day": 2,
+          "title": "Notice the body"
+        },
+        {
+          "day": 3,
+          "title": "Name the noise"
+        },
+        {
+          "day": 4,
+          "title": "One thing at a time"
+        },
+        {
+          "day": 5,
+          "title": "The pause before reply"
+        },
+        {
+          "day": 6,
+          "title": "Evening downshift"
+        },
+        {
+          "day": 7,
+          "title": "Carry the calm"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.02",
+      "title": "Gratitude Week",
+      "promise": "See the ordinary gifts your days already contain.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Three small things"
+        },
+        {
+          "day": 2,
+          "title": "The people behind things"
+        },
+        {
+          "day": 3,
+          "title": "Your body's quiet work"
+        },
+        {
+          "day": 4,
+          "title": "A hard thing that helped"
+        },
+        {
+          "day": 5,
+          "title": "Strangers' kindness"
+        },
+        {
+          "day": 6,
+          "title": "Enough, noticed"
+        },
+        {
+          "day": 7,
+          "title": "Thank-you, sent or unsent"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.03",
+      "title": "Facing Worry",
+      "promise": "Turn looping worry into one clear next step.",
+      "days": 10,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Name the worry plainly"
+        },
+        {
+          "day": 2,
+          "title": "Control or not control"
+        },
+        {
+          "day": 3,
+          "title": "Worst, likely, best"
+        },
+        {
+          "day": 4,
+          "title": "The ten-year view"
+        },
+        {
+          "day": 5,
+          "title": "One small step"
+        },
+        {
+          "day": 6,
+          "title": "Talk to the worry"
+        },
+        {
+          "day": 7,
+          "title": "Rest the mind"
+        },
+        {
+          "day": 8,
+          "title": "Evidence review"
+        },
+        {
+          "day": 9,
+          "title": "If it happens, then"
+        },
+        {
+          "day": 10,
+          "title": "A steadier story"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.04",
+      "title": "Morning Clarity",
+      "promise": "Start the day on purpose in five honest minutes.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Today's title"
+        },
+        {
+          "day": 2,
+          "title": "One intention"
+        },
+        {
+          "day": 3,
+          "title": "What to ignore"
+        },
+        {
+          "day": 4,
+          "title": "The hard thing first"
+        },
+        {
+          "day": 5,
+          "title": "Energy, honestly"
+        },
+        {
+          "day": 6,
+          "title": "A word for the day"
+        },
+        {
+          "day": 7,
+          "title": "Review the mornings"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.05",
+      "title": "Sleep Well",
+      "promise": "End the day so the night can do its work.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Park tomorrow's list"
+        },
+        {
+          "day": 2,
+          "title": "Review without judging"
+        },
+        {
+          "day": 3,
+          "title": "Release the replay"
+        },
+        {
+          "day": 4,
+          "title": "Dim the inputs"
+        },
+        {
+          "day": 5,
+          "title": "Gratitude, three lines"
+        },
+        {
+          "day": 6,
+          "title": "The body scan"
+        },
+        {
+          "day": 7,
+          "title": "A closing ritual"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.06",
+      "title": "Anger to Patience",
+      "promise": "Keep your strength without handing it to anger.",
+      "days": 10,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Notice the spark"
+        },
+        {
+          "day": 2,
+          "title": "The story under anger"
+        },
+        {
+          "day": 3,
+          "title": "What anger protects"
+        },
+        {
+          "day": 4,
+          "title": "The ten-breath pause"
+        },
+        {
+          "day": 5,
+          "title": "Words that don't wound"
+        },
+        {
+          "day": 6,
+          "title": "Repair quickly"
+        },
+        {
+          "day": 7,
+          "title": "Triggers, mapped"
+        },
+        {
+          "day": 8,
+          "title": "The other person's day"
+        },
+        {
+          "day": 9,
+          "title": "Firm and kind"
+        },
+        {
+          "day": 10,
+          "title": "Your patience practice"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.07",
+      "title": "Grief, Gently",
+      "promise": "Company for loss, at your pace, with no fixing.",
+      "days": 14,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Permission to grieve"
+        },
+        {
+          "day": 2,
+          "title": "What you miss today"
+        },
+        {
+          "day": 3,
+          "title": "A memory, kept"
+        },
+        {
+          "day": 4,
+          "title": "The body's grief"
+        },
+        {
+          "day": 5,
+          "title": "Anger and guilt"
+        },
+        {
+          "day": 6,
+          "title": "Other people's words"
+        },
+        {
+          "day": 7,
+          "title": "Small anchors"
+        },
+        {
+          "day": 8,
+          "title": "The empty chair"
+        },
+        {
+          "day": 9,
+          "title": "What love remains"
+        },
+        {
+          "day": 10,
+          "title": "Hard dates ahead"
+        },
+        {
+          "day": 11,
+          "title": "Asking for company"
+        },
+        {
+          "day": 12,
+          "title": "A letter, unsent"
+        },
+        {
+          "day": 13,
+          "title": "Carrying, not closing"
+        },
+        {
+          "day": 14,
+          "title": "One gentle next thing"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.08",
+      "title": "Focus for Deep Work",
+      "promise": "Protect attention like the scarce resource it is.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Choose the one thing"
+        },
+        {
+          "day": 2,
+          "title": "Design the hour"
+        },
+        {
+          "day": 3,
+          "title": "Remove the exits"
+        },
+        {
+          "day": 4,
+          "title": "Start ugly"
+        },
+        {
+          "day": 5,
+          "title": "The mid-work wobble"
+        },
+        {
+          "day": 6,
+          "title": "Close the loop"
+        },
+        {
+          "day": 7,
+          "title": "Review your attention"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.09",
+      "title": "The Steady Parent",
+      "promise": "Calmer responses for the hardest, best job.",
+      "days": 10,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "The parent you want to be"
+        },
+        {
+          "day": 2,
+          "title": "Your triggers, named"
+        },
+        {
+          "day": 3,
+          "title": "Pause before volume"
+        },
+        {
+          "day": 4,
+          "title": "Repair after rupture"
+        },
+        {
+          "day": 5,
+          "title": "See the child's day"
+        },
+        {
+          "day": 6,
+          "title": "Less, but present"
+        },
+        {
+          "day": 7,
+          "title": "Boundaries with warmth"
+        },
+        {
+          "day": 8,
+          "title": "Partner and village"
+        },
+        {
+          "day": 9,
+          "title": "Your own rest"
+        },
+        {
+          "day": 10,
+          "title": "A letter to your child"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.10",
+      "title": "Money Without Panic",
+      "promise": "Clear eyes and steady hands for money stress.",
+      "days": 10,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Facts before fears"
+        },
+        {
+          "day": 2,
+          "title": "Enough, defined"
+        },
+        {
+          "day": 3,
+          "title": "The leak list"
+        },
+        {
+          "day": 4,
+          "title": "One bill, one step"
+        },
+        {
+          "day": 5,
+          "title": "Spending and values"
+        },
+        {
+          "day": 6,
+          "title": "Asking for help"
+        },
+        {
+          "day": 7,
+          "title": "Income, honestly"
+        },
+        {
+          "day": 8,
+          "title": "The emergency cushion"
+        },
+        {
+          "day": 9,
+          "title": "Comparison detox"
+        },
+        {
+          "day": 10,
+          "title": "Your money rhythm"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.11",
+      "title": "Less Lonely",
+      "promise": "Small bridges back to people, built daily.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Name the loneliness"
+        },
+        {
+          "day": 2,
+          "title": "One message"
+        },
+        {
+          "day": 3,
+          "title": "Shared ordinary time"
+        },
+        {
+          "day": 4,
+          "title": "Be a regular somewhere"
+        },
+        {
+          "day": 5,
+          "title": "Ask a real question"
+        },
+        {
+          "day": 6,
+          "title": "Receive kindness"
+        },
+        {
+          "day": 7,
+          "title": "Your people plan"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    },
+    {
+      "id": "series.12",
+      "title": "Begin Again",
+      "promise": "A reset for any season, without shame.",
+      "days": 7,
+      "difficulty": "steady",
+      "premium": true,
+      "freeDays": 3,
+      "arc": [
+        {
+          "day": 1,
+          "title": "Where you actually are"
+        },
+        {
+          "day": 2,
+          "title": "Release the old score"
+        },
+        {
+          "day": 3,
+          "title": "One value to lead"
+        },
+        {
+          "day": 4,
+          "title": "The smallest restart"
+        },
+        {
+          "day": 5,
+          "title": "Design tomorrow"
+        },
+        {
+          "day": 6,
+          "title": "Evidence of change"
+        },
+        {
+          "day": 7,
+          "title": "Your begin-again ritual"
+        }
+      ],
+      "language": "en",
+      "version": 1
+    }
+  ],
+  "checkinQuestions": [
+    {
+      "id": "checkin.001",
+      "slot": "morning",
+      "filter": "recommended",
+      "type": "text",
+      "text": "What would make today feel well spent?",
+      "hint": "Today feels well spent if I…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.002",
+      "slot": "morning",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "What is in your control today, and what is not?",
+      "hint": "In my control: … Not mine: …",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.003",
+      "slot": "morning",
+      "filter": "productivity",
+      "type": "text",
+      "text": "What is the one task that matters most today?",
+      "hint": "The one thing is…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.004",
+      "slot": "morning",
+      "filter": "calm",
+      "type": "scale",
+      "text": "How settled does your mind feel right now?",
+      "hint": "1 = racing, 5 = settled",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.005",
+      "slot": "morning",
+      "filter": "gratitude",
+      "type": "text",
+      "text": "Name one thing you are glad exists this morning.",
+      "hint": "I am glad for…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.006",
+      "slot": "morning",
+      "filter": "happiness",
+      "type": "choice",
+      "text": "What energy do you want to bring today?",
+      "hint": "Calm / Brave / Kind / Focused",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.007",
+      "slot": "morning",
+      "filter": "recommended",
+      "type": "binary",
+      "text": "Did you sleep enough to feel human?",
+      "hint": "Yes / Not really",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.008",
+      "slot": "midday",
+      "filter": "calm",
+      "type": "scale",
+      "text": "How tense is your body right now?",
+      "hint": "1 = relaxed, 5 = very tense",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.009",
+      "slot": "midday",
+      "filter": "recommended",
+      "type": "text",
+      "text": "What needs a reset before the afternoon?",
+      "hint": "I need to reset…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.010",
+      "slot": "midday",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "What story are you telling about today so far?",
+      "hint": "The story is… The facts are…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.011",
+      "slot": "midday",
+      "filter": "productivity",
+      "type": "binary",
+      "text": "Have you done the one thing yet?",
+      "hint": "Done / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.012",
+      "slot": "midday",
+      "filter": "happiness",
+      "type": "text",
+      "text": "What small pleasure can you still claim today?",
+      "hint": "I can still enjoy…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.013",
+      "slot": "evening",
+      "filter": "recommended",
+      "type": "text",
+      "text": "What are you proud of from today, however small?",
+      "hint": "I am proud that I…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.014",
+      "slot": "evening",
+      "filter": "gratitude",
+      "type": "text",
+      "text": "Who helped today, directly or indirectly?",
+      "hint": "Thanks to…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.015",
+      "slot": "evening",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "Where did you act against your own values today?",
+      "hint": "Next time I will…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.016",
+      "slot": "evening",
+      "filter": "calm",
+      "type": "scale",
+      "text": "How ready are you to let today end?",
+      "hint": "1 = still holding on, 5 = ready",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.017",
+      "slot": "evening",
+      "filter": "happiness",
+      "type": "text",
+      "text": "What moment today would you replay?",
+      "hint": "I would replay…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.018",
+      "slot": "evening",
+      "filter": "productivity",
+      "type": "text",
+      "text": "What is tomorrow's first small step?",
+      "hint": "Tomorrow I start with…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.019",
+      "slot": "any",
+      "filter": "calm",
+      "type": "metric",
+      "text": "Minutes of breathing or meditation today",
+      "hint": "minutes, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.020",
+      "slot": "any",
+      "filter": "happiness",
+      "type": "metric",
+      "text": "Energy level right now",
+      "hint": "1-10, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.021",
+      "slot": "any",
+      "filter": "recommended",
+      "type": "metric",
+      "text": "Mood right now",
+      "hint": "1-10, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.022",
+      "slot": "any",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "What would your wisest self say about this week?",
+      "hint": "My wisest self says…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.023",
+      "slot": "any",
+      "filter": "gratitude",
+      "type": "text",
+      "text": "What ordinary thing deserves a thank-you today?",
+      "hint": "Thank you for…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.024",
+      "slot": "any",
+      "filter": "productivity",
+      "type": "metric",
+      "text": "Focused work blocks completed",
+      "hint": "count, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.025",
+      "slot": "morning",
+      "filter": "calm",
+      "type": "text",
+      "text": "What can you remove from today to make it lighter?",
+      "hint": "I can remove…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.026",
+      "slot": "evening",
+      "filter": "calm",
+      "type": "text",
+      "text": "What are you carrying into tonight that can wait?",
+      "hint": "It can wait because…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.027",
+      "slot": "midday",
+      "filter": "gratitude",
+      "type": "text",
+      "text": "What has gone right so far today?",
+      "hint": "So far, right: …",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.028",
+      "slot": "any",
+      "filter": "happiness",
+      "type": "choice",
+      "text": "What do you need most right now?",
+      "hint": "Rest / Company / Movement / Quiet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.029",
+      "slot": "morning",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "What difficulty might today bring, and how will you meet it?",
+      "hint": "If … then I will …",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.030",
+      "slot": "evening",
+      "filter": "recommended",
+      "type": "binary",
+      "text": "Did today get one honest line in your journal?",
+      "hint": "Yes / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.031",
+      "slot": "morning",
+      "filter": "recommended",
+      "type": "text",
+      "text": "What kind of person do you want to be today?",
+      "hint": "Today I want to be…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.032",
+      "slot": "morning",
+      "filter": "gratitude",
+      "type": "text",
+      "text": "What is already in place that can help today?",
+      "hint": "Already helping me: …",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.033",
+      "slot": "morning",
+      "filter": "stoicism",
+      "type": "binary",
+      "text": "Have you named what is not yours to control?",
+      "hint": "Named / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.034",
+      "slot": "morning",
+      "filter": "calm",
+      "type": "scale",
+      "text": "How rested does your body feel?",
+      "hint": "1 = drained, 5 = rested",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.035",
+      "slot": "morning",
+      "filter": "productivity",
+      "type": "choice",
+      "text": "What comes first today?",
+      "hint": "Hard task / People / Health / Admin",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.036",
+      "slot": "midday",
+      "filter": "recommended",
+      "type": "text",
+      "text": "What is the next right step, only the next one?",
+      "hint": "Next I will…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.037",
+      "slot": "midday",
+      "filter": "calm",
+      "type": "binary",
+      "text": "Have you paused, breathed, or stepped outside yet?",
+      "hint": "Yes / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.038",
+      "slot": "midday",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "What judgement can you soften right now?",
+      "hint": "I can soften…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.039",
+      "slot": "midday",
+      "filter": "gratitude",
+      "type": "choice",
+      "text": "What has supported you so far?",
+      "hint": "Person / Place / Tool / Rest",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.040",
+      "slot": "midday",
+      "filter": "happiness",
+      "type": "scale",
+      "text": "How much lightness is in the day so far?",
+      "hint": "1 = none, 5 = plenty",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.041",
+      "slot": "evening",
+      "filter": "recommended",
+      "type": "text",
+      "text": "What did today teach you about yourself?",
+      "hint": "Today taught me…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.042",
+      "slot": "evening",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "Where did you meet difficulty with character?",
+      "hint": "I met it by…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.043",
+      "slot": "evening",
+      "filter": "gratitude",
+      "type": "binary",
+      "text": "Did you thank anyone today?",
+      "hint": "Yes / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.044",
+      "slot": "evening",
+      "filter": "calm",
+      "type": "text",
+      "text": "What can be closed, filed, or forgiven tonight?",
+      "hint": "Tonight I release…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.045",
+      "slot": "evening",
+      "filter": "productivity",
+      "type": "scale",
+      "text": "How well did your time match your priorities?",
+      "hint": "1 = drifted, 5 = aligned",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.046",
+      "slot": "any",
+      "filter": "calm",
+      "type": "metric",
+      "text": "Minutes outside in daylight today",
+      "hint": "minutes, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.047",
+      "slot": "any",
+      "filter": "happiness",
+      "type": "metric",
+      "text": "Moments of connection today",
+      "hint": "count, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.048",
+      "slot": "any",
+      "filter": "productivity",
+      "type": "metric",
+      "text": "Distraction-free minutes today",
+      "hint": "minutes, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.049",
+      "slot": "any",
+      "filter": "recommended",
+      "type": "choice",
+      "text": "What does your body need next?",
+      "hint": "Water / Food / Movement / Rest",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.050",
+      "slot": "any",
+      "filter": "stoicism",
+      "type": "binary",
+      "text": "Are you acting from values or from mood right now?",
+      "hint": "Values / Mood",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.051",
+      "slot": "morning",
+      "filter": "happiness",
+      "type": "text",
+      "text": "What small pleasure can you schedule today?",
+      "hint": "I will enjoy…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.052",
+      "slot": "midday",
+      "filter": "productivity",
+      "type": "text",
+      "text": "What can be finished, delegated, or dropped?",
+      "hint": "I can drop…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.053",
+      "slot": "evening",
+      "filter": "happiness",
+      "type": "choice",
+      "text": "What colour was today, honestly?",
+      "hint": "Grey / Gold / Blue / Green / Mixed",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.054",
+      "slot": "any",
+      "filter": "gratitude",
+      "type": "scale",
+      "text": "How grateful do you feel right now?",
+      "hint": "1 = numb, 5 = full",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.055",
+      "slot": "morning",
+      "filter": "calm",
+      "type": "binary",
+      "text": "Is your first hour protected from noise?",
+      "hint": "Protected / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.056",
+      "slot": "midday",
+      "filter": "recommended",
+      "type": "scale",
+      "text": "How clear is your next step?",
+      "hint": "1 = foggy, 5 = clear",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.057",
+      "slot": "evening",
+      "filter": "recommended",
+      "type": "binary",
+      "text": "Did you keep one promise to yourself today?",
+      "hint": "Yes / Not yet",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.058",
+      "slot": "any",
+      "filter": "stoicism",
+      "type": "text",
+      "text": "What would the calm version of you do next?",
+      "hint": "Calm me would…",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.059",
+      "slot": "morning",
+      "filter": "productivity",
+      "type": "metric",
+      "text": "Planned focused blocks today",
+      "hint": "count",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    },
+    {
+      "id": "checkin.060",
+      "slot": "evening",
+      "filter": "calm",
+      "type": "metric",
+      "text": "Screens-off minutes before sleep",
+      "hint": "minutes, higher is better",
+      "language": "en",
+      "premium": false,
+      "version": 1
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quote.001",
+      "text": "The impediment to action advances action; what stands in the way becomes the way.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "5.20",
+      "attribution": "— Marcus Aurelius, Meditations 5.20",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.002",
+      "text": "The soul becomes dyed with the colour of its thoughts.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "5.16",
+      "attribution": "— Marcus Aurelius, Meditations 5.16",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.003",
+      "text": "Waste no more time arguing what a good person should be. Be one.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "10.16",
+      "attribution": "— Marcus Aurelius, Meditations 10.16",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.004",
+      "text": "The best revenge is not to be like your enemy.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "6.6",
+      "attribution": "— Marcus Aurelius, Meditations 6.6",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.005",
+      "text": "Begin the morning by expecting to meet people who are difficult, ungrateful, or selfish.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "2.1",
+      "attribution": "— Marcus Aurelius, Meditations 2.1",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.006",
+      "text": "If you are distressed by something external, the pain is not due to the thing itself, but to your estimate of it.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "8.47",
+      "attribution": "— Marcus Aurelius, Meditations 8.47",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.007",
+      "text": "The universe is change; our life is what our thoughts make it.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "4.3",
+      "attribution": "— Marcus Aurelius, Meditations 4.3",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.008",
+      "text": "When you arise in the morning, think of what a privilege it is to be alive.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "5.1",
+      "attribution": "— Marcus Aurelius, Meditations 5.1",
+      "theme": "gratitude",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.009",
+      "text": "Dwell on the beauty of life. Watch the stars, and see yourself running with them.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "7.47",
+      "attribution": "— Marcus Aurelius, Meditations 7.47",
+      "theme": "gratitude",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.010",
+      "text": "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "7.67",
+      "attribution": "— Marcus Aurelius, Meditations 7.67",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.011",
+      "text": "Accept the things to which fate binds you, and love the people with whom fate brings you together.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "6.39",
+      "attribution": "— Marcus Aurelius, Meditations 6.39",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.012",
+      "text": "Never let the future disturb you. You will meet it with the same reason you use today.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "7.8",
+      "attribution": "— Marcus Aurelius, Meditations 7.8",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.013",
+      "text": "How much more grievous are the consequences of anger than the causes of it.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "11.18",
+      "attribution": "— Marcus Aurelius, Meditations 11.18",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.014",
+      "text": "If it is not right, do not do it; if it is not true, do not say it.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "12.17",
+      "attribution": "— Marcus Aurelius, Meditations 12.17",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.015",
+      "text": "The object of life is not to be on the side of the majority, but to escape finding oneself in the ranks of the insane.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "6.16",
+      "attribution": "— Marcus Aurelius, Meditations 6.16",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.016",
+      "text": "Loss is nothing else but change, and change is Nature's delight.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "9.35",
+      "attribution": "— Marcus Aurelius, Meditations 9.35",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.017",
+      "text": "How ridiculous and how strange to be surprised at anything which happens in life.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "12.13",
+      "attribution": "— Marcus Aurelius, Meditations 12.13",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.018",
+      "text": "Do every act of your life as though it were the very last act of your life.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "2.5",
+      "attribution": "— Marcus Aurelius, Meditations 2.5",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.019",
+      "text": "A person's worth is measured by the worth of what they value.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "7.3",
+      "attribution": "— Marcus Aurelius, Meditations 7.3",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.020",
+      "text": "Everything we hear is an opinion, not a fact. Everything we see is a perspective, not the truth.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Marcus Aurelius, Meditations",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.021",
+      "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 13",
+      "attribution": "— Seneca, Letters to Lucilius Letter 13",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.022",
+      "text": "It is not that we have a short time to live, but that we waste a lot of it.",
+      "author": "Seneca",
+      "work": "On the Shortness of Life",
+      "reference": "1",
+      "attribution": "— Seneca, On the Shortness of Life 1",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.023",
+      "text": "As long as you live, keep learning how to live.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 76",
+      "attribution": "— Seneca, Letters to Lucilius Letter 76",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.024",
+      "text": "Begin at once to live, and count each separate day as a separate life.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 101",
+      "attribution": "— Seneca, Letters to Lucilius Letter 101",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.025",
+      "text": "He who is brave is free.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 51",
+      "attribution": "— Seneca, Letters to Lucilius Letter 51",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.026",
+      "text": "Difficulties strengthen the mind, as labour does the body.",
+      "author": "Seneca",
+      "work": "On Providence",
+      "reference": "2",
+      "attribution": "— Seneca, On Providence 2",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.027",
+      "text": "We are more often frightened than hurt; and we suffer more from imagination than from reality.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 13",
+      "attribution": "— Seneca, Letters to Lucilius Letter 13",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.028",
+      "text": "If a person knows not to which port they sail, no wind is favourable.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 71",
+      "attribution": "— Seneca, Letters to Lucilius Letter 71",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.029",
+      "text": "Associate with people who are likely to improve you.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 7",
+      "attribution": "— Seneca, Letters to Lucilius Letter 7",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.030",
+      "text": "While we wait for life, life passes.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 1",
+      "attribution": "— Seneca, Letters to Lucilius Letter 1",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.031",
+      "text": "True happiness is to enjoy the present, without anxious dependence upon the future.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 23",
+      "attribution": "— Seneca, Letters to Lucilius Letter 23",
+      "theme": "gratitude",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.032",
+      "text": "The mind that is anxious about future events is miserable.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 98",
+      "attribution": "— Seneca, Letters to Lucilius Letter 98",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.033",
+      "text": "No person is free who is not master of themselves.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 75",
+      "attribution": "— Seneca, Letters to Lucilius Letter 75",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.034",
+      "text": "Retire into yourself as much as you can.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 7",
+      "attribution": "— Seneca, Letters to Lucilius Letter 7",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.035",
+      "text": "It does not matter what you bear, but how you bear it.",
+      "author": "Seneca",
+      "work": "On Providence",
+      "reference": "2",
+      "attribution": "— Seneca, On Providence 2",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.036",
+      "text": "We should every night call ourselves to an account.",
+      "author": "Seneca",
+      "work": "On Anger",
+      "reference": "3.36",
+      "attribution": "— Seneca, On Anger 3.36",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.037",
+      "text": "Anger, if not restrained, is frequently more hurtful to us than the injury that provokes it.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Seneca, Letters to Lucilius",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.038",
+      "text": "Wherever there is a human being, there is an opportunity for a kindness.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "Letter 104",
+      "attribution": "— Seneca, Letters to Lucilius Letter 104",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.039",
+      "text": "Luck is a matter of preparation meeting opportunity.",
+      "author": "Seneca",
+      "work": "Letters to Lucilius",
+      "reference": "attributed; disputed wording",
+      "attribution": "— after Seneca, Letters to Lucilius",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.040",
+      "text": "Time discovers truth.",
+      "author": "Seneca",
+      "work": "On Anger",
+      "reference": "2.22",
+      "attribution": "— Seneca, On Anger 2.22",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.041",
+      "text": "Some things are in our control and others not.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "1",
+      "attribution": "— Epictetus, Enchiridion 1",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "quotation",
+      "paraphrase": false,
+      "translationSource": "Public-domain translation tradition (Long / Higginson / Carter); exact edition wording to verify before release",
+      "verificationStatus": "public-domain-source"
+    },
+    {
+      "id": "quote.042",
+      "text": "People are disturbed not by things, but by the views they take of things.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "5",
+      "attribution": "— Epictetus, Enchiridion 5",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.043",
+      "text": "Do not seek for things to happen as you wish, but wish for things to happen as they do.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "8",
+      "attribution": "— Epictetus, Enchiridion 8",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.044",
+      "text": "On the occasion of every accident that befalls you, remember to turn to yourself and inquire what power you have to use it.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "10",
+      "attribution": "— Epictetus, Enchiridion 10",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.045",
+      "text": "Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "4.1",
+      "attribution": "— Epictetus, Discourses 4.1",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.046",
+      "text": "Remember that you are an actor in a play, of such a kind as the author chooses.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "17",
+      "attribution": "— Epictetus, Enchiridion 17",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.047",
+      "text": "Make the best use of what is in your power, and take the rest as it happens.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "1",
+      "attribution": "— Epictetus, Enchiridion 1",
+      "theme": "perspective",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.048",
+      "text": "If you want to improve, be content to be thought foolish and stupid.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "13",
+      "attribution": "— Epictetus, Enchiridion 13",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.049",
+      "text": "First say to yourself what you would be; and then do what you have to do.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "3.23",
+      "attribution": "— Epictetus, Discourses 3.23",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.050",
+      "text": "No great thing is created suddenly.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "1.15",
+      "attribution": "— Epictetus, Discourses 1.15",
+      "theme": "patience",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.051",
+      "text": "He is a wise person who does not grieve for the things they do not have, but rejoices for those they do have.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Epictetus, Discourses",
+      "theme": "gratitude",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.052",
+      "text": "Circumstances do not make the person, they only reveal them to themselves.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Epictetus, Discourses",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.053",
+      "text": "It is difficulties that show what people are.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "1.24",
+      "attribution": "— Epictetus, Discourses 1.24",
+      "theme": "courage",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.054",
+      "text": "Let silence be your general rule; say only what is necessary and in few words.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "33",
+      "attribution": "— Epictetus, Enchiridion 33",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.055",
+      "text": "If you wish to be a writer, write.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "2.18",
+      "attribution": "— Epictetus, Discourses 2.18",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.056",
+      "text": "Wealth consists not in having great possessions, but in having few wants.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Epictetus, Discourses",
+      "theme": "gratitude",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.057",
+      "text": "Do not explain your philosophy. Embody it.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Epictetus, Discourses",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.058",
+      "text": "When you are offended at any person's fault, turn to yourself and study your own failings.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Epictetus, Enchiridion",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.059",
+      "text": "The key is to keep company only with people who uplift you.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "attributed passage; verify reference",
+      "attribution": "— after Epictetus, Discourses",
+      "theme": "relationships",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    },
+    {
+      "id": "quote.060",
+      "text": "Only the educated are free.",
+      "author": "Epictetus",
+      "work": "Discourses",
+      "reference": "2.1",
+      "attribution": "— Epictetus, Discourses 2.1",
+      "theme": "purpose",
+      "moods": [
+        "any"
+      ],
+      "difficulty": "steady",
+      "language": "en",
+      "premium": false,
+      "version": 1,
+      "wording": "paraphrase",
+      "paraphrase": true,
+      "translationSource": "Modern simple-English paraphrase after public-domain translations; do not present as verbatim quotation",
+      "verificationStatus": "needs-edition-check"
+    }
+  ],
+  "breathingPatterns": [
+    {
+      "id": "breathing.01",
+      "key": "box",
+      "name": "Box Breathing",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 4,
+      "exhaleSeconds": 4,
+      "holdAfterExhaleSeconds": 4,
+      "defaultCycles": 6,
+      "intent": "Steady focus under pressure",
+      "difficulty": "steady",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.02",
+      "key": "deep",
+      "name": "Deep Breathing",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 6,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 8,
+      "intent": "Slow the body down",
+      "difficulty": "gentle",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.03",
+      "key": "awake",
+      "name": "Awake",
+      "inhaleSeconds": 3,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 3,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 10,
+      "intent": "Morning energy without rushing",
+      "difficulty": "steady",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.04",
+      "key": "calm",
+      "name": "Calm",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 2,
+      "exhaleSeconds": 6,
+      "holdAfterExhaleSeconds": 2,
+      "defaultCycles": 8,
+      "intent": "Settle a racing mind",
+      "difficulty": "gentle",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.05",
+      "key": "energy-boost",
+      "name": "Energy Boost",
+      "inhaleSeconds": 2,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 2,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 12,
+      "intent": "Quick lift before a task",
+      "difficulty": "steady",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.06",
+      "key": "before-exercising",
+      "name": "Before Exercising",
+      "inhaleSeconds": 3,
+      "holdAfterInhaleSeconds": 1,
+      "exhaleSeconds": 3,
+      "holdAfterExhaleSeconds": 1,
+      "defaultCycles": 8,
+      "intent": "Prepare body and attention",
+      "difficulty": "steady",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.07",
+      "key": "sos",
+      "name": "SOS Calm",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 4,
+      "exhaleSeconds": 6,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 6,
+      "intent": "First aid for a hard moment",
+      "difficulty": "gentle",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.08",
+      "key": "creativity-boost",
+      "name": "Creativity Boost",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 4,
+      "exhaleSeconds": 4,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 8,
+      "intent": "Loosen a stuck mind",
+      "difficulty": "steady",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.09",
+      "key": "unwind-work",
+      "name": "Unwind After Work",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 7,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 8,
+      "intent": "Mark the end of the workday",
+      "difficulty": "gentle",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.10",
+      "key": "before-sleep",
+      "name": "Before Sleep",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 7,
+      "exhaleSeconds": 8,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 6,
+      "intent": "Downshift toward sleep",
+      "difficulty": "gentle",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.11",
+      "key": "afternoon-nap",
+      "name": "Afternoon Rest",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 6,
+      "holdAfterExhaleSeconds": 2,
+      "defaultCycles": 10,
+      "intent": "Rest without fully sleeping",
+      "difficulty": "gentle",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.12",
+      "key": "pain-relief",
+      "name": "Pain Relief Breathing",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 6,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 10,
+      "intent": "Soften tension around discomfort",
+      "difficulty": "gentle",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.13",
+      "key": "rotate-inhalation",
+      "name": "Alternate Nostril",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 4,
+      "exhaleSeconds": 4,
+      "holdAfterExhaleSeconds": 4,
+      "defaultCycles": 8,
+      "intent": "Balance and concentration",
+      "difficulty": "deep",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.14",
+      "key": "lung-health",
+      "name": "Lung Health",
+      "inhaleSeconds": 3,
+      "holdAfterInhaleSeconds": 3,
+      "exhaleSeconds": 6,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 8,
+      "intent": "Full, unhurried breaths",
+      "difficulty": "steady",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.15",
+      "key": "before-eating",
+      "name": "Before Eating",
+      "inhaleSeconds": 4,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 4,
+      "holdAfterExhaleSeconds": 2,
+      "defaultCycles": 6,
+      "intent": "Arrive at the meal present",
+      "difficulty": "gentle",
+      "premium": true,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    },
+    {
+      "id": "breathing.16",
+      "key": "easy-calm",
+      "name": "Easy Calm",
+      "inhaleSeconds": 3,
+      "holdAfterInhaleSeconds": 0,
+      "exhaleSeconds": 5,
+      "holdAfterExhaleSeconds": 0,
+      "defaultCycles": 10,
+      "intent": "The simplest reset",
+      "difficulty": "gentle",
+      "premium": false,
+      "hapticCues": true,
+      "caution": "Stop if dizzy; never force the breath. Holds are optional."
+    }
+  ],
+  "meditation": {
+    "sounds": [
+      {
+        "id": "sound.01",
+        "key": "none",
+        "name": "None",
+        "category": "silence",
+        "assetPath": null,
+        "loop": false,
+        "defaultVolume": 0.6,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.02",
+        "key": "rain",
+        "name": "Rain",
+        "category": "nature",
+        "assetPath": "audio/sounds/rain.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.03",
+        "key": "ocean",
+        "name": "Ocean",
+        "category": "nature",
+        "assetPath": "audio/sounds/ocean.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.04",
+        "key": "forest-morning",
+        "name": "Morning Forest",
+        "category": "nature",
+        "assetPath": "audio/sounds/forest-morning.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.05",
+        "key": "forest-evening",
+        "name": "Evening Forest",
+        "category": "nature",
+        "assetPath": "audio/sounds/forest-evening.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.06",
+        "key": "wind",
+        "name": "Wind",
+        "category": "nature",
+        "assetPath": "audio/sounds/wind.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.07",
+        "key": "fire",
+        "name": "Fireplace",
+        "category": "nature",
+        "assetPath": "audio/sounds/fire.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.08",
+        "key": "river",
+        "name": "River",
+        "category": "nature",
+        "assetPath": "audio/sounds/river.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.09",
+        "key": "night-crickets",
+        "name": "Night Crickets",
+        "category": "nature",
+        "assetPath": "audio/sounds/night-crickets.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.10",
+        "key": "white-noise",
+        "name": "White Noise",
+        "category": "noise",
+        "assetPath": "audio/sounds/white-noise.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.11",
+        "key": "brown-noise",
+        "name": "Brown Noise",
+        "category": "noise",
+        "assetPath": "audio/sounds/brown-noise.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "sound.12",
+        "key": "theta-tone",
+        "name": "Theta Tone",
+        "category": "tone",
+        "assetPath": "audio/sounds/theta-tone.opus",
+        "loop": true,
+        "defaultVolume": 0.6,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      }
+    ],
+    "chimes": [
+      {
+        "id": "chime.01",
+        "key": "none",
+        "name": "None",
+        "assetPath": null,
+        "defaultVolume": 0.7,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.02",
+        "key": "bell",
+        "name": "Bell",
+        "assetPath": "audio/chimes/bell.opus",
+        "defaultVolume": 0.7,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.03",
+        "key": "bowl",
+        "name": "Singing Bowl",
+        "assetPath": "audio/chimes/bowl.opus",
+        "defaultVolume": 0.7,
+        "premium": false,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.04",
+        "key": "soft-chime",
+        "name": "Soft Chime",
+        "assetPath": "audio/chimes/soft-chime.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.05",
+        "key": "wood-block",
+        "name": "Wood Block",
+        "assetPath": "audio/chimes/wood-block.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.06",
+        "key": "bird",
+        "name": "Birdsong",
+        "assetPath": "audio/chimes/bird.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.07",
+        "key": "wind-bell",
+        "name": "Wind Bell",
+        "assetPath": "audio/chimes/wind-bell.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.08",
+        "key": "ceramic",
+        "name": "Ceramic Chime",
+        "assetPath": "audio/chimes/ceramic.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.09",
+        "key": "small-bell",
+        "name": "Small Bell",
+        "assetPath": "audio/chimes/small-bell.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.10",
+        "key": "ship-bell",
+        "name": "Ship Bell",
+        "assetPath": "audio/chimes/ship-bell.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      },
+      {
+        "id": "chime.11",
+        "key": "gong-soft",
+        "name": "Soft Gong",
+        "assetPath": "audio/chimes/gong-soft.opus",
+        "defaultVolume": 0.7,
+        "premium": true,
+        "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
+      }
+    ],
+    "chimeIntervals": [
+      {
+        "key": "none",
+        "label": "No interval chimes",
+        "seconds": null
+      },
+      {
+        "key": "every-1-min",
+        "label": "Every minute",
+        "seconds": 60
+      },
+      {
+        "key": "every-2-min",
+        "label": "Every 2 minutes",
+        "seconds": 120
+      },
+      {
+        "key": "every-5-min",
+        "label": "Every 5 minutes",
+        "seconds": 300
+      },
+      {
+        "key": "every-10-min",
+        "label": "Every 10 minutes",
+        "seconds": 600
+      },
+      {
+        "key": "halfway",
+        "label": "Halfway",
+        "seconds": null
+      },
+      {
+        "key": "before-end-1-min",
+        "label": "One minute before end",
+        "seconds": null
+      }
+    ],
+    "durationsMinutes": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60
+    ]
+  }
+}

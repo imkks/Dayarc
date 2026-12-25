@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dayarc core promise: NO internet permission. Journal never leaves the phone. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Reminders (v0.2): notifications + boot re-arm + exact alarms (degrades to inexact if not granted). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <application
+        android:name=".DayarcApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Dayarc">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="dayarc" />
+            </intent-filter>
+        </activity>
+
+        <!-- Widgets -->
+        <receiver android:name="com.dayarc.journal.widgets.QuoteWidgetProvider"
+            android:exported="true" android:label="@string/widget_quote_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quote_info" />
+        </receiver>
+        <receiver android:name="com.dayarc.journal.widgets.CheckInWidgetProvider"
+            android:exported="true" android:label="@string/widget_checkin_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_checkin_info" />
+        </receiver>
+        <receiver android:name="com.dayarc.journal.widgets.PromptWidgetProvider"
+            android:exported="true" android:label="@string/widget_prompt_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prompt_info" />
+        </receiver>
+        <receiver android:name="com.dayarc.journal.widgets.StreakWidgetProvider"
+            android:exported="true" android:label="@string/widget_streak_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_streak_info" />
+        </receiver>
+
+        <!-- Reminder firing (internal; explicit intents only) -->
+        <receiver android:name="com.dayarc.journal.widgets.reminders.ReminderReceiver" android:exported="false" />
+        <!-- Re-arm after reboot / update / timezone / clock change -->
+        <receiver android:name="com.dayarc.journal.widgets.reminders.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

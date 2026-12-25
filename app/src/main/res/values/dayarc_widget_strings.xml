@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quote_name">Dayarc quote</string>
+    <string name="widget_quote_desc">Today\'s Stoic quote, on your home screen</string>
+    <string name="widget_checkin_name">Dayarc check-in</string>
+    <string name="widget_checkin_desc">Your Day Arc and one-tap check-in</string>
+    <string name="widget_prompt_name">Dayarc prompt</string>
+    <string name="widget_prompt_desc">Today\'s journal prompt</string>
+    <string name="widget_streak_name">Dayarc streak</string>
+    <string name="widget_streak_desc">Days steady, at a glance</string>
+    <string name="widget_daily_stoic">DAILY STOIC</string>
+    <string name="widget_prompt_label">Prompt</string>
+    <string name="widget_streak_label">Streak</string>
+</resources>

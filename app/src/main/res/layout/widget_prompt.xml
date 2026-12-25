@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_prompt_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg_paper"
+    android:padding="18dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/widget_prompt_label" android:textColor="@color/dayarc_muted"
+            android:textSize="14sp" />
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_widget_mic" android:contentDescription="Speak your answer" />
+    </LinearLayout>
+    <TextView android:id="@+id/widget_prompt_text"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="10dp" android:gravity="center_vertical"
+        android:text="What is within my control today?"
+        android:textColor="@color/dayarc_ink" android:textSize="20sp"
+        android:lineSpacingMultiplier="1.2" android:fontFamily="serif" />
+</LinearLayout>
