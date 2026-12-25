@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quote_name">Dayarc Zitat</string>
+    <string name="widget_quote_desc">Das stoische Zitat von heute, auf deinem Startbildschirm</string>
+    <string name="widget_checkin_name">Dayarc Check-in</string>
+    <string name="widget_checkin_desc">Dein Day Arc und Check-in mit einem Tippen</string>
+    <string name="widget_prompt_name">Dayarc Impuls</string>
+    <string name="widget_prompt_desc">Dein Tagebuch-Impuls von heute</string>
+    <string name="widget_streak_name">Dayarc Serie</string>
+    <string name="widget_streak_desc">Stetige Tage, auf einen Blick</string>
+    <string name="widget_daily_stoic">STOIKER DES TAGES</string>
+    <string name="widget_prompt_label">Impuls</string>
+    <string name="widget_streak_label">Serie</string>
+</resources>

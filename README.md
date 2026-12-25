@@ -75,7 +75,7 @@ ships with **no INTERNET permission**, no account, and no analytics.
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Requires JDK 17 and Android SDK 35. See `BUILD-NOTES.md` for details.
+Requires JDK 17 and Android SDK 36. See `BUILD-NOTES.md` for details.
 
 ## Docs
 

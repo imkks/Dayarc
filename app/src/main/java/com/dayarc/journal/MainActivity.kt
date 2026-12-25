@@ -127,9 +127,9 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val entries by db.entries().observeAll().collectAsState(initial = emptyList())
     val favouriteIds by db.favourites().observeIds().collectAsState(initial = emptyList())
-    val storedMode by context.dataStore.data.map { it[THEME_KEY] }.collectAsState(initial = null)
-    val onboarded by context.dataStore.data.map { it[ONBOARDED_KEY] }.collectAsState(initial = null)
-    val notifAsked by context.dataStore.data.map { it[NOTIF_ASKED_KEY] ?: false }.collectAsState(initial = true)
+    val storedMode by remember(context) { context.dataStore.data.map { it[THEME_KEY] } }.collectAsState(initial = null)
+    val onboarded by remember(context) { context.dataStore.data.map { it[ONBOARDED_KEY] } }.collectAsState(initial = null)
+    val notifAsked by remember(context) { context.dataStore.data.map { it[NOTIF_ASKED_KEY] ?: false } }.collectAsState(initial = true)
     val mode = storedMode?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: defaultThemeMode()
 
     var route by remember { mutableStateOf<Route>(Route.Today) }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quote_name">Citation Dayarc</string>
+    <string name="widget_quote_desc">La citation stoïcienne du jour, sur ton écran d\'accueil</string>
+    <string name="widget_checkin_name">Check-in Dayarc</string>
+    <string name="widget_checkin_desc">Ton Day Arc et check-in en un toucher</string>
+    <string name="widget_prompt_name">Invite Dayarc</string>
+    <string name="widget_prompt_desc">Ton invite de journal du jour</string>
+    <string name="widget_streak_name">Série Dayarc</string>
+    <string name="widget_streak_desc">Jours réguliers, en un coup d\'œil</string>
+    <string name="widget_daily_stoic">STOÏCIEN DU JOUR</string>
+    <string name="widget_prompt_label">Invite</string>
+    <string name="widget_streak_label">Série</string>
+</resources>

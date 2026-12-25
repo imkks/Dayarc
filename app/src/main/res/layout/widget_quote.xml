@@ -15,7 +15,8 @@
         android:text="“The impediment to action advances action.”"
         android:textColor="@android:color/white" android:textSize="24sp"
         android:lineSpacingMultiplier="1.15" android:fontFamily="serif" />
-    <View android:layout_width="match_parent" android:layout_height="1dp"
+    <ImageView android:layout_width="match_parent" android:layout_height="1dp"
+        android:contentDescription="@null"
         android:background="@color/dayarc_sage_light" android:alpha="0.45" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="10dp" android:orientation="horizontal">

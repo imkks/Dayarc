@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quote_name">Dayarc उद्धरण</string>
+    <string name="widget_quote_desc">आज का स्टोइक उद्धरण, आपकी होम स्क्रीन पर</string>
+    <string name="widget_checkin_name">Dayarc चेक-इन</string>
+    <string name="widget_checkin_desc">आपका Day Arc और एक-टैप चेक-इन</string>
+    <string name="widget_prompt_name">Dayarc प्रॉम्प्ट</string>
+    <string name="widget_prompt_desc">आज का आपका जर्नल प्रॉम्प्ट</string>
+    <string name="widget_streak_name">Dayarc स्ट्रीक</string>
+    <string name="widget_streak_desc">स्थिर दिन, एक नज़र में</string>
+    <string name="widget_daily_stoic">आज का स्टोइक</string>
+    <string name="widget_prompt_label">प्रॉम्प्ट</string>
+    <string name="widget_streak_label">स्ट्रीक</string>
+</resources>

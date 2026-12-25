@@ -45,13 +45,3 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-tasks.withType<JavaCompile>().configureEach {
-    options.isIncremental = false
-    options.isFork = false
-}
-
-// No Java sources in this project (Room/KSP generate Kotlin). AGP's javac
-// worker daemon cannot connect in this sandbox (loopback TCP policy), so
-// skip the empty javac task; R/BuildConfig come from AGP's generated jars.
-tasks.matching { it.name == "compileDebugJavaWithJavac" || it.name == "compileReleaseJavaWithJavac" }
-    .configureEach { enabled = false }

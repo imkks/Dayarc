@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quote_name">Cita Dayarc</string>
+    <string name="widget_quote_desc">La cita estoica de hoy, en tu pantalla de inicio</string>
+    <string name="widget_checkin_name">Registro Dayarc</string>
+    <string name="widget_checkin_desc">Tu Day Arc y registro con un toque</string>
+    <string name="widget_prompt_name">Tema Dayarc</string>
+    <string name="widget_prompt_desc">Tu tema de diario de hoy</string>
+    <string name="widget_streak_name">Racha Dayarc</string>
+    <string name="widget_streak_desc">Días constantes, de un vistazo</string>
+    <string name="widget_daily_stoic">ESTOICO DEL DÍA</string>
+    <string name="widget_prompt_label">Tema</string>
+    <string name="widget_streak_label">Racha</string>
+</resources>
