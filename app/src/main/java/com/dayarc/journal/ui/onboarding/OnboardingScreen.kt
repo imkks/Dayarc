@@ -158,19 +158,15 @@ private fun WelcomeLanguageStep(
             color = Ink,
         )
         Spacer(Modifier.height(8.dp))
-        Text(
-            "STOIC JOURNAL",
-            fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 3.sp, color = Muted,
-        )
         Spacer(Modifier.height(48.dp))
         Text(
-            "The still point of your day.",
+            "The still point of your day",
             fontFamily = serifFamily, fontSize = 32.sp, lineHeight = 36.sp,
             color = Ink, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            "A three-minute ritual. No account. Works offline.",
+            "A three-minute ritual, morning to evening",
             fontFamily = sansFamily, fontSize = 17.sp, lineHeight = 24.sp,
             color = Muted, textAlign = TextAlign.Center,
         )
@@ -226,7 +222,7 @@ private fun WelcomeLanguageStep(
             Text("Skip for now", fontFamily = sansFamily, fontSize = 16.sp, color = Muted)
         }
         Text(
-            "No account · Works offline · Your journal stays on this phone",
+            "Your journal stays on this phone",
             fontFamily = sansFamily, fontSize = 14.sp, lineHeight = 20.sp,
             color = Muted, textAlign = TextAlign.Center,
         )
@@ -288,7 +284,7 @@ private fun GoalsStep(
         Spacer(Modifier.height(24.dp))
         Text(
             "GETTING TO KNOW YOU",
-            fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp, color = Muted,
+            fontFamily = sansFamily, fontSize = 13.sp, color = Muted,
         )
         Spacer(Modifier.height(8.dp))
         Text(
@@ -443,7 +439,14 @@ private fun SelectionDot(selected: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
-            Text("✓", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Canvas(Modifier.size(16.dp)) {
+                val path = Path().apply {
+                    moveTo(size.width * 0.18f, size.height * 0.55f)
+                    lineTo(size.width * 0.42f, size.height * 0.78f)
+                    lineTo(size.width * 0.84f, size.height * 0.24f)
+                }
+                drawPath(path, Color.White, style = Stroke(2.4.dp.toPx(), cap = StrokeCap.Round))
+            }
         }
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -135,7 +136,7 @@ fun TodayScreen(
                 Column(Modifier.padding(24.dp)) {
                     SectionLabel("${slot.label} check-in · 3 min")
                     Spacer(Modifier.height(12.dp))
-                    Text(if (doneSlots.contains(slot.name)) "Done for this ${slot.label.lowercase()}." else "Begin the day steady",
+                    Text(if (doneSlots.contains(slot.name)) "Done for this ${slot.label.lowercase()}" else when (slot) { DaySlot.MORNING -> "Begin steady"; DaySlot.AFTERNOON -> "Pause and notice"; DaySlot.EVENING -> "Reflect and close" },
                         style = MaterialTheme.typography.headlineMedium)
                     Spacer(Modifier.height(8.dp))
                     Text("Mood, gratitude, one intention.", style = MaterialTheme.typography.bodyLarge,
@@ -281,7 +282,7 @@ fun CompletionScreen(streak: Int, weekDots: List<Boolean>, quote: Quote, onBreat
         Spacer(Modifier.height(32.dp))
         QuotePoster(quote, Modifier.fillMaxWidth())
         Spacer(Modifier.height(12.dp))
-        Text("Dayarc · Day $streak", style = MaterialTheme.typography.bodyMedium,
+        Text("Day $streak", style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(24.dp))
         PrimaryButton("Share this card", {
@@ -310,12 +311,8 @@ fun LibraryScreen(content: ContentPack, onOpenSeries: (Series) -> Unit, onBreath
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            SectionLabel("Library")
-            Spacer(Modifier.height(8.dp))
-            Text("Guided series,\non this phone.", style = MaterialTheme.typography.displayMedium)
+            Text("Guided series", style = MaterialTheme.typography.displayMedium)
             Spacer(Modifier.height(12.dp))
-            Text("Downloaded · Works offline · No account", style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(16.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 categories.forEach { c ->
@@ -339,7 +336,7 @@ fun LibraryScreen(content: ContentPack, onOpenSeries: (Series) -> Unit, onBreath
                         Text(series.promise, style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
                         Spacer(Modifier.height(8.dp))
-                        Text("${series.days} days · First ${series.freeDays} free",
+                        Text("${series.days} days, first ${series.freeDays} free",
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -365,7 +362,7 @@ fun SeriesScreen(series: Series, index: Int, onBack: () -> Unit, onWrite: (Strin
         Spacer(Modifier.height(8.dp))
         Text(series.promise, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
-        Text("${series.days} days · First ${series.freeDays} free", style = MaterialTheme.typography.labelSmall,
+        Text("${series.days} days, first ${series.freeDays} free", style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(24.dp))
         series.arc.forEachIndexed { i, dayTitle ->
@@ -428,7 +425,7 @@ fun InspirationsScreen(content: ContentPack, favourites: Set<String>, onToggleFa
                 Text("“${quote.text}”", fontFamily = Serif, fontWeight = FontWeight.Medium, fontSize = 32.sp,
                     lineHeight = 40.sp, color = Cream, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(24.dp))
-                Text(quote.displayAttribution.uppercase(), style = MaterialTheme.typography.labelMedium,
+                Text(quote.displayAttribution, style = MaterialTheme.typography.labelMedium,
                     color = Cream.copy(alpha = 0.65f), textAlign = TextAlign.Center)
             }
         }
@@ -507,8 +504,9 @@ fun BreathingScreen(patterns: List<BreathingPattern> = emptyList(), onBack: () -
             }
             pattern?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(it.intent + if (it.caution.isNotBlank()) " · " + it.caution else "",
-                    style = MaterialTheme.typography.bodyMedium, color = Cream.copy(alpha = 0.65f), textAlign = TextAlign.Center)
+                Text(it.intent + if (it.caution.isNotBlank()) ". " + it.caution else "",
+                    style = MaterialTheme.typography.bodyMedium, color = Cream.copy(alpha = 0.65f),
+                    textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -561,7 +559,7 @@ fun ThoughtRecordScreen(onBack: () -> Unit, onSave: (String) -> Unit) {
         Spacer(Modifier.height(8.dp))
         SectionLabel("Thought record")
         Spacer(Modifier.height(8.dp))
-        Text("Untangle one thought.", style = MaterialTheme.typography.headlineLarge)
+        Text("Untangle one thought", style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(24.dp))
         listOf(
             arrayOf("The thought", "What went through your mind?", thought),
@@ -579,8 +577,6 @@ fun ThoughtRecordScreen(onBack: () -> Unit, onSave: (String) -> Unit) {
             onSave("Thought: $thought\n\nChallenge: $challenge\n\nSteadier thought: $alternative")
         }, Modifier.fillMaxWidth(), icon = DayarcIcons.Check)
         Spacer(Modifier.height(12.dp))
-        Text("Saved on this phone · Works offline", style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -606,7 +602,7 @@ fun EditorScreen(title: String, seed: String, onBack: () -> Unit, onSave: (Strin
         OutlinedTextField(
             value = text, onValueChange = { text = it; saved = false },
             modifier = Modifier.fillMaxWidth().weight(1f),
-            placeholder = { Text("Write freely. No one else will read this.") },
+            placeholder = { Text("Write freely") },
             shape = RoundedCornerShape(16.dp),
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = Serif, fontSize = 20.sp, lineHeight = 28.sp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -635,9 +631,7 @@ fun HistoryScreen(entries: List<Entry>, onOpen: (Entry) -> Unit, onWrite: () -> 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            SectionLabel("History")
-            Spacer(Modifier.height(8.dp))
-            Text("Your journey so far.", style = MaterialTheme.typography.displayMedium)
+            Text("History", style = MaterialTheme.typography.displayMedium)
             Spacer(Modifier.height(16.dp))
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(),
                 placeholder = { Text("Search journal") }, leadingIcon = { Icon(DayarcIcons.Search, null) },
@@ -646,9 +640,9 @@ fun HistoryScreen(entries: List<Entry>, onOpen: (Entry) -> Unit, onWrite: () -> 
         }
         if (filtered.isEmpty()) item {
             Column(Modifier.fillMaxWidth().padding(vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Nothing here yet.", style = MaterialTheme.typography.titleLarge)
+                Text("Nothing here yet", style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(8.dp))
-                Text("Your first check-in will begin the story.", style = MaterialTheme.typography.bodyLarge,
+                Text("Your first check-in starts it", style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(16.dp))
                 PrimaryButton("Write an entry", onWrite, icon = DayarcIcons.Edit)
@@ -676,7 +670,7 @@ fun HistoryScreen(entries: List<Entry>, onOpen: (Entry) -> Unit, onWrite: () -> 
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3)
                         }
                         Spacer(Modifier.height(8.dp))
-                        Text(entry.type.replaceFirstChar { it.uppercase() } + (entry.slot?.let { " · ${it.lowercase().replaceFirstChar { c -> c.uppercase() }}" } ?: ""),
+                        Text(entry.type.replaceFirstChar { it.uppercase() } + (entry.slot?.let { ", ${it.lowercase().replaceFirstChar { c -> c.uppercase() }}" } ?: ""),
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -725,19 +719,17 @@ fun SettingsScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp)) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) { Icon(DayarcIcons.ArrowBack, "Back") }
         Spacer(Modifier.height(8.dp))
-        SectionLabel(stringResource(R.string.settings_title))
-        Spacer(Modifier.height(8.dp))
-        Text("Your data, your phone.", style = MaterialTheme.typography.displayMedium)
+        Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.displayMedium)
         Spacer(Modifier.height(16.dp))
         Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
             Column(Modifier.padding(24.dp)) {
                 Icon(DayarcIcons.Lock, null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.height(12.dp))
-                Text("Your journal never leaves this phone.", fontFamily = Serif, fontWeight = FontWeight.SemiBold,
+                Text("Your journal never leaves this phone", fontFamily = Serif, fontWeight = FontWeight.SemiBold,
                     fontSize = 22.sp, lineHeight = 28.sp, color = MaterialTheme.colorScheme.onSurface)
                 Spacer(Modifier.height(8.dp))
-                Text("Dayarc has no account and no internet permission. Everything works in airplane mode, forever.",
+                Text("No account, no internet permission. Works in airplane mode.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -813,7 +805,7 @@ fun SettingsScreen(
             Text("Export journal (JSON)", style = MaterialTheme.typography.labelLarge)
         }
         Spacer(Modifier.height(24.dp))
-        Text("Dayarc 0.2.1 · Stoic Journal\nA steady mind, every day.",
+        Text("Dayarc 0.2.1\nA steady mind, every day",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

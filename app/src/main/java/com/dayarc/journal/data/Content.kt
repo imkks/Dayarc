@@ -15,7 +15,7 @@ data class Quote(
     val attribution: String = author,
 ) {
     val displayAttribution: String
-        get() = if (paraphrase) "after $author · $source" else "$author · $source"
+        get() = if (paraphrase) "after $author, $source" else "$author, $source"
 }
 data class BreathingPattern(
     val id: String, val key: String, val name: String,

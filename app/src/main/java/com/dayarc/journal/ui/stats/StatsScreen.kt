@@ -126,7 +126,7 @@ fun StatsScreen(
             Spacer(Modifier.height(20.dp))
             Text(
                 "${state.currentStreakDays} days steady",
-                fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp, color = Muted,
+                fontFamily = sansFamily, fontSize = 13.sp, color = Muted,
             )
             Spacer(Modifier.height(8.dp))
             Text(

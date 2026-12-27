@@ -37,7 +37,7 @@ fun SectionLabel(text: String, color: Color = MaterialTheme.colorScheme.onSurfac
 }
 
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = DayarcIcons.ArrowRight) {
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
     Button(
         onClick = onClick, modifier = modifier.heightIn(min = 56.dp),
         shape = RoundedCornerShape(16.dp),
@@ -93,13 +93,12 @@ fun DayArc(progress: Float, ritualFraction: Float, streak: Int, modifier: Modifi
             val cx = left + arcW / 2f + (arcW / 2f) * cos(angle).toFloat()
             val cy = top + arcH / 2f - (arcH / 2f) * sin(angle).toFloat()
             drawCircle(clay, radius = 11f, center = Offset(cx, cy))
-            drawCircle(Color.White.copy(alpha = 0.35f), radius = 17f, center = Offset(cx, cy))
         }
         Spacer(Modifier.width(16.dp))
         Column(horizontalAlignment = Alignment.End) {
-            Text("$streak", fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 44.sp, color = ink)
-            Text(if (streak == 1) "day streak" else "day streak", style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("$streak", fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 44.sp, color = ink, maxLines = 1)
+            Text("day streak", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
     }
 }
@@ -118,7 +117,7 @@ fun QuotePoster(quote: Quote, modifier: Modifier = Modifier, dark: Boolean = fal
         Text("“${quote.text}”", fontFamily = Serif, fontWeight = FontWeight.Medium,
             fontSize = if (big) 32.sp else 24.sp, lineHeight = if (big) 40.sp else 32.sp, color = Cream)
         Spacer(Modifier.height(16.dp))
-        Text(quote.displayAttribution.uppercase(), style = MaterialTheme.typography.labelMedium, color = Cream.copy(alpha = 0.75f))
+        Text(quote.displayAttribution, style = MaterialTheme.typography.labelMedium, color = Cream.copy(alpha = 0.75f))
     }
 }
 

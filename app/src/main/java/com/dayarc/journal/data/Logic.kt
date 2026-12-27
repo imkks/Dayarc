@@ -64,10 +64,10 @@ enum class DaySlot(val label: String, val subtitle: String) {
 }
 
 fun greetingFor(time: LocalTime): String = when {
-    time.hour < 5 -> "Still awake."
-    time.hour < 12 -> "Good morning."
-    time.hour < 18 -> "Good afternoon."
-    else -> "Good evening."
+    time.hour < 5 -> "Still awake"
+    time.hour < 12 -> "Good morning"
+    time.hour < 18 -> "Good afternoon"
+    else -> "Good evening"
 }
 
 /** 0f at 06:00 → 1f at 20:00, clamped; drives the sun disc on the Day Arc. */

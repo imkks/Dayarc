@@ -128,7 +128,7 @@ fun WeeklyReviewScreen(
                 }
                 Text(
                     "WEEKLY REVIEW",
-                    fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp,
+                    fontFamily = sansFamily, fontSize = 13.sp,
                     color = Muted, textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
                 )
@@ -476,8 +476,8 @@ private fun QuotePoster(
             Spacer(Modifier.height(16.dp))
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    state.quoteAttribution.uppercase(),
-                    fontFamily = sansFamily, fontSize = 13.sp, letterSpacing = 0.4.sp,
+                    state.quoteAttribution,
+                    fontFamily = sansFamily, fontSize = 13.sp,
                     color = Color(0xFFF3EFE4), modifier = Modifier.weight(1f),
                 )
                 Text(

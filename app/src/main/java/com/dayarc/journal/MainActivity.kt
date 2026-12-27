@@ -334,7 +334,7 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
                     }
                     is Route.SeriesDetail -> SeriesScreen(r.series, r.index,
                         onBack = { route = Route.Library },
-                        onWrite = { title, seed -> route = Route.Editor("${r.series.title} · $title", seed) })
+                        onWrite = { title, seed -> route = Route.Editor("${r.series.title}, $title", seed) })
                     is Route.EntryDetail -> EntryScreen(r.entry,
                         onBack = { route = Route.History },
                         onDelete = { scope.launch { db.entries().delete(r.entry.id) }; route = Route.History })
@@ -411,7 +411,7 @@ private fun weeklyState(entries: List<Entry>, content: ContentPack, today: Local
             .map { ReviewTheme(it.key.replaceFirstChar { c -> c.uppercase() }, it.value.size) },
         quote = q.text,
         quoteAttribution = "— ${q.displayAttribution}",
-        weekLabel = "Dayarc · Week $weekNo",
+        weekLabel = "Week $weekNo",
         nextSeriesTitle = content.series.getOrNull(weekNo % content.series.size)?.title
             ?: content.series.first().title,
     )
