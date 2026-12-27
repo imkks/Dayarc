@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dayarc.journal.data.*
@@ -106,17 +107,24 @@ fun TodayScreen(
             SectionLabel(today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())))
             Spacer(Modifier.height(8.dp))
             Text(greetingFor(now), style = MaterialTheme.typography.displayMedium)
-            Spacer(Modifier.height(8.dp))
-            Text("One steady thought is enough.", style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(24.dp))
             Box(Modifier.clickable(onClick = onStats)) { DayArc(dayProgress(now), ritualFraction, streak) }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth()) {
                 DaySlot.entries.forEach { s ->
-                    Text(s.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-                        color = if (s == slot) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = if (s == slot) FontWeight.SemiBold else FontWeight.Normal)
+                    val done = doneSlots.contains(s.name)
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.size(12.dp).clip(CircleShape)
+                            .background(if (done) MaterialTheme.colorScheme.primary else Color.Transparent)
+                            .border(1.4.dp, when { done -> MaterialTheme.colorScheme.primary; s == slot -> MaterialTheme.colorScheme.onSurface; else -> MaterialTheme.colorScheme.outline }, CircleShape))
+                        Spacer(Modifier.height(8.dp))
+                        Text(s.label, style = MaterialTheme.typography.labelLarge, maxLines = 1,
+                            color = if (s == slot) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(when { done -> "Done"; s == slot -> "Now"; else -> when (s) { DaySlot.MORNING -> "Begin"; DaySlot.AFTERNOON -> "Pause"; DaySlot.EVENING -> "Reflect" } },
+                            style = MaterialTheme.typography.labelSmall, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }
@@ -127,34 +135,12 @@ fun TodayScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
             ) {
                 Column(Modifier.padding(24.dp)) {
-                    SectionLabel("${slot.label} check-in · 3 min")
+                    SectionLabel("${slot.label} check-in")
                     Spacer(Modifier.height(12.dp))
                     Text(if (doneSlots.contains(slot.name)) "Done for this ${slot.label.lowercase()}." else "Begin the day steady",
                         style = MaterialTheme.typography.headlineMedium)
-                    Spacer(Modifier.height(8.dp))
-                    Text("Mood, gratitude, one intention.", style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(16.dp))
                     PrimaryButton(if (doneSlots.contains(slot.name)) "Check in again" else "Start check-in", onCheckIn, Modifier.fillMaxWidth())
-                }
-            }
-        }
-        item {
-            Column {
-                DaySlot.entries.forEach { s ->
-                    val done = doneSlots.contains(s.name)
-                    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(16.dp).clip(CircleShape)
-                            .background(if (done) MaterialTheme.colorScheme.primary else Color.Transparent)
-                            .border(1.4.dp, when { done -> MaterialTheme.colorScheme.primary; s == slot -> MaterialTheme.colorScheme.onSurface; else -> MaterialTheme.colorScheme.outline }, CircleShape))
-                        Spacer(Modifier.width(16.dp))
-                        Text(s.label, style = MaterialTheme.typography.titleMedium)
-                        Spacer(Modifier.width(12.dp))
-                        Text(when { done -> "Done"; s == slot -> "Start now"; else -> s.subtitle },
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = if (s == slot && !done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = if (s == slot && !done) FontWeight.SemiBold else FontWeight.Normal)
-                    }
                 }
             }
         }
@@ -172,11 +158,6 @@ fun TodayScreen(
                 Spacer(Modifier.width(12.dp))
                 IconLabelButton(DayarcIcons.Edit, "Write", { onWrite(prompt.text, "") })
             }
-        }
-        item {
-            SectionLabel("Today's affirmation")
-            Spacer(Modifier.height(8.dp))
-            Text(content.affirmationFor(today), fontFamily = Serif, fontSize = 20.sp, lineHeight = 28.sp)
         }
         item { QuotePoster(quote, Modifier.fillMaxWidth()) }
         item {
@@ -224,7 +205,7 @@ fun CheckInScreen(slot: DaySlot, prompt: Prompt, onDone: (mood: Int, gratitude: 
         Text("How does today feel, honestly?", style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(24.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            (0..4).forEach { m -> MoodFace(m, mood == m) { mood = m } }
+            (0..4).forEach { m -> MoodFace(m, mood == m, { mood = m }, Modifier.weight(1f)) }
         }
         Spacer(Modifier.height(36.dp))
         Text(prompt.text, style = MaterialTheme.typography.headlineMedium)
@@ -381,6 +362,7 @@ fun SeriesScreen(series: Series, index: Int, onBack: () -> Unit, onWrite: (Strin
 
 /* ---------------- Inspirations ---------------- */
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun InspirationsScreen(content: ContentPack, favourites: Set<String>, onToggleFavourite: (String) -> Unit, onReflect: (Quote) -> Unit) {
     val filters = listOf("All", "Courage", "Patience", "Purpose", "Perspective", "Favourites")
@@ -410,7 +392,8 @@ fun InspirationsScreen(content: ContentPack, favourites: Set<String>, onToggleFa
         }
         HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
             val quote = quotes[page]
-            Column(Modifier.fillMaxSize().padding(horizontal = 32.dp), verticalArrangement = Arrangement.Center,
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 24.dp),
+                verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Canvas(Modifier.size(width = 56.dp, height = 24.dp)) {
                     drawArc(Clay, 180f, 180f, false, Offset(2f, 2f),
@@ -419,22 +402,18 @@ fun InspirationsScreen(content: ContentPack, favourites: Set<String>, onToggleFa
                     drawCircle(Clay, 4f, Offset(size.width / 2, size.height - 8f))
                 }
                 Spacer(Modifier.height(32.dp))
-                Text("“${quote.text}”", fontFamily = Serif, fontWeight = FontWeight.Medium, fontSize = 32.sp,
-                    lineHeight = 40.sp, color = Cream, textAlign = TextAlign.Center)
+                Text("“${quote.text}”", fontFamily = Serif, fontWeight = FontWeight.Medium, fontSize = 28.sp,
+                    lineHeight = 36.sp, color = Cream, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(24.dp))
                 Text(quote.displayAttribution.uppercase(), style = MaterialTheme.typography.labelMedium,
                     color = Cream.copy(alpha = 0.65f), textAlign = TextAlign.Center)
             }
         }
-        Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            quotes.indices.take(8).forEach { i ->
-                Box(Modifier.size(8.dp).clip(CircleShape)
-                    .background(if (pager.currentPage == i) Clay else Cream.copy(alpha = 0.3f)))
-            }
-        }
+        Text("${pager.currentPage + 1} of ${quotes.size}", style = MaterialTheme.typography.labelSmall,
+            color = Cream.copy(alpha = 0.55f), modifier = Modifier.align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(16.dp))
         val current = quotes[pager.currentPage.coerceIn(0, quotes.lastIndex)]
-        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             IconLabelButton(DayarcIcons.Volume, "Listen", { speak(current.text) }, tint = Cream)
             IconLabelButton(if (favourites.contains(current.id)) DayarcIcons.Heart else DayarcIcons.HeartOutline,
                 "Favourite", { onToggleFavourite(current.id) }, tint = if (favourites.contains(current.id)) Clay else Cream)
@@ -482,7 +461,8 @@ fun BreathingScreen(patterns: List<BreathingPattern> = emptyList(), onBack: () -
     val target = phases[phaseIndex].third
     val scale by animateFloatAsState(target, tween(phases[phaseIndex].second * 1000, easing = LinearEasing), label = "breath")
     Column(
-        Modifier.fillMaxSize().background(BreathDark).padding(horizontal = 24.dp, vertical = 16.dp),
+        Modifier.fillMaxSize().background(BreathDark).verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -502,11 +482,13 @@ fun BreathingScreen(patterns: List<BreathingPattern> = emptyList(), onBack: () -
             pattern?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(it.intent + if (it.caution.isNotBlank()) " · " + it.caution else "",
-                    style = MaterialTheme.typography.bodyMedium, color = Cream.copy(alpha = 0.65f), textAlign = TextAlign.Center)
+                    style = MaterialTheme.typography.bodyMedium, color = Cream.copy(alpha = 0.65f),
+                    textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.height(16.dp))
-        Box(Modifier.size(288.dp).semantics { contentDescription = "${phases[phaseIndex].first}, $secondsLeft seconds. Cycle ${cycles + 1}." },
+        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(minOf(288.dp, maxWidth)).semantics { contentDescription = "${phases[phaseIndex].first}, $secondsLeft seconds. Cycle ${cycles + 1}." },
             contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
                 val center = Offset(size.width / 2, size.height / 2)
@@ -522,12 +504,13 @@ fun BreathingScreen(patterns: List<BreathingPattern> = emptyList(), onBack: () -
                 Text("$secondsLeft", fontFamily = Serif, fontSize = 40.sp, color = Cream.copy(alpha = 0.85f))
             }
         }
+        }
         Spacer(Modifier.height(16.dp))
         Text("Follow the circle, or the gentle pulse in your hand.", style = MaterialTheme.typography.bodyMedium,
             color = Cream.copy(alpha = 0.6f), textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text("Cycle ${cycles + 1}", style = MaterialTheme.typography.labelLarge, color = Cream.copy(alpha = 0.8f))
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(32.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             OutlinedButton(onClick = { running = !running }, modifier = Modifier.heightIn(min = 56.dp), shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Cream)) {
@@ -587,7 +570,7 @@ fun EditorScreen(title: String, seed: String, onBack: () -> Unit, onSave: (Strin
     LaunchedEffect(text) {
         if (text.isNotBlank()) { delay(900); onSave(title, text); saved = true }
     }
-    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) { Icon(DayarcIcons.ArrowBack, "Back") }
             Spacer(Modifier.weight(1f))

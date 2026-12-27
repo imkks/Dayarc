@@ -97,9 +97,9 @@ fun DayArc(progress: Float, ritualFraction: Float, streak: Int, modifier: Modifi
         }
         Spacer(Modifier.width(16.dp))
         Column(horizontalAlignment = Alignment.End) {
-            Text("$streak", fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 44.sp, color = ink)
+            Text("$streak", fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 44.sp, color = ink, maxLines = 1)
             Text(if (streak == 1) "day streak" else "day streak", style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
     }
 }
@@ -168,11 +168,11 @@ val MoodLabels = listOf("Heavy", "Low", "Steady", "Light", "Bright")
 
 /** Line face drawn on canvas; mouth curve encodes mood. */
 @Composable
-fun MoodFace(mood: Int, selected: Boolean, onClick: () -> Unit) {
+fun MoodFace(mood: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val clay = MaterialTheme.colorScheme.primary
     val ink = MaterialTheme.colorScheme.onSurface
     val ring = if (selected) clay else MaterialTheme.colorScheme.outline
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.size(56.dp).clip(CircleShape)
                 .background(if (selected) clay.copy(alpha = 0.12f) else Color.Transparent)
@@ -196,6 +196,6 @@ fun MoodFace(mood: Int, selected: Boolean, onClick: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         Text(MoodLabels[mood], style = MaterialTheme.typography.labelSmall,
             color = if (selected) clay else MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center, maxLines = 1)
     }
 }

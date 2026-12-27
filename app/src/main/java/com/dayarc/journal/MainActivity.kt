@@ -441,7 +441,9 @@ private fun BottomBar(current: Route, onSelect: (Route) -> Unit) {
                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                     })
                 Spacer(Modifier.height(4.dp))
-                Text(label, style = MaterialTheme.typography.labelSmall,
+                Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     color = when {
                         selected -> if (dark) Cream else MaterialTheme.colorScheme.primary
                         dark -> Cream.copy(alpha = 0.75f)
