@@ -26,11 +26,13 @@ object DayarcWidgets {
             QuoteWidgetProvider::class.java, CheckInWidgetProvider::class.java,
             PromptWidgetProvider::class.java, StreakWidgetProvider::class.java,
         ).forEach { cls ->
-            val ids = mgr.getAppWidgetIds(ComponentName(context, cls))
-            if (ids.isNotEmpty()) {
-                val provider = cls.getDeclaredConstructor().newInstance() as AppWidgetProvider
-                provider.onUpdate(context, mgr, ids)
-            }
+            runCatching {
+                val ids = mgr.getAppWidgetIds(ComponentName(context, cls))
+                if (ids.isNotEmpty()) {
+                    val provider = cls.getDeclaredConstructor().newInstance() as AppWidgetProvider
+                    provider.onUpdate(context, mgr, ids)
+                }
+            } // a widget failure must never crash the app
         }
     }
 }

@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -48,6 +49,7 @@ import com.dayarc.journal.widgets.reminders.ReminderPermissions
 import com.dayarc.journal.widgets.reminders.ReminderPrefs
 import com.dayarc.journal.widgets.reminders.ReminderScheduler
 import com.dayarc.journal.widgets.reminders.ReminderSlot
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -108,7 +110,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         deepLink = intent?.data?.toString()
-        ReminderScheduler.scheduleAll(this)
+        runCatching { ReminderScheduler.scheduleAll(this) } // reminders must never block launch
         setContent { DayarcRoot(deepLink) { deepLink = null } }
     }
     override fun onNewIntent(intent: Intent) {
@@ -125,11 +127,11 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
     val db = remember { DayarcDb.get(context) }
     val content = remember { ContentPack.load(context) }
     val scope = rememberCoroutineScope()
-    val entries by db.entries().observeAll().collectAsState(initial = emptyList())
-    val favouriteIds by db.favourites().observeIds().collectAsState(initial = emptyList())
-    val storedMode by remember(context) { context.dataStore.data.map { it[THEME_KEY] } }.collectAsState(initial = null)
-    val onboarded by remember(context) { context.dataStore.data.map { it[ONBOARDED_KEY] } }.collectAsState(initial = null)
-    val notifAsked by remember(context) { context.dataStore.data.map { it[NOTIF_ASKED_KEY] ?: false } }.collectAsState(initial = true)
+    val entries by remember(db) { db.entries().observeAll().catch { emit(emptyList()) } }.collectAsState(initial = emptyList())
+    val favouriteIds by remember(db) { db.favourites().observeIds().catch { emit(emptyList()) } }.collectAsState(initial = emptyList())
+    val storedMode by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[THEME_KEY] } }.collectAsState(initial = null)
+    val onboarded by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[ONBOARDED_KEY] } }.collectAsState(initial = null)
+    val notifAsked by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[NOTIF_ASKED_KEY] ?: false } }.collectAsState(initial = true)
     val mode = storedMode?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: defaultThemeMode()
 
     var route by remember { mutableStateOf<Route>(Route.Today) }
@@ -198,6 +200,11 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
     }
 
     DayarcTheme(mode) {
+        if (onboarded == null) {
+            // DataStore hasn't emitted yet: blank paper, no Today flash on fresh install.
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+            return@DayarcTheme
+        }
         if (onboarded == false) {
             OnboardingScreen(
                 selectedLanguageCode = language,

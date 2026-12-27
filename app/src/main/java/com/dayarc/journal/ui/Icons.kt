@@ -12,23 +12,45 @@ private fun icon(name: String, block: ImageVector.Builder.() -> Unit): ImageVect
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply(block).build()
 
 private fun ImageVector.Builder.p(d: String) {
-    // Simple path parser for M/L/H/V/Z/C/Q/A absolute commands used below.
+    // SVG path parser: absolute + relative M/L/H/V/C/Q/A/Z with implicit repeats.
+    // (The previous version only recognised uppercase commands while every icon
+    // below uses lowercase relative ones, so it threw NumberFormatException on
+    // first composition and crashed the app on open.)
     path(fill = SolidColor(Color.Black), pathFillType = PathFillType.NonZero) {
-        val tokens = Regex("[MLHVCQAZ]|-?\\d*\\.?\\d+").findAll(d).map { it.value }.toList()
-        var i = 0; var cmd = 'M'; var cx = 0f; var cy = 0f
+        val tokens = Regex("[MLHVCQAZmlhvcqaz]|-?\\d*\\.?\\d+").findAll(d).map { it.value }.toList()
+        var i = 0; var cmd = 'M'
+        var cx = 0f; var cy = 0f; var startX = 0f; var startY = 0f
         fun n(): Float = tokens[i++].toFloat()
+        fun isCmd(t: String) = t.length == 1 && t[0].isLetter()
         while (i < tokens.size) {
-            val t = tokens[i]
-            if (t.length == 1 && t[0].isLetter()) { cmd = t[0]; i++; if (cmd == 'Z') { close(); continue } }
-            when (cmd) {
-                'M' -> { cx = n(); cy = n(); moveTo(cx, cy); cmd = 'L' }
-                'L' -> { cx = n(); cy = n(); lineTo(cx, cy) }
-                'H' -> { cx = n(); lineTo(cx, cy) }
-                'V' -> { cy = n(); lineTo(cx, cy) }
-                'C' -> { val x1 = n(); val y1 = n(); val x2 = n(); val y2 = n(); cx = n(); cy = n(); curveTo(x1, y1, x2, y2, cx, cy) }
-                'Q' -> { val x1 = n(); val y1 = n(); cx = n(); cy = n(); quadTo(x1, y1, cx, cy) }
-                'A' -> { val rx = n(); val ry = n(); n(); val la = n() != 0f; val sw = n() != 0f; cx = n(); cy = n(); arcTo(rx, ry, 0f, la, sw, cx, cy) }
-                'Z' -> close()
+            if (isCmd(tokens[i])) { cmd = tokens[i][0]; i++ }
+            val rel = cmd.isLowerCase()
+            when (cmd.uppercaseChar()) {
+                'M' -> {
+                    val x = n(); val y = n()
+                    cx = if (rel) cx + x else x; cy = if (rel) cy + y else y
+                    moveTo(cx, cy); startX = cx; startY = cy
+                    cmd = if (rel) 'l' else 'L'
+                }
+                'L' -> { val x = n(); val y = n(); cx = if (rel) cx + x else x; cy = if (rel) cy + y else y; lineTo(cx, cy) }
+                'H' -> { val x = n(); cx = if (rel) cx + x else x; lineTo(cx, cy) }
+                'V' -> { val y = n(); cy = if (rel) cy + y else y; lineTo(cx, cy) }
+                'C' -> {
+                    var x1 = n(); var y1 = n(); var x2 = n(); var y2 = n(); var x = n(); var y = n()
+                    if (rel) { x1 += cx; y1 += cy; x2 += cx; y2 += cy; x += cx; y += cy }
+                    curveTo(x1, y1, x2, y2, x, y); cx = x; cy = y
+                }
+                'Q' -> {
+                    var x1 = n(); var y1 = n(); var x = n(); var y = n()
+                    if (rel) { x1 += cx; y1 += cy; x += cx; y += cy }
+                    quadTo(x1, y1, x, y); cx = x; cy = y
+                }
+                'A' -> {
+                    val rx = n(); val ry = n(); n(); val la = n() != 0f; val sw = n() != 0f
+                    var x = n(); var y = n(); if (rel) { x += cx; y += cy }
+                    arcTo(rx, ry, 0f, la, sw, x, y); cx = x; cy = y
+                }
+                'Z' -> { close(); cx = startX; cy = startY }
             }
         }
     }

@@ -25,7 +25,7 @@ object DayArcBitmap {
      * @param progress 0f..1f along the arc (morning=0, evening=1).
      * @param widthPx target width; height is derived (~0.42 * width).
      */
-    fun render(progress: Float, widthPx: Int = 720): Bitmap {
+    fun render(progress: Float, widthPx: Int = 480): Bitmap {
         val w = widthPx.coerceAtLeast(240)
         val h = (w * 0.42f).toInt()
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)

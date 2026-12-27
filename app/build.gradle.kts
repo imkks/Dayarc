@@ -12,10 +12,29 @@ android {
         applicationId = "com.dayarc.journal"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.1"
+        versionCode = 4
+        versionName = "0.2.2"
     }
-    buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
+    // Stable debug signing: if dayarc-debug.keystore sits at the repo root, every
+    // local build shares one identity so updates install over previous builds.
+    // (Each fresh debug keystore previously made every APK uninstallable over
+    // the last, which kept the crashing build on the phone.) CI/fresh clones
+    // without the file keep the default debug signing.
+    signingConfigs {
+        val stable = rootProject.file("dayarc-debug.keystore")
+        if (stable.exists()) create("stableDebug") {
+            storeFile = stable; storePassword = "android"
+            keyAlias = "dayarc-debug"; keyPassword = "android"
+        }
+    }
+    buildTypes {
+        debug {
+            if (rootProject.file("dayarc-debug.keystore").exists()) {
+                signingConfig = signingConfigs.getByName("stableDebug")
+            }
+        }
+        release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") }
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }

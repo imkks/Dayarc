@@ -52,12 +52,18 @@ fun shareText(context: Context, text: String, subject: String = "Dayarc") {
 fun rememberTts(): (String) -> Unit {
     val context = LocalContext.current
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
-    DisposableEffect(Unit) {
-        val engine = TextToSpeech(context) { status -> if (status == TextToSpeech.SUCCESS) tts?.language = Locale.getDefault() }
-        tts = engine
-        onDispose { engine.stop(); engine.shutdown() }
+    DisposableEffect(Unit) { onDispose { runCatching { tts?.stop(); tts?.shutdown() } } }
+    return { text ->
+        // Build TTS only when Listen is tapped, and never let a missing/disabled
+        // engine crash the screen.
+        runCatching {
+            val engine = tts ?: TextToSpeech(context) { status ->
+                if (status == TextToSpeech.SUCCESS) tts?.language = Locale.getDefault()
+            }.also { tts = it }
+            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "dayarc")
+        }
+        Unit
     }
-    return { text -> tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "dayarc") }
 }
 
 
