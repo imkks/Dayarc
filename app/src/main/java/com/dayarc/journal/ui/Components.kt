@@ -37,14 +37,14 @@ fun SectionLabel(text: String, color: Color = MaterialTheme.colorScheme.onSurfac
 }
 
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
     Button(
-        onClick = onClick, modifier = modifier.heightIn(min = 56.dp),
+        onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 56.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, fontSize = 16.sp)
-        if (icon != null) { Spacer(Modifier.width(12.dp)); Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp)) }
+        if (icon != null) { Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
+        Text(text, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -58,7 +58,7 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 @Composable
 fun IconLabelButton(icon: ImageVector, label: String, onClick: () -> Unit, tint: Color = MaterialTheme.colorScheme.onSurface) {
     Row(
-        Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)
+        Modifier.clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)
             .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 12.dp)
             .semantics { contentDescription = label },
         verticalAlignment = Alignment.CenterVertically
@@ -87,7 +87,7 @@ fun DayArc(progress: Float, ritualFraction: Float, streak: Int, modifier: Modifi
             val left = (w - arcW) / 2f; val top = h - arcH + 14f
             drawArc(hair, 180f, 180f, false, Offset(left, top), Size(arcW, arcH), style = Stroke(2.5f, cap = StrokeCap.Round))
             if (ritualFraction > 0f) drawArc(clay, 180f, 180f * ritualFraction.coerceIn(0f, 1f), false,
-                Offset(left, top), Size(arcW, arcH), style = Stroke(4f, cap = StrokeCap.Round))
+                Offset(left, top), Size(arcW, arcH), style = Stroke(size.minDimension * 0.042f, cap = StrokeCap.Round))
             drawLine(sage, Offset(0f, h - 2f), Offset(w, h - 2f), strokeWidth = 2.5f, cap = StrokeCap.Round)
             val angle = PI * (1.0 - animProgress)
             val cx = left + arcW / 2f + (arcW / 2f) * cos(angle).toFloat()
@@ -133,16 +133,16 @@ fun SeriesCover(index: Int, modifier: Modifier = Modifier) {
         val w = size.width; val h = size.height
         when (index % 4) {
             0 -> { // dawn arc
-                drawArc(fg, 180f, 180f, false, Offset(w * 0.18f, h * 0.28f), Size(w * 0.64f, h * 0.95f), style = Stroke(4f, cap = StrokeCap.Round))
-                drawCircle(Clay, 13f, Offset(w * 0.62f, h * 0.36f))
-                drawLine(fg, Offset(w * 0.1f, h * 0.76f), Offset(w * 0.9f, h * 0.76f), 4f, StrokeCap.Round)
+                drawArc(fg, 180f, 180f, false, Offset(w * 0.18f, h * 0.28f), Size(w * 0.64f, h * 0.95f), style = Stroke(size.minDimension * 0.042f, cap = StrokeCap.Round))
+                drawCircle(Clay, size.minDimension * 0.135f, Offset(w * 0.62f, h * 0.36f))
+                drawLine(fg, Offset(w * 0.1f, h * 0.76f), Offset(w * 0.9f, h * 0.76f), size.minDimension * 0.042f, StrokeCap.Round)
             }
             1 -> { // branch
                 val path = Path().apply { moveTo(w * 0.3f, h * 0.88f); quadraticTo(w * 0.42f, h * 0.5f, w * 0.66f, h * 0.16f) }
-                drawPath(path, fg, style = Stroke(4f, cap = StrokeCap.Round))
+                drawPath(path, fg, style = Stroke(size.minDimension * 0.042f, cap = StrokeCap.Round))
                 listOf(0.42f to 0.62f, 0.5f to 0.46f, 0.58f to 0.32f).forEach { (x, y) ->
-                    drawCircle(fg, 15f, Offset(w * x, h * y))
-                    drawCircle(fg.copy(alpha = 0.55f), 12f, Offset(w * (x + 0.13f), h * (y - 0.06f)))
+                    drawCircle(fg, size.minDimension * 0.156f, Offset(w * x, h * y))
+                    drawCircle(fg.copy(alpha = 0.55f), size.minDimension * 0.125f, Offset(w * (x + 0.13f), h * (y - 0.06f)))
                 }
             }
             2 -> { // mountains
@@ -151,13 +151,13 @@ fun SeriesCover(index: Int, modifier: Modifier = Modifier) {
                     lineTo(w * 0.72f, h * 0.36f); lineTo(w * 0.96f, h * 0.82f); close()
                 }
                 drawPath(path, fg.copy(alpha = 0.85f))
-                drawCircle(Clay, 12f, Offset(w * 0.78f, h * 0.24f))
+                drawCircle(Clay, size.minDimension * 0.125f, Offset(w * 0.78f, h * 0.24f))
             }
             else -> { // moon
                 drawCircle(fg, w * 0.21f, Offset(w * 0.5f, h * 0.46f))
                 drawCircle(bg, w * 0.18f, Offset(w * 0.6f, h * 0.38f))
-                drawCircle(Clay, 6f, Offset(w * 0.76f, h * 0.66f))
-                drawCircle(fg, 4f, Offset(w * 0.26f, h * 0.24f))
+                drawCircle(Clay, size.minDimension * 0.062f, Offset(w * 0.76f, h * 0.66f))
+                drawCircle(fg, size.minDimension * 0.042f, Offset(w * 0.26f, h * 0.24f))
             }
         }
     }
@@ -177,7 +177,7 @@ fun MoodFace(mood: Int, selected: Boolean, onClick: () -> Unit) {
                 .background(if (selected) clay.copy(alpha = 0.12f) else Color.Transparent)
                 .border(if (selected) 2.dp else 1.dp, ring, CircleShape)
                 .clickable(onClick = onClick)
-                .semantics { contentDescription = "Mood ${MoodLabels[mood]}${if (selected) ", selected" else ""}" },
+                .semantics { contentDescription = "Mood ${MoodLabels.getOrNull(mood) ?: ""}${if (selected) ", selected" else ""}" },
             contentAlignment = Alignment.Center
         ) {
             Canvas(Modifier.size(36.dp)) {
@@ -193,7 +193,7 @@ fun MoodFace(mood: Int, selected: Boolean, onClick: () -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(MoodLabels[mood], style = MaterialTheme.typography.labelSmall,
+        Text(MoodLabels.getOrNull(mood) ?: "", style = MaterialTheme.typography.labelSmall,
             color = if (selected) clay else MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
     }

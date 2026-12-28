@@ -90,11 +90,7 @@
     <string name="theme_dark">गहरा</string>
     <string name="theme_sunlight">धूप</string>
     <string name="settings_reminders">रिमाइंडर</string>
-    <string name="settings_lock">PIN और बायोमेट्रिक लॉक</string>
     <string name="settings_export">डायरी निर्यात करें</string>
-    <string name="settings_import">डायरी आयात करें</string>
-    <string name="settings_premium">Dayarc Premium</string>
-    <string name="settings_voucher">वाउचर कोड भुनाएँ</string>
     <string name="weekly_title">आपका सप्ताह</string>
     <string name="weekly_days_journaled">%2$d में से %1$d दिन लिखा</string>
     <string name="weekly_share_review">सारांश साझा करें</string>
@@ -102,8 +98,6 @@
     <string name="widgets_checkin">चेक-इन करें</string>
     <string name="a11y_day_arc">दिन चाप: %1$s प्रगति</string>
     <string name="a11y_breathing_state">साँस: %1$s, %2$d सेकंड</string>
-    <string name="error_voucher_invalid">यह कोड सही नहीं लग रहा। जाँचकर फिर कोशिश करें।</string>
-    <string name="premium_continue_free">मुफ़्त जारी रखें</string>
     <plurals name="streak_days">
         <item quantity="one">%d दिन स्थिर</item>
         <item quantity="other">%d दिन स्थिर</item>

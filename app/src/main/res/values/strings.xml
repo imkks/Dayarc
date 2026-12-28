@@ -90,11 +90,7 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_sunlight">Sunlight</string>
     <string name="settings_reminders">Reminders</string>
-    <string name="settings_lock">PIN &amp; biometric lock</string>
     <string name="settings_export">Export journal</string>
-    <string name="settings_import">Import journal</string>
-    <string name="settings_premium">Dayarc Premium</string>
-    <string name="settings_voucher">Redeem voucher code</string>
     <string name="weekly_title">Your week in review</string>
     <string name="weekly_days_journaled">%1$d of %2$d days journaled</string>
     <string name="weekly_share_review">Share review</string>
@@ -102,8 +98,6 @@
     <string name="widgets_checkin">Check in</string>
     <string name="a11y_day_arc">Day Arc: %1$s ritual progress</string>
     <string name="a11y_breathing_state">Breathing: %1$s, %2$d seconds</string>
-    <string name="error_voucher_invalid">That code doesn\'t look right. Check and try again.</string>
-    <string name="premium_continue_free">Continue free</string>
     <plurals name="streak_days">
         <item quantity="one">%d day steady</item>
         <item quantity="other">%d days steady</item>

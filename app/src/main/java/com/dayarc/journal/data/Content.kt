@@ -6,8 +6,9 @@ import org.json.JSONObject
 import java.time.LocalDate
 
 data class Prompt(val id: String, val theme: String, val text: String, val followUp: String)
+// Everything in Dayarc is free and open: no premium flags, no locked days.
 data class Series(val id: String, val title: String, val promise: String, val days: Int,
-                  val premium: Boolean, val freeDays: Int, val arc: List<String>)
+                  val arc: List<String>)
 data class Quote(
     val id: String, val text: String, val author: String, val source: String, val tag: String,
     /** true = modern paraphrase; UI must show "after Author", never as verbatim. */
@@ -20,7 +21,7 @@ data class Quote(
 data class BreathingPattern(
     val id: String, val key: String, val name: String,
     val inhale: Int, val holdIn: Int, val exhale: Int, val holdOut: Int,
-    val defaultCycles: Int, val intent: String, val premium: Boolean, val caution: String,
+    val defaultCycles: Int, val intent: String, val caution: String,
 )
 
 /**
@@ -58,7 +59,7 @@ class ContentPack(
             val series = root.getJSONArray("series").mapObjects { o ->
                 val arc = o.optJSONArray("arc")?.mapObjects { it.optString("title") } ?: emptyList()
                 Series(o.getString("id"), o.getString("title"), o.optString("promise"),
-                    o.optInt("days", arc.size), o.optBoolean("premium"), o.optInt("freeDays", 3), arc)
+                    o.optInt("days", arc.size), arc)
             }
             val quotes = root.getJSONArray("quotes").mapObjects { o ->
                 Quote(
@@ -75,7 +76,7 @@ class ContentPack(
                     o.getInt("inhaleSeconds"), o.getInt("holdAfterInhaleSeconds"),
                     o.getInt("exhaleSeconds"), o.getInt("holdAfterExhaleSeconds"),
                     o.optInt("defaultCycles", 6), o.optString("intent"),
-                    o.optBoolean("premium"), o.optString("caution"),
+                    o.optString("caution"),
                 )
             }
             return ContentPack(prompts, affirmations, series, quotes, breathing)

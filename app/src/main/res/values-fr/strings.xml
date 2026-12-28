@@ -90,11 +90,7 @@
     <string name="theme_dark">Sombre</string>
     <string name="theme_sunlight">Soleil</string>
     <string name="settings_reminders">Rappels</string>
-    <string name="settings_lock">Verrouillage PIN et biométrie</string>
     <string name="settings_export">Exporter le journal</string>
-    <string name="settings_import">Importer le journal</string>
-    <string name="settings_premium">Dayarc Premium</string>
-    <string name="settings_voucher">Utiliser un code</string>
     <string name="weekly_title">Ta semaine en résumé</string>
     <string name="weekly_days_journaled">%1$d jours sur %2$d écrits</string>
     <string name="weekly_share_review">Partager le résumé</string>
@@ -102,8 +98,6 @@
     <string name="widgets_checkin">Bilan</string>
     <string name="a11y_day_arc">Arc du jour : progression %1$s</string>
     <string name="a11y_breathing_state">Respiration : %1$s, %2$d secondes</string>
-    <string name="error_voucher_invalid">Ce code semble incorrect. Vérifie et réessaie.</string>
-    <string name="premium_continue_free">Continuer gratuitement</string>
     <plurals name="streak_days">
         <item quantity="one">%d jour de calme</item>
         <item quantity="other">%d jours de calme</item>

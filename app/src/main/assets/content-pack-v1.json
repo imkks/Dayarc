@@ -88,7 +88,6 @@
       "text": "Name one ordinary thing that worked today exactly as it should.",
       "followUp": "Who made that possible, even indirectly?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -102,7 +101,6 @@
       "text": "What did your body quietly do for you today without being asked?",
       "followUp": "How could you thank it with one small act tonight?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -116,7 +114,6 @@
       "text": "Think of a meal, a roof, or a road you used today. What did it spare you?",
       "followUp": "What would today have cost without it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -130,7 +127,6 @@
       "text": "Who taught you something you still use every week?",
       "followUp": "Have you ever told them? What would you say?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -144,7 +140,6 @@
       "text": "What is one hard thing from last year that now protects or helps you?",
       "followUp": "What did it teach you that comfort could not?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -158,7 +153,6 @@
       "text": "Look around the room. Choose one object with a story.",
       "followUp": "Whose hands brought it into your life?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -172,7 +166,6 @@
       "text": "What small kindness did a stranger show you recently?",
       "followUp": "How could you pass the same kindness on this week?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -186,7 +179,6 @@
       "text": "Name three sounds from today you would miss if they vanished.",
       "followUp": "Which one can you listen to on purpose tomorrow?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -200,7 +192,6 @@
       "text": "What do you have today that you once only wished for?",
       "followUp": "When did it start feeling normal?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -214,7 +205,6 @@
       "text": "Write a thank-you note you will never send.",
       "followUp": "What changes in you after writing it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -228,7 +218,6 @@
       "text": "What is one honest sentence you have been avoiding saying?",
       "followUp": "What is the smallest safe way to say it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -242,7 +231,6 @@
       "text": "Name a task that scares you because it matters, not because it is dangerous.",
       "followUp": "What is its first ten-minute step?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -256,7 +244,6 @@
       "text": "When did you last do the right thing while your hands shook?",
       "followUp": "What carried you through that moment?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -270,7 +257,6 @@
       "text": "What would you attempt this month if embarrassment cost nothing?",
       "followUp": "What is the real cost of trying?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -284,7 +270,6 @@
       "text": "Write down a fear. Then write what it is trying to protect.",
       "followUp": "Is there a braver way to protect the same thing?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -298,7 +283,6 @@
       "text": "Who needs an apology, a boundary, or a thank-you from you?",
       "followUp": "Which one can happen in the next 24 hours?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -312,7 +296,6 @@
       "text": "What opinion of yours would survive if nobody applauded it?",
       "followUp": "Why do you hold it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -326,7 +309,6 @@
       "text": "Recall a time you began before you felt ready.",
       "followUp": "What did starting teach you that waiting could not?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -340,7 +322,6 @@
       "text": "What is one comfort you could give up for a week to grow stronger?",
       "followUp": "What will you do with the space it frees?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -354,7 +335,6 @@
       "text": "If today were a training day for your character, what is the exercise?",
       "followUp": "How will you know you completed it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -368,7 +348,6 @@
       "text": "What are you waiting for right now that you cannot hurry?",
       "followUp": "What useful thing can grow in this waiting time?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -382,7 +361,6 @@
       "text": "Describe a delay that once annoyed you and later helped you.",
       "followUp": "What might today's delay be protecting?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -396,7 +374,6 @@
       "text": "Where do you demand instant results from a slow process?",
       "followUp": "What would steady progress look like this week?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -410,7 +387,6 @@
       "text": "Think of a person who tests your patience. What might their day be like?",
       "followUp": "What response would your calmest self choose?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -424,7 +400,6 @@
       "text": "What seed did you plant recently that has not sprouted yet?",
       "followUp": "What does it need from you: water, light, or simply time?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -438,7 +413,6 @@
       "text": "When did rushing cost you more than waiting would have?",
       "followUp": "What signal tells you to slow down next time?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -452,7 +426,6 @@
       "text": "Name one thing in nature that cannot be rushed.",
       "followUp": "What does its pace teach your current problem?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -466,7 +439,6 @@
       "text": "What conversation deserves a night of sleep before you reply?",
       "followUp": "What will you do with the pause?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -480,7 +452,6 @@
       "text": "Where are you judging a whole journey by one hard day?",
       "followUp": "What does the longer story say?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -494,7 +465,6 @@
       "text": "Write about a skill you built slowly, almost without noticing.",
       "followUp": "What are you building now the same way?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -508,7 +478,6 @@
       "text": "Split today's biggest worry into two lists: in my control, not in my control.",
       "followUp": "Which list deserves your next hour?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -522,7 +491,6 @@
       "text": "How will this problem look in ten years? In ten days?",
       "followUp": "What size is it, honestly, today?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -536,7 +504,6 @@
       "text": "What story are you telling about a recent setback?",
       "followUp": "Write the same facts as a neutral reporter would.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -550,7 +517,6 @@
       "text": "Whose opinion are you carrying that you never agreed to carry?",
       "followUp": "What happens if you set it down for one day?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -564,7 +530,6 @@
       "text": "Name one thing that went wrong and one thing it revealed.",
       "followUp": "What will you do differently because of the reveal?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -578,7 +543,6 @@
       "text": "Imagine a wise friend watching your week from far away.",
       "followUp": "What would they say matters most, and least?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -592,7 +556,6 @@
       "text": "What do you own that quietly owns some of your attention?",
       "followUp": "What would enough look like?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -606,7 +569,6 @@
       "text": "Describe your current challenge as weather, not as identity.",
       "followUp": "What do you do while this weather passes?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -620,7 +582,6 @@
       "text": "What would you advise someone you love in your exact situation?",
       "followUp": "Why is that advice harder to take yourself?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -634,7 +595,6 @@
       "text": "Zoom out: what is this season of life actually about?",
       "followUp": "Does today's schedule agree with that answer?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -648,7 +608,6 @@
       "text": "Who made your life easier this week in a way they may not notice?",
       "followUp": "How can you make their next week easier?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -662,7 +621,6 @@
       "text": "Think of a recent disagreement. What was the other person protecting?",
       "followUp": "What were you protecting?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -676,7 +634,6 @@
       "text": "When did you last listen to someone without preparing your reply?",
       "followUp": "Who deserves that quality of listening next?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -690,7 +647,6 @@
       "text": "Name one person you admire. What exactly do they do that you could copy?",
       "followUp": "What is your first small copy?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -704,7 +660,6 @@
       "text": "What small repair could you make in a relationship today?",
       "followUp": "What is stopping you, honestly?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -718,7 +673,6 @@
       "text": "Who would you call at 2 a.m., and who would call you?",
       "followUp": "When did you last invest in that bond?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -732,7 +686,6 @@
       "text": "Describe a kindness you received as a child that still echoes.",
       "followUp": "Who could receive the same from you now?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -746,7 +699,6 @@
       "text": "Where do you keep score in a relationship that should be a gift?",
       "followUp": "What changes if you stop counting?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -760,7 +712,6 @@
       "text": "What question could help you know a familiar person more deeply?",
       "followUp": "When will you ask it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -774,7 +725,6 @@
       "text": "Write one sentence of appreciation for someone difficult.",
       "followUp": "What does writing it loosen in you?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -788,7 +738,6 @@
       "text": "If today had a title, what would you want it to be?",
       "followUp": "What one action earns that title?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -802,7 +751,6 @@
       "text": "What work makes you lose track of time in a good way?",
       "followUp": "How can this week hold more of it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -816,7 +764,6 @@
       "text": "Imagine yourself at eighty, looking back at this year.",
       "followUp": "What would you beg yourself to start, stop, or savour?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -830,7 +777,6 @@
       "text": "What is one thing only you can do for the people around you?",
       "followUp": "Did today get any of it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -844,7 +790,6 @@
       "text": "Name a value you claim. Where did it show up in yesterday's choices?",
       "followUp": "Where did it not, and why?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -858,7 +803,6 @@
       "text": "What would a good ordinary day look like, hour by hour?",
       "followUp": "Which hour can you claim tomorrow?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -872,7 +816,6 @@
       "text": "What are you practising, whether you chose it or not?",
       "followUp": "Is that the practice you want to master?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -886,7 +829,6 @@
       "text": "Write your own one-line job description for this season of life.",
       "followUp": "What task today does not belong in it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -900,7 +842,6 @@
       "text": "What legacy fits in a single sentence?",
       "followUp": "What did you do this week that belongs in that sentence?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -914,7 +855,6 @@
       "text": "Time is the one budget everyone spends. Where did yours go today?",
       "followUp": "What purchase was worth it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -928,7 +868,6 @@
       "text": "Name one comfort you stopped noticing because it is always there.",
       "followUp": "What would one day without it teach you?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -943,7 +882,6 @@
       "text": "Who prepared something for you recently, however small?",
       "followUp": "What part of their effort was invisible?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -958,7 +896,6 @@
       "text": "What part of your home feels most like shelter today?",
       "followUp": "How can you care for that corner this week?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -972,7 +909,6 @@
       "text": "Recall a useful mistake someone forgave you for.",
       "followUp": "What did their patience make possible?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -987,7 +923,6 @@
       "text": "What did nature give you today without asking anything back?",
       "followUp": "How can you return a little care?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1002,7 +937,6 @@
       "text": "Name a tool, book, or song that arrived at the right time.",
       "followUp": "Who or what brought it to you?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1016,7 +950,6 @@
       "text": "What ability did you use today that a younger you would envy?",
       "followUp": "When did you first begin learning it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1031,7 +964,6 @@
       "text": "Think of a place that welcomed you when you needed it.",
       "followUp": "What made it feel welcoming?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1046,7 +978,6 @@
       "text": "What ordinary bill, repair, or duty quietly protects your future?",
       "followUp": "Can you see it as care rather than burden?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1060,7 +991,6 @@
       "text": "Who believes in you more steadily than you believe in yourself?",
       "followUp": "What evidence do they see?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1075,7 +1005,6 @@
       "text": "Name one thing your past self arranged for your present self.",
       "followUp": "What can present you arrange for next month?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1089,7 +1018,6 @@
       "text": "What food, drink, or rest restored you recently?",
       "followUp": "Did you receive it slowly enough to notice?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1104,7 +1032,6 @@
       "text": "Recall a door that closed and later looked like protection.",
       "followUp": "What opened because it closed?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1118,7 +1045,6 @@
       "text": "What public thing do you use freely: a road, library, park, or light?",
       "followUp": "Whose work keeps it ready for strangers?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1132,7 +1058,6 @@
       "text": "Name a flaw in someone you love that also carries a gift.",
       "followUp": "How does that change your judgement?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1147,7 +1072,6 @@
       "text": "What did you receive today before you earned anything?",
       "followUp": "How does unearned good change the day?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1162,7 +1086,6 @@
       "text": "Think of a teacher, elder, or friend whose words still guide you.",
       "followUp": "Which sentence returns most often?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1176,7 +1099,6 @@
       "text": "What is working in your life that needs no fixing today?",
       "followUp": "Can you leave it alone and enjoy it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1191,7 +1113,6 @@
       "text": "Name one pleasure that costs little and harms no one.",
       "followUp": "When will you make room for it again?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1205,7 +1126,6 @@
       "text": "Write thanks to your body for one specific act today.",
       "followUp": "What gentle request follows the thanks?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1219,7 +1139,6 @@
       "text": "What truth becomes easier when you say it early and kindly?",
       "followUp": "Who needs to hear it from you?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1234,7 +1153,6 @@
       "text": "Name a small risk that could make your life larger.",
       "followUp": "What is the safest first version of it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1249,7 +1167,6 @@
       "text": "Where are you waiting for permission you already have?",
       "followUp": "What would acting without applause look like?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1263,7 +1180,6 @@
       "text": "What did you once fear that now feels ordinary?",
       "followUp": "What does that prove about the next fear?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1278,7 +1194,6 @@
       "text": "Choose one avoided message, bill, or conversation.",
       "followUp": "What is the first line, number, or step?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1293,7 +1208,6 @@
       "text": "When is silence protecting peace, and when is it hiding fear?",
       "followUp": "Which kind is yours today?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1307,7 +1221,6 @@
       "text": "What would you do if being judged was guaranteed either way?",
       "followUp": "Which judgement could you respect?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1322,7 +1235,6 @@
       "text": "Name a boundary that would protect your time or energy.",
       "followUp": "How can you state it in one calm sentence?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1337,7 +1249,6 @@
       "text": "What failure could teach you something success cannot?",
       "followUp": "Why might it still be worth attempting?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1351,7 +1262,6 @@
       "text": "Recall a moment you stood alone for something right.",
       "followUp": "What inner voice helped you stay?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1366,7 +1276,6 @@
       "text": "What part of your story are you ready to stop hiding?",
       "followUp": "Who is a safe first witness?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1380,7 +1289,6 @@
       "text": "Where does comfort cost more than effort would?",
       "followUp": "What exchange are you making?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1395,7 +1303,6 @@
       "text": "Name one skill you are willing to be bad at in public.",
       "followUp": "Who could practise beside you?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1409,7 +1316,6 @@
       "text": "What apology would free you even if it is not accepted?",
       "followUp": "What words keep it honest and brief?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1423,7 +1329,6 @@
       "text": "If fear had useful information, what is it pointing to?",
       "followUp": "What preparation answers it without obeying it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1438,7 +1343,6 @@
       "text": "What brave choice can fit inside ten minutes?",
       "followUp": "When exactly will those minutes happen?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1453,7 +1357,6 @@
       "text": "Think of someone who changed late in life.",
       "followUp": "What excuse does their example weaken?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1467,7 +1370,6 @@
       "text": "Where are you calling yourself lazy when you may be afraid?",
       "followUp": "What smaller step tells the truth?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1482,7 +1384,6 @@
       "text": "What would integrity require if nobody ever knew?",
       "followUp": "Can you do that part today?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1496,7 +1397,6 @@
       "text": "Name the next hard thing. Shrink it until it is possible.",
       "followUp": "What remains after the shrinking?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1510,7 +1410,6 @@
       "text": "What result are you checking too often to help it grow?",
       "followUp": "When will you check again, on purpose?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1525,7 +1424,6 @@
       "text": "Describe a person who became trustworthy through slow consistency.",
       "followUp": "What rhythm of yours deserves the same trust?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1540,7 +1438,6 @@
       "text": "Where can a pause prevent a problem today?",
       "followUp": "What will you do during that pause?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1554,7 +1451,6 @@
       "text": "What are you trying to finish before its season?",
       "followUp": "What belongs to this season instead?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1569,7 +1465,6 @@
       "text": "Recall waiting for news that eventually arrived.",
       "followUp": "What did the waiting reveal about your fears?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1584,7 +1479,6 @@
       "text": "Name one repair, recovery, or learning that needs repetition.",
       "followUp": "What is today's single repetition?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1598,7 +1492,6 @@
       "text": "Who deserves a slower explanation from you?",
       "followUp": "What might they understand with more time?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1613,7 +1506,6 @@
       "text": "What urge becomes weaker when you wait ten minutes?",
       "followUp": "How can you make those minutes kind?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1628,7 +1520,6 @@
       "text": "Where is comparison making your pace look wrong?",
       "followUp": "Whose timeline are you borrowing?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1642,7 +1533,6 @@
       "text": "Think of a tree, river, or stone you have seen change slowly.",
       "followUp": "What change in you is similarly quiet?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1657,7 +1547,6 @@
       "text": "What conversation should not be forced today?",
       "followUp": "What condition would make it ready?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1671,7 +1560,6 @@
       "text": "Name a goal where boredom is part of the training.",
       "followUp": "How can you make boredom easier to bear?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1686,7 +1574,6 @@
       "text": "When did patience save you money, pride, or friendship?",
       "followUp": "What rule can you borrow from that day?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1700,7 +1587,6 @@
       "text": "What can you prepare while the answer is still unknown?",
       "followUp": "Which preparation helps in every outcome?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1714,7 +1600,6 @@
       "text": "Where do you confuse urgency with importance?",
       "followUp": "What happens if it waits until tomorrow?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1729,7 +1614,6 @@
       "text": "Write about a scar, lesson, or habit that healed unevenly.",
       "followUp": "What still needs gentleness?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1744,7 +1628,6 @@
       "text": "What would trusting the process look like this week?",
       "followUp": "What evidence would you collect?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1758,7 +1641,6 @@
       "text": "Name one queue, delay, or slow reply you can use well.",
       "followUp": "What useful thought can fill it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1773,7 +1655,6 @@
       "text": "Who is learning something at a pace you find frustrating?",
       "followUp": "What support helps more than pressure?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1787,7 +1668,6 @@
       "text": "What part of life is asking for endurance, not solutions?",
       "followUp": "How will you rest inside the endurance?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1801,7 +1681,6 @@
       "text": "What fact are you treating as a verdict on your worth?",
       "followUp": "What other meaning could the fact carry?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1816,7 +1695,6 @@
       "text": "Describe today's problem without using always or never.",
       "followUp": "How does the smaller language feel?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1831,7 +1709,6 @@
       "text": "What would this setback look like from a mountain, then from a year?",
       "followUp": "Which view helps you act?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1845,7 +1722,6 @@
       "text": "Name one desire that grows each time you feed it.",
       "followUp": "What would enough require?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1860,7 +1736,6 @@
       "text": "Whose success are you comparing with your private struggle?",
       "followUp": "What part of their story is invisible?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1875,7 +1750,6 @@
       "text": "What can you influence, accept, or leave in this situation?",
       "followUp": "Which verb fits each part?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1889,7 +1763,6 @@
       "text": "Recall a crisis that became a story you now tell calmly.",
       "followUp": "What helped time do its work?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1904,7 +1777,6 @@
       "text": "Where are you arguing with reality instead of responding to it?",
       "followUp": "What is reality asking for first?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1919,7 +1791,6 @@
       "text": "What would change if this difficulty were training, not punishment?",
       "followUp": "What skill is being trained?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1933,7 +1804,6 @@
       "text": "Name three explanations for someone's behaviour besides disrespect.",
       "followUp": "Which explanation creates the wisest response?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1948,7 +1818,6 @@
       "text": "What part of today will matter least in a month?",
       "followUp": "Why is it taking so much room now?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1962,7 +1831,6 @@
       "text": "Imagine your life as a book. What chapter title fits this season?",
       "followUp": "What should this chapter teach?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1977,7 +1845,6 @@
       "text": "What are you calling a failure that may be useful data?",
       "followUp": "What does the data actually say?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -1991,7 +1858,6 @@
       "text": "Where does a label limit you: shy, late, difficult, behind?",
       "followUp": "What behaviour could loosen the label?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2005,7 +1871,6 @@
       "text": "What would a calm observer notice that you are missing?",
       "followUp": "Can you borrow their eyes for one hour?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2020,7 +1885,6 @@
       "text": "Name one thing you cannot control that still affects you.",
       "followUp": "What boundary softens its effect?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2035,7 +1899,6 @@
       "text": "How might this obstacle protect a value you care about?",
       "followUp": "What value deserves protection?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2049,7 +1912,6 @@
       "text": "What opinion changed when you learned more facts?",
       "followUp": "Where might you still be missing facts?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2064,7 +1926,6 @@
       "text": "Describe a good life without mentioning status or wealth.",
       "followUp": "Which parts are already present?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2078,7 +1939,6 @@
       "text": "What is true, what is feared, and what is merely possible?",
       "followUp": "Which list should guide tonight?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2092,7 +1952,6 @@
       "text": "Who needs encouragement more than advice from you?",
       "followUp": "What sentence could you send today?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2107,7 +1966,6 @@
       "text": "Name a habit of yours that makes life harder for people nearby.",
       "followUp": "What small change would ease it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2122,7 +1980,6 @@
       "text": "When did someone's honesty help you, even if it stung?",
       "followUp": "How can you receive truth more gracefully?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2136,7 +1993,6 @@
       "text": "What shared ritual keeps an important bond alive?",
       "followUp": "When is the next one?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2151,7 +2007,6 @@
       "text": "Think of a person you judge quickly. What is their unseen burden?",
       "followUp": "How could curiosity replace judgement?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2166,7 +2021,6 @@
       "text": "Where do you expect mind-reading instead of asking clearly?",
       "followUp": "What request can you make plainly?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2180,7 +2034,6 @@
       "text": "Who taught you how to apologise, forgive, or begin again?",
       "followUp": "What did they model?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2195,7 +2048,6 @@
       "text": "Name one person whose company leaves you steadier.",
       "followUp": "What do they do that you can learn?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2210,7 +2062,6 @@
       "text": "What old misunderstanding could a short message soften?",
       "followUp": "What words avoid reopening the wound?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2224,7 +2075,6 @@
       "text": "Where can you give attention without fixing anything?",
       "followUp": "Who needs that kind of presence?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2239,7 +2089,6 @@
       "text": "Recall a meal, walk, or journey that strengthened a bond.",
       "followUp": "What made it more than time together?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2253,7 +2102,6 @@
       "text": "What praise have you thought but never spoken?",
       "followUp": "Why not speak it this week?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2268,7 +2116,6 @@
       "text": "Who is difficult because they are frightened, tired, or in pain?",
       "followUp": "What response protects both of you?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2282,7 +2129,6 @@
       "text": "Name a promise you should keep, renegotiate, or release.",
       "followUp": "Which option is most honest?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2296,7 +2142,6 @@
       "text": "What question would help you understand an elder in your life?",
       "followUp": "When can you ask and truly listen?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2311,7 +2156,6 @@
       "text": "Where do you compete when you could collaborate?",
       "followUp": "What shared win is possible?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2326,7 +2170,6 @@
       "text": "Think of a friend you have outgrown or lost.",
       "followUp": "What gratitude and grief can coexist?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2340,7 +2183,6 @@
       "text": "What boundary would make a relationship kinder, not colder?",
       "followUp": "How can you explain it with care?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2355,7 +2197,6 @@
       "text": "Who would benefit from your practical help this week?",
       "followUp": "What help is specific and doable?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2369,7 +2210,6 @@
       "text": "Write one line you hope people remember about your presence.",
       "followUp": "What action today matches that line?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2383,7 +2223,6 @@
       "text": "What would make this week feel aligned, not merely busy?",
       "followUp": "Which commitment proves the alignment?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2398,7 +2237,6 @@
       "text": "Name a craft, duty, or role you want to serve better.",
       "followUp": "What does better look like in one behaviour?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2413,7 +2251,6 @@
       "text": "Where does your calendar disagree with your values?",
       "followUp": "What appointment can move or end?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2427,7 +2264,6 @@
       "text": "What problem in the world keeps returning to your mind?",
       "followUp": "What local, small response is yours?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2442,7 +2278,6 @@
       "text": "Recall work that left you tired and satisfied.",
       "followUp": "What ingredients made it meaningful?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2457,7 +2292,6 @@
       "text": "What are you building that may outlast your mood?",
       "followUp": "What is today's brick?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2471,7 +2305,6 @@
       "text": "Who benefits when you are at your best?",
       "followUp": "How can you protect the conditions for that?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2486,7 +2319,6 @@
       "text": "Name one distraction that steals from your main aim.",
       "followUp": "What friction can you add against it?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2501,7 +2333,6 @@
       "text": "What would you study if status and salary were removed?",
       "followUp": "What curiosity is speaking?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2515,7 +2346,6 @@
       "text": "Where can excellence be quiet and unseen today?",
       "followUp": "Who will feel the difference?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2530,7 +2360,6 @@
       "text": "Think of a mentor's standard you still carry.",
       "followUp": "Where can you apply it this week?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2544,7 +2373,6 @@
       "text": "What season are you in: planting, tending, harvesting, or resting?",
       "followUp": "What work fits the season?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2559,7 +2387,6 @@
       "text": "Name a responsibility you chose and one you inherited.",
       "followUp": "How do you honour each differently?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2573,7 +2400,6 @@
       "text": "What does a meaningful ordinary Tuesday contain for you?",
       "followUp": "Which part can tomorrow include?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2587,7 +2413,6 @@
       "text": "Where are you busy avoiding the important task?",
       "followUp": "What makes the important task feel large?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2602,7 +2427,6 @@
       "text": "Write a mission for the next ninety days in one sentence.",
       "followUp": "What weekly proof will you collect?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2617,7 +2441,6 @@
       "text": "What gift, skill, or experience could serve others now?",
       "followUp": "Who is the first person to offer it to?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2631,7 +2454,6 @@
       "text": "Name one thing to stop so purpose has room.",
       "followUp": "What will you say no to, kindly?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2646,7 +2468,6 @@
       "text": "Imagine your future self thanking you for one decision.",
       "followUp": "What decision are they thanking you for?",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2660,7 +2481,6 @@
       "text": "What does enough success look like, in concrete terms?",
       "followUp": "When will you allow yourself to feel it?",
       "language": "en",
-      "premium": false,
       "version": 1
     }
   ],
@@ -2670,7 +2490,6 @@
       "theme": "gratitude",
       "text": "I can do the next small thing.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2678,7 +2497,6 @@
       "theme": "courage",
       "text": "Steady is a speed too.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2686,7 +2504,6 @@
       "theme": "patience",
       "text": "I do not need today to be perfect to be worthwhile.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2694,7 +2511,6 @@
       "theme": "perspective",
       "text": "What I control is enough to begin.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2702,7 +2518,6 @@
       "theme": "relationships",
       "text": "I have survived every hard day so far.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2710,7 +2525,6 @@
       "theme": "purpose",
       "text": "Slow progress is still progress.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2718,7 +2532,6 @@
       "theme": "gratitude",
       "text": "I can wait without wasting the wait.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2726,7 +2539,6 @@
       "theme": "courage",
       "text": "One honest line is enough today.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2734,7 +2546,6 @@
       "theme": "patience",
       "text": "I am allowed to begin again.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2742,7 +2553,6 @@
       "theme": "perspective",
       "text": "My attention is mine to place.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2750,7 +2560,6 @@
       "theme": "relationships",
       "text": "I can be kind and firm at the same time.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2758,7 +2567,6 @@
       "theme": "purpose",
       "text": "This feeling is weather, not climate.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2766,7 +2574,6 @@
       "theme": "gratitude",
       "text": "I need less than I fear and have more than I notice.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2774,7 +2581,6 @@
       "theme": "courage",
       "text": "Courage can be quiet.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2782,7 +2588,6 @@
       "theme": "patience",
       "text": "I will judge today by effort, not outcome.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2790,7 +2595,6 @@
       "theme": "perspective",
       "text": "Rest is part of the work.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2798,7 +2602,6 @@
       "theme": "relationships",
       "text": "I can listen before I answer.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2806,7 +2609,6 @@
       "theme": "purpose",
       "text": "Enough is a place I can stand.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2814,7 +2616,6 @@
       "theme": "gratitude",
       "text": "I do not have to carry what is not mine.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2822,7 +2623,6 @@
       "theme": "courage",
       "text": "Small repairs matter.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2830,7 +2630,6 @@
       "theme": "patience",
       "text": "I can make this hour good.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2838,7 +2637,6 @@
       "theme": "perspective",
       "text": "Patience is strength with good timing.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2846,7 +2644,6 @@
       "theme": "relationships",
       "text": "I am becoming, not behind.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2854,7 +2651,6 @@
       "theme": "purpose",
       "text": "What is true can be faced.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2862,7 +2658,6 @@
       "theme": "gratitude",
       "text": "I choose the useful thought.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2870,7 +2665,6 @@
       "theme": "courage",
       "text": "My pace is allowed to be human.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2878,7 +2672,6 @@
       "theme": "patience",
       "text": "Gratitude makes ordinary things visible.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2886,7 +2679,6 @@
       "theme": "perspective",
       "text": "I can ask for help and still be strong.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2894,7 +2686,6 @@
       "theme": "relationships",
       "text": "Today gets my best, not my everything.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2902,7 +2693,6 @@
       "theme": "purpose",
       "text": "I will leave one thing better than I found it.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2910,7 +2700,6 @@
       "theme": "gratitude",
       "text": "I can notice one good thing without denying the hard things.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2918,7 +2707,6 @@
       "theme": "courage",
       "text": "I can speak clearly and still be kind.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2926,7 +2714,6 @@
       "theme": "patience",
       "text": "Waiting can be part of the work.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2934,7 +2721,6 @@
       "theme": "perspective",
       "text": "A hard moment is not the whole story.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2942,7 +2728,6 @@
       "theme": "relationships",
       "text": "I can repair what I can and release what I cannot.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2950,7 +2735,6 @@
       "theme": "purpose",
       "text": "My next hour can point in the right direction.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2958,7 +2742,6 @@
       "theme": "gratitude",
       "text": "Ordinary care still counts as care.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2966,7 +2749,6 @@
       "theme": "courage",
       "text": "I do not need certainty to take a first step.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2974,7 +2756,6 @@
       "theme": "patience",
       "text": "I can let answers arrive in their time.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2982,7 +2763,6 @@
       "theme": "perspective",
       "text": "I can hold facts and feelings separately.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2990,7 +2770,6 @@
       "theme": "relationships",
       "text": "Listening is something I can offer today.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -2998,7 +2777,6 @@
       "theme": "purpose",
       "text": "Small faithful work builds a life.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3006,7 +2784,6 @@
       "theme": "gratitude",
       "text": "What I have can be enough for this moment.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3014,7 +2791,6 @@
       "theme": "courage",
       "text": "Being embarrassed is not the same as being harmed.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3022,7 +2798,6 @@
       "theme": "patience",
       "text": "Slow does not mean stopped.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3030,7 +2805,6 @@
       "theme": "perspective",
       "text": "I can question the story I am telling.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3038,7 +2812,6 @@
       "theme": "relationships",
       "text": "Kindness and boundaries can live together.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3046,7 +2819,6 @@
       "theme": "purpose",
       "text": "I can choose one meaningful task.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3054,7 +2826,6 @@
       "theme": "gratitude",
       "text": "I can receive help with gratitude, not shame.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3062,7 +2833,6 @@
       "theme": "courage",
       "text": "I can begin before I feel fully ready.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3070,7 +2840,6 @@
       "theme": "patience",
       "text": "I can rest without quitting.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3078,7 +2847,6 @@
       "theme": "perspective",
       "text": "This will look different with time.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3086,7 +2854,6 @@
       "theme": "relationships",
       "text": "I can ask clearly instead of hoping silently.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3094,7 +2861,6 @@
       "theme": "purpose",
       "text": "Today can be useful even if it is quiet.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3102,7 +2868,6 @@
       "theme": "gratitude",
       "text": "There is still something here to appreciate.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3110,7 +2875,6 @@
       "theme": "courage",
       "text": "My voice can shake and still be true.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3118,7 +2882,6 @@
       "theme": "patience",
       "text": "I can endure this stretch one part at a time.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3126,7 +2889,6 @@
       "theme": "perspective",
       "text": "Not everything urgent is important.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3134,7 +2896,6 @@
       "theme": "relationships",
       "text": "I can be present for one person well.",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3142,7 +2903,6 @@
       "theme": "purpose",
       "text": "I will tend what matters, gently and steadily.",
       "language": "en",
-      "premium": false,
       "version": 1
     }
   ],
@@ -3153,8 +2913,6 @@
       "promise": "A quieter nervous system in one week of small practices.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3194,8 +2952,6 @@
       "promise": "See the ordinary gifts your days already contain.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3235,8 +2991,6 @@
       "promise": "Turn looping worry into one clear next step.",
       "days": 10,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3288,8 +3042,6 @@
       "promise": "Start the day on purpose in five honest minutes.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3329,8 +3081,6 @@
       "promise": "End the day so the night can do its work.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3370,8 +3120,6 @@
       "promise": "Keep your strength without handing it to anger.",
       "days": 10,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3423,8 +3171,6 @@
       "promise": "Company for loss, at your pace, with no fixing.",
       "days": 14,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3492,8 +3238,6 @@
       "promise": "Protect attention like the scarce resource it is.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3533,8 +3277,6 @@
       "promise": "Calmer responses for the hardest, best job.",
       "days": 10,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3586,8 +3328,6 @@
       "promise": "Clear eyes and steady hands for money stress.",
       "days": 10,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3639,8 +3379,6 @@
       "promise": "Small bridges back to people, built daily.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3680,8 +3418,6 @@
       "promise": "A reset for any season, without shame.",
       "days": 7,
       "difficulty": "steady",
-      "premium": true,
-      "freeDays": 3,
       "arc": [
         {
           "day": 1,
@@ -3725,7 +3461,6 @@
       "text": "What would make today feel well spent?",
       "hint": "Today feels well spent if I…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3736,7 +3471,6 @@
       "text": "What is in your control today, and what is not?",
       "hint": "In my control: … Not mine: …",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3747,7 +3481,6 @@
       "text": "What is the one task that matters most today?",
       "hint": "The one thing is…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3758,7 +3491,6 @@
       "text": "How settled does your mind feel right now?",
       "hint": "1 = racing, 5 = settled",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3769,7 +3501,6 @@
       "text": "Name one thing you are glad exists this morning.",
       "hint": "I am glad for…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3780,7 +3511,6 @@
       "text": "What energy do you want to bring today?",
       "hint": "Calm / Brave / Kind / Focused",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3791,7 +3521,6 @@
       "text": "Did you sleep enough to feel human?",
       "hint": "Yes / Not really",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3802,7 +3531,6 @@
       "text": "How tense is your body right now?",
       "hint": "1 = relaxed, 5 = very tense",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3813,7 +3541,6 @@
       "text": "What needs a reset before the afternoon?",
       "hint": "I need to reset…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3824,7 +3551,6 @@
       "text": "What story are you telling about today so far?",
       "hint": "The story is… The facts are…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3835,7 +3561,6 @@
       "text": "Have you done the one thing yet?",
       "hint": "Done / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3846,7 +3571,6 @@
       "text": "What small pleasure can you still claim today?",
       "hint": "I can still enjoy…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3857,7 +3581,6 @@
       "text": "What are you proud of from today, however small?",
       "hint": "I am proud that I…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3868,7 +3591,6 @@
       "text": "Who helped today, directly or indirectly?",
       "hint": "Thanks to…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3879,7 +3601,6 @@
       "text": "Where did you act against your own values today?",
       "hint": "Next time I will…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3890,7 +3611,6 @@
       "text": "How ready are you to let today end?",
       "hint": "1 = still holding on, 5 = ready",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3901,7 +3621,6 @@
       "text": "What moment today would you replay?",
       "hint": "I would replay…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3912,7 +3631,6 @@
       "text": "What is tomorrow's first small step?",
       "hint": "Tomorrow I start with…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3923,7 +3641,6 @@
       "text": "Minutes of breathing or meditation today",
       "hint": "minutes, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3934,7 +3651,6 @@
       "text": "Energy level right now",
       "hint": "1-10, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3945,7 +3661,6 @@
       "text": "Mood right now",
       "hint": "1-10, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3956,7 +3671,6 @@
       "text": "What would your wisest self say about this week?",
       "hint": "My wisest self says…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3967,7 +3681,6 @@
       "text": "What ordinary thing deserves a thank-you today?",
       "hint": "Thank you for…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3978,7 +3691,6 @@
       "text": "Focused work blocks completed",
       "hint": "count, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -3989,7 +3701,6 @@
       "text": "What can you remove from today to make it lighter?",
       "hint": "I can remove…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4000,7 +3711,6 @@
       "text": "What are you carrying into tonight that can wait?",
       "hint": "It can wait because…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4011,7 +3721,6 @@
       "text": "What has gone right so far today?",
       "hint": "So far, right: …",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4022,7 +3731,6 @@
       "text": "What do you need most right now?",
       "hint": "Rest / Company / Movement / Quiet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4033,7 +3741,6 @@
       "text": "What difficulty might today bring, and how will you meet it?",
       "hint": "If … then I will …",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4044,7 +3751,6 @@
       "text": "Did today get one honest line in your journal?",
       "hint": "Yes / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4055,7 +3761,6 @@
       "text": "What kind of person do you want to be today?",
       "hint": "Today I want to be…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4066,7 +3771,6 @@
       "text": "What is already in place that can help today?",
       "hint": "Already helping me: …",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4077,7 +3781,6 @@
       "text": "Have you named what is not yours to control?",
       "hint": "Named / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4088,7 +3791,6 @@
       "text": "How rested does your body feel?",
       "hint": "1 = drained, 5 = rested",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4099,7 +3801,6 @@
       "text": "What comes first today?",
       "hint": "Hard task / People / Health / Admin",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4110,7 +3811,6 @@
       "text": "What is the next right step, only the next one?",
       "hint": "Next I will…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4121,7 +3821,6 @@
       "text": "Have you paused, breathed, or stepped outside yet?",
       "hint": "Yes / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4132,7 +3831,6 @@
       "text": "What judgement can you soften right now?",
       "hint": "I can soften…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4143,7 +3841,6 @@
       "text": "What has supported you so far?",
       "hint": "Person / Place / Tool / Rest",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4154,7 +3851,6 @@
       "text": "How much lightness is in the day so far?",
       "hint": "1 = none, 5 = plenty",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4165,7 +3861,6 @@
       "text": "What did today teach you about yourself?",
       "hint": "Today taught me…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4176,7 +3871,6 @@
       "text": "Where did you meet difficulty with character?",
       "hint": "I met it by…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4187,7 +3881,6 @@
       "text": "Did you thank anyone today?",
       "hint": "Yes / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4198,7 +3891,6 @@
       "text": "What can be closed, filed, or forgiven tonight?",
       "hint": "Tonight I release…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4209,7 +3901,6 @@
       "text": "How well did your time match your priorities?",
       "hint": "1 = drifted, 5 = aligned",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4220,7 +3911,6 @@
       "text": "Minutes outside in daylight today",
       "hint": "minutes, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4231,7 +3921,6 @@
       "text": "Moments of connection today",
       "hint": "count, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4242,7 +3931,6 @@
       "text": "Distraction-free minutes today",
       "hint": "minutes, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4253,7 +3941,6 @@
       "text": "What does your body need next?",
       "hint": "Water / Food / Movement / Rest",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4264,7 +3951,6 @@
       "text": "Are you acting from values or from mood right now?",
       "hint": "Values / Mood",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4275,7 +3961,6 @@
       "text": "What small pleasure can you schedule today?",
       "hint": "I will enjoy…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4286,7 +3971,6 @@
       "text": "What can be finished, delegated, or dropped?",
       "hint": "I can drop…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4297,7 +3981,6 @@
       "text": "What colour was today, honestly?",
       "hint": "Grey / Gold / Blue / Green / Mixed",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4308,7 +3991,6 @@
       "text": "How grateful do you feel right now?",
       "hint": "1 = numb, 5 = full",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4319,7 +4001,6 @@
       "text": "Is your first hour protected from noise?",
       "hint": "Protected / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4330,7 +4011,6 @@
       "text": "How clear is your next step?",
       "hint": "1 = foggy, 5 = clear",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4341,7 +4021,6 @@
       "text": "Did you keep one promise to yourself today?",
       "hint": "Yes / Not yet",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4352,7 +4031,6 @@
       "text": "What would the calm version of you do next?",
       "hint": "Calm me would…",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4363,7 +4041,6 @@
       "text": "Planned focused blocks today",
       "hint": "count",
       "language": "en",
-      "premium": false,
       "version": 1
     },
     {
@@ -4374,7 +4051,6 @@
       "text": "Screens-off minutes before sleep",
       "hint": "minutes, higher is better",
       "language": "en",
-      "premium": false,
       "version": 1
     }
   ],
@@ -4392,7 +4068,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4412,7 +4087,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4432,7 +4106,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4452,7 +4125,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4472,7 +4144,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4492,7 +4163,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4512,7 +4182,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4532,7 +4201,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4552,7 +4220,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4572,7 +4239,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4592,7 +4258,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4612,7 +4277,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4632,7 +4296,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4652,7 +4315,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4672,7 +4334,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4692,7 +4353,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4712,7 +4372,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4732,7 +4391,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4752,7 +4410,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4772,7 +4429,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4792,7 +4448,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4812,7 +4467,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4832,7 +4486,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4852,7 +4505,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4872,7 +4524,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4892,7 +4543,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4912,7 +4562,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4932,7 +4581,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4952,7 +4600,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4972,7 +4619,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -4992,7 +4638,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5012,7 +4657,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5032,7 +4676,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5052,7 +4695,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5072,7 +4714,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5092,7 +4733,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5112,7 +4752,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5132,7 +4771,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5152,7 +4790,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5172,7 +4809,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5192,7 +4828,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "quotation",
       "paraphrase": false,
@@ -5212,7 +4847,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5232,7 +4866,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5252,7 +4885,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5272,7 +4904,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5292,7 +4923,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5312,7 +4942,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5332,7 +4961,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5352,7 +4980,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5372,7 +4999,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5392,7 +5018,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5412,7 +5037,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5432,7 +5056,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5452,7 +5075,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5472,7 +5094,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5492,7 +5113,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5512,7 +5132,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5532,7 +5151,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5552,7 +5170,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5572,7 +5189,6 @@
       ],
       "difficulty": "steady",
       "language": "en",
-      "premium": false,
       "version": 1,
       "wording": "paraphrase",
       "paraphrase": true,
@@ -5592,7 +5208,6 @@
       "defaultCycles": 6,
       "intent": "Steady focus under pressure",
       "difficulty": "steady",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5607,7 +5222,6 @@
       "defaultCycles": 8,
       "intent": "Slow the body down",
       "difficulty": "gentle",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5622,7 +5236,6 @@
       "defaultCycles": 10,
       "intent": "Morning energy without rushing",
       "difficulty": "steady",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5637,7 +5250,6 @@
       "defaultCycles": 8,
       "intent": "Settle a racing mind",
       "difficulty": "gentle",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5652,7 +5264,6 @@
       "defaultCycles": 12,
       "intent": "Quick lift before a task",
       "difficulty": "steady",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5667,7 +5278,6 @@
       "defaultCycles": 8,
       "intent": "Prepare body and attention",
       "difficulty": "steady",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5682,7 +5292,6 @@
       "defaultCycles": 6,
       "intent": "First aid for a hard moment",
       "difficulty": "gentle",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5697,7 +5306,6 @@
       "defaultCycles": 8,
       "intent": "Loosen a stuck mind",
       "difficulty": "steady",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5712,7 +5320,6 @@
       "defaultCycles": 8,
       "intent": "Mark the end of the workday",
       "difficulty": "gentle",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5727,7 +5334,6 @@
       "defaultCycles": 6,
       "intent": "Downshift toward sleep",
       "difficulty": "gentle",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5742,7 +5348,6 @@
       "defaultCycles": 10,
       "intent": "Rest without fully sleeping",
       "difficulty": "gentle",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5757,7 +5362,6 @@
       "defaultCycles": 10,
       "intent": "Soften tension around discomfort",
       "difficulty": "gentle",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5772,7 +5376,6 @@
       "defaultCycles": 8,
       "intent": "Balance and concentration",
       "difficulty": "deep",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5787,7 +5390,6 @@
       "defaultCycles": 8,
       "intent": "Full, unhurried breaths",
       "difficulty": "steady",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5802,7 +5404,6 @@
       "defaultCycles": 6,
       "intent": "Arrive at the meal present",
       "difficulty": "gentle",
-      "premium": true,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     },
@@ -5817,7 +5418,6 @@
       "defaultCycles": 10,
       "intent": "The simplest reset",
       "difficulty": "gentle",
-      "premium": false,
       "hapticCues": true,
       "caution": "Stop if dizzy; never force the breath. Holds are optional."
     }
@@ -5832,7 +5432,6 @@
         "assetPath": null,
         "loop": false,
         "defaultVolume": 0.6,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5843,7 +5442,6 @@
         "assetPath": "audio/sounds/rain.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5854,7 +5452,6 @@
         "assetPath": "audio/sounds/ocean.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5865,7 +5462,6 @@
         "assetPath": "audio/sounds/forest-morning.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5876,7 +5472,6 @@
         "assetPath": "audio/sounds/forest-evening.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5887,7 +5482,6 @@
         "assetPath": "audio/sounds/wind.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5898,7 +5492,6 @@
         "assetPath": "audio/sounds/fire.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5909,7 +5502,6 @@
         "assetPath": "audio/sounds/river.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5920,7 +5512,6 @@
         "assetPath": "audio/sounds/night-crickets.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5931,7 +5522,6 @@
         "assetPath": "audio/sounds/white-noise.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5942,7 +5532,6 @@
         "assetPath": "audio/sounds/brown-noise.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5953,7 +5542,6 @@
         "assetPath": "audio/sounds/theta-tone.opus",
         "loop": true,
         "defaultVolume": 0.6,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       }
     ],
@@ -5964,7 +5552,6 @@
         "name": "None",
         "assetPath": null,
         "defaultVolume": 0.7,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5973,7 +5560,6 @@
         "name": "Bell",
         "assetPath": "audio/chimes/bell.opus",
         "defaultVolume": 0.7,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5982,7 +5568,6 @@
         "name": "Singing Bowl",
         "assetPath": "audio/chimes/bowl.opus",
         "defaultVolume": 0.7,
-        "premium": false,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -5991,7 +5576,6 @@
         "name": "Soft Chime",
         "assetPath": "audio/chimes/soft-chime.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6000,7 +5584,6 @@
         "name": "Wood Block",
         "assetPath": "audio/chimes/wood-block.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6009,7 +5592,6 @@
         "name": "Birdsong",
         "assetPath": "audio/chimes/bird.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6018,7 +5600,6 @@
         "name": "Wind Bell",
         "assetPath": "audio/chimes/wind-bell.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6027,7 +5608,6 @@
         "name": "Ceramic Chime",
         "assetPath": "audio/chimes/ceramic.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6036,7 +5616,6 @@
         "name": "Small Bell",
         "assetPath": "audio/chimes/small-bell.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6045,7 +5624,6 @@
         "name": "Ship Bell",
         "assetPath": "audio/chimes/ship-bell.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       },
       {
@@ -6054,7 +5632,6 @@
         "name": "Soft Gong",
         "assetPath": "audio/chimes/gong-soft.opus",
         "defaultVolume": 0.7,
-        "premium": true,
         "licenseNote": "Metadata only — ship only original or properly licensed recordings; no audio file included in this pack."
       }
     ],

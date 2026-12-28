@@ -90,11 +90,7 @@
     <string name="theme_dark">Escuro</string>
     <string name="theme_sunlight">Sol</string>
     <string name="settings_reminders">Lembretes</string>
-    <string name="settings_lock">Bloqueio com PIN e biometria</string>
     <string name="settings_export">Exportar diário</string>
-    <string name="settings_import">Importar diário</string>
-    <string name="settings_premium">Dayarc Premium</string>
-    <string name="settings_voucher">Resgatar código</string>
     <string name="weekly_title">Sua semana em resumo</string>
     <string name="weekly_days_journaled">%1$d de %2$d dias registrados</string>
     <string name="weekly_share_review">Compartilhar resumo</string>
@@ -102,8 +98,6 @@
     <string name="widgets_checkin">Check-in</string>
     <string name="a11y_day_arc">Arco do dia: progresso %1$s</string>
     <string name="a11y_breathing_state">Respiração: %1$s, %2$d segundos</string>
-    <string name="error_voucher_invalid">Esse código não parece certo. Verifique e tente de novo.</string>
-    <string name="premium_continue_free">Continuar grátis</string>
     <plurals name="streak_days">
         <item quantity="one">%d dia de calma</item>
         <item quantity="other">%d dias de calma</item>

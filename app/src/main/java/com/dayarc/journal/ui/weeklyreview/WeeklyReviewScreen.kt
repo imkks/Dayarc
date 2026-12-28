@@ -48,15 +48,16 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.dayarc.journal.R
 
-// Dayarc design tokens (design-international v2), private for drop-in use.
-private val Paper = Color(0xFFFAF6EF)
-private val Ink = Color(0xFF23201B)
-private val Muted = Color(0xFF6E675C)
-private val Clay = Color(0xFFB4552D)
-private val Sage = Color(0xFF5F7161)
-private val SageDeep = Color(0xFF4C5D4F)
-private val Hairline = Color(0xFFE7DECF)
-private val CardWhite = Color.White
+// Theme-aware tokens: these screens follow Light/Dark/Sunlight like the rest
+// of the app instead of pinning the light palette.
+private val Paper: Color @Composable get() = MaterialTheme.colorScheme.background
+private val Ink: Color @Composable get() = MaterialTheme.colorScheme.onBackground
+private val Muted: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+private val Clay: Color @Composable get() = MaterialTheme.colorScheme.primary
+private val Hairline: Color @Composable get() = MaterialTheme.colorScheme.outline
+private val CardWhite: Color @Composable get() = MaterialTheme.colorScheme.surface
+private val Sage: Color @Composable get() = MaterialTheme.colorScheme.secondary
+private val SageDeep = Color(0xFF46584A) // poster moment, same in every theme
 
 /** One day in the review week. Dot colour encodes the dominant ritual. */
 enum class ReviewDayState { Journaled, Calm, Missed }
@@ -127,7 +128,7 @@ fun WeeklyReviewScreen(
                     Text("✕", fontFamily = sansFamily, fontSize = 20.sp, color = Ink)
                 }
                 Text(
-                    "WEEKLY REVIEW",
+                    "Weekly review",
                     fontFamily = sansFamily, fontSize = 13.sp,
                     color = Muted, textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
@@ -237,6 +238,7 @@ private fun WeekArcCard(
     val dayNames = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
     ReviewCard {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            val hairline = Hairline; val clay = Clay
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -250,7 +252,7 @@ private fun WeekArcCard(
                 val topLeft = Offset(size.width * 0.11f, size.height * 0.12f)
                 // Remaining week: dashed continuation.
                 drawArc(
-                    color = Hairline, startAngle = 180f, sweepAngle = 180f,
+                    color = hairline, startAngle = 180f, sweepAngle = 180f,
                     useCenter = false, topLeft = topLeft, size = arcSize,
                     style = Stroke(
                         width = 2.4.dp.toPx(), cap = StrokeCap.Round,
@@ -260,7 +262,7 @@ private fun WeekArcCard(
                 // Completed portion proportional to days journaled.
                 val fraction = state.daysJournaled / 7f
                 drawArc(
-                    color = Clay, startAngle = 180f, sweepAngle = 180f * fraction,
+                    color = clay, startAngle = 180f, sweepAngle = 180f * fraction,
                     useCenter = false, topLeft = topLeft, size = arcSize,
                     style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round),
                 )
@@ -270,7 +272,7 @@ private fun WeekArcCard(
                     (arcSize.width / 2f * kotlin.math.cos(angle)).toFloat()
                 val cy = topLeft.y + arcSize.height / 2f +
                     (arcSize.height / 2f * kotlin.math.sin(angle)).toFloat()
-                drawCircle(Clay, radius = 4.dp.toPx(), center = Offset(cx, cy))
+                drawCircle(clay, radius = 4.dp.toPx(), center = Offset(cx, cy))
             }
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
@@ -374,10 +376,11 @@ private fun MoodArcCard(
                     modifier = Modifier.height(96.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Light", fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
+                    Text(stringResource(R.string.mood_bright), fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                     Text(stringResource(R.string.mood_heavy), fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                 }
                 Spacer(Modifier.size(16.dp))
+                val hairline = Hairline; val sage = Sage; val clay = Clay
                 Canvas(
                     modifier = Modifier
                         .weight(1f)
@@ -387,14 +390,14 @@ private fun MoodArcCard(
                     // Guide lines: light / middle (dashed) / heavy.
                     listOf(0.08f, 0.92f).forEach { yFraction ->
                         drawLine(
-                            Hairline,
+                            hairline,
                             Offset(0f, size.height * yFraction),
                             Offset(size.width, size.height * yFraction),
                             strokeWidth = 1.dp.toPx(),
                         )
                     }
                     drawLine(
-                        Hairline,
+                        hairline,
                         Offset(0f, size.height * 0.5f),
                         Offset(size.width, size.height * 0.5f),
                         strokeWidth = 1.dp.toPx(),
@@ -409,7 +412,7 @@ private fun MoodArcCard(
                         )
                         for (i in 0 until state.moodArc.lastIndex) {
                             drawLine(
-                                Sage,
+                                sage,
                                 point(i, state.moodArc[i]),
                                 point(i + 1, state.moodArc[i + 1]),
                                 strokeWidth = 2.4.dp.toPx(), cap = StrokeCap.Round,
@@ -418,7 +421,7 @@ private fun MoodArcCard(
                         state.moodArc.forEachIndexed { index, value ->
                             val isLast = index == state.moodArc.lastIndex
                             drawCircle(
-                                if (isLast) Clay else Sage,
+                                if (isLast) clay else sage,
                                 radius = if (isLast) 4.dp.toPx() else 4.dp.toPx(),
                                 center = point(index, value),
                             )

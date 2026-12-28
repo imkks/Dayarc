@@ -90,11 +90,7 @@
     <string name="theme_dark">Dunkel</string>
     <string name="theme_sunlight">Sonnenlicht</string>
     <string name="settings_reminders">Erinnerungen</string>
-    <string name="settings_lock">PIN- und Fingerabdruck-Sperre</string>
     <string name="settings_export">Tagebuch exportieren</string>
-    <string name="settings_import">Tagebuch importieren</string>
-    <string name="settings_premium">Dayarc Premium</string>
-    <string name="settings_voucher">Gutscheincode einlösen</string>
     <string name="weekly_title">Deine Woche im Rückblick</string>
     <string name="weekly_days_journaled">%1$d von %2$d Tagen geschrieben</string>
     <string name="weekly_share_review">Rückblick teilen</string>
@@ -102,8 +98,6 @@
     <string name="widgets_checkin">Check-in</string>
     <string name="a11y_day_arc">Tagesbogen: Fortschritt %1$s</string>
     <string name="a11y_breathing_state">Atmung: %1$s, %2$d Sekunden</string>
-    <string name="error_voucher_invalid">Dieser Code stimmt nicht. Bitte prüfen und erneut versuchen.</string>
-    <string name="premium_continue_free">Kostenlos weiter</string>
     <plurals name="streak_days">
         <item quantity="one">%d Tag ruhig</item>
         <item quantity="other">%d Tage ruhig</item>

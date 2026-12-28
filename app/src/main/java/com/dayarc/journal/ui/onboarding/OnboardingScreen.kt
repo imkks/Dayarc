@@ -51,14 +51,14 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.dayarc.journal.R
 
-// Dayarc design tokens (design-international v2). Lead may map these onto the
-// app theme; kept private so this file is drop-in with no other dependencies.
-private val Paper = Color(0xFFFAF6EF)
-private val Ink = Color(0xFF23201B)
-private val Muted = Color(0xFF6E675C)
-private val Clay = Color(0xFFB4552D)
-private val Hairline = Color(0xFFE7DECF)
-private val CardWhite = Color.White
+// Theme-aware tokens: these screens follow Light/Dark/Sunlight like the rest
+// of the app instead of pinning the light palette.
+private val Paper: Color @Composable get() = MaterialTheme.colorScheme.background
+private val Ink: Color @Composable get() = MaterialTheme.colorScheme.onBackground
+private val Muted: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+private val Clay: Color @Composable get() = MaterialTheme.colorScheme.primary
+private val Hairline: Color @Composable get() = MaterialTheme.colorScheme.outline
+private val CardWhite: Color @Composable get() = MaterialTheme.colorScheme.surface
 
 /** Language offered on the welcome step. [code] is a BCP-47 tag for persistence. */
 data class OnboardingLanguage(val code: String, val nativeName: String)
@@ -146,19 +146,18 @@ private fun WelcomeLanguageStep(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 20.dp),
+            .padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(28.dp))
-        DayArcMark(Modifier.size(width = 64.dp, height = 32.dp))
+        Spacer(Modifier.height(24.dp))
+        DayArcMark(Modifier.size(width = 96.dp, height = 48.dp))
         Spacer(Modifier.height(16.dp))
         Text(
             "Dayarc",
-            fontFamily = serifFamily, fontSize = 40.sp, fontWeight = FontWeight.SemiBold,
+            fontFamily = serifFamily, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold,
             color = Ink,
         )
-        Spacer(Modifier.height(8.dp))
-        Spacer(Modifier.height(48.dp))
+        Spacer(Modifier.height(32.dp))
         Text(
             "The still point of your day",
             fontFamily = serifFamily, fontSize = 32.sp, lineHeight = 36.sp,
@@ -175,9 +174,9 @@ private fun WelcomeLanguageStep(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(20.dp))
                 .background(CardWhite)
-                .border(1.dp, Hairline, RoundedCornerShape(16.dp)),
+                .border(1.dp, Hairline, RoundedCornerShape(20.dp)),
         ) {
             languages.forEachIndexed { index, language ->
                 val selected = language.code == selectedLanguageCode
@@ -215,7 +214,7 @@ private fun WelcomeLanguageStep(
             }
         }
 
-        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.height(32.dp))
         PrimaryButton(text = "Continue", sansFamily = sansFamily, onClick = onContinue)
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onSkip, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -270,7 +269,7 @@ private fun GoalsStep(
             ) {
                 Box(
                     Modifier
-                        .fillMaxWidth(0.66f)
+                        .fillMaxWidth(1f)
                         .height(4.dp)
                         .clip(RoundedCornerShape(2.dp))
                         .background(Clay),
@@ -283,11 +282,6 @@ private fun GoalsStep(
 
         Spacer(Modifier.height(24.dp))
         Text(
-            "GETTING TO KNOW YOU",
-            fontFamily = sansFamily, fontSize = 13.sp, color = Muted,
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
             "What brings you here?",
             fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 40.sp, color = Ink,
         )
@@ -296,7 +290,7 @@ private fun GoalsStep(
             "Choose any that fit. You can change this later.",
             fontFamily = sansFamily, fontSize = 17.sp, lineHeight = 24.sp, color = Muted,
         )
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(24.dp))
 
         val goals = OnboardingGoal.entries
         goals.chunked(2).forEach { rowGoals ->
@@ -318,15 +312,8 @@ private fun GoalsStep(
             Spacer(Modifier.height(16.dp))
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(32.dp))
         PrimaryButton(text = "Continue", sansFamily = sansFamily, onClick = onContinue)
-        Spacer(Modifier.height(12.dp))
-        Text(
-            "Your answers stay on this phone.",
-            fontFamily = sansFamily, fontSize = 14.sp, color = Muted,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
     }
 }
 
@@ -454,10 +441,11 @@ private fun SelectionDot(selected: Boolean) {
 /** Signature Day Arc mark: arc + sun dot + horizon line. */
 @Composable
 private fun DayArcMark(modifier: Modifier = Modifier) {
+    val clay = Clay
     Canvas(modifier.semantics { contentDescription = "Dayarc" }) {
         val strokeWidth = 2.4.dp.toPx()
         drawArc(
-            color = Clay,
+            color = clay,
             startAngle = 180f,
             sweepAngle = 180f,
             useCenter = false,
@@ -465,9 +453,9 @@ private fun DayArcMark(modifier: Modifier = Modifier) {
             size = androidx.compose.ui.geometry.Size(size.width * 0.84f, size.height * 1.5f),
             style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
         )
-        drawCircle(Clay, radius = 4.dp.toPx(), center = Offset(size.width / 2, size.height * 0.18f))
+        drawCircle(clay, radius = 4.dp.toPx(), center = Offset(size.width / 2, size.height * 0.18f))
         drawLine(
-            Clay,
+            clay,
             Offset(0f, size.height * 0.94f),
             Offset(size.width, size.height * 0.94f),
             strokeWidth,
@@ -482,10 +470,10 @@ private fun PrimaryButton(text: String, sansFamily: FontFamily, onClick: () -> U
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp),
+            .heightIn(min = 56.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Clay, contentColor = Color.White),
     ) {
-        Text(text, fontFamily = sansFamily, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Text(text, fontFamily = sansFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
     }
 }

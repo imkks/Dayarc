@@ -20,10 +20,10 @@ val Sage = Color(0xFF5F7161)
 val SageDeep = Color(0xFF46584A)
 val Hairline = Color(0xFFE7DECF)
 val PosterDark = Color(0xFF14201A)
-val BreathDark = Color(0xFF1D1813)
+val BreathDark = PosterDark // one dark token for poster + breathing
 val Cream = Color(0xFFF3EDE1)
 
-val Serif = FontFamily(Font(R.font.newsreader, FontWeight.Normal), Font(R.font.newsreader, FontWeight.SemiBold), Font(R.font.newsreader, FontWeight.Bold))
+val Serif = FontFamily(Font(R.font.newsreader, FontWeight.Normal), Font(R.font.newsreader, FontWeight.Medium), Font(R.font.newsreader, FontWeight.SemiBold), Font(R.font.newsreader, FontWeight.Bold))
 val Sans = FontFamily(Font(R.font.inter, FontWeight.Normal), Font(R.font.inter, FontWeight.Medium), Font(R.font.inter, FontWeight.SemiBold), Font(R.font.inter, FontWeight.Bold))
 
 enum class ThemeMode { LIGHT, DARK, SUNLIGHT }
@@ -32,7 +32,7 @@ private val LightColors = lightColorScheme(
     primary = Clay, onPrimary = Color.White, secondary = Sage, onSecondary = Color.White,
     background = Paper, onBackground = Ink, surface = Color.White, onSurface = Ink,
     surfaceVariant = Color(0xFFF3EDE1), onSurfaceVariant = Muted, outline = Hairline,
-    outlineVariant = Hairline
+    outlineVariant = Hairline, error = ClayDark, onError = Color.White
 )
 private val DarkColors = darkColorScheme(
     primary = Color(0xFFD97B4F), onPrimary = Color(0xFF2A1408), secondary = Color(0xFF9DB3A2),
@@ -49,15 +49,15 @@ private val SunlightColors = lightColorScheme(
 )
 
 val DayarcTypography = Typography(
-    displayLarge = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 50.sp),
-    displayMedium = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 36.sp, lineHeight = 40.sp),
-    headlineLarge = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 32.sp, lineHeight = 36.sp),
+    displayLarge = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 44.sp, lineHeight = 50.sp, fontFeatureSettings = "tnum"),
+    displayMedium = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 36.sp, lineHeight = 40.sp, fontFeatureSettings = "tnum"),
+    headlineLarge = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 32.sp, lineHeight = 36.sp, fontFeatureSettings = "tnum"),
     headlineMedium = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 24.sp, lineHeight = 32.sp),
     titleLarge = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 28.sp),
     titleMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 24.sp),
     bodyLarge = TextStyle(fontFamily = Sans, fontSize = 17.sp, lineHeight = 24.sp),
-    bodyMedium = TextStyle(fontFamily = Sans, fontSize = 15.sp, lineHeight = 22.sp),
-    labelLarge = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp),
+    bodyMedium = TextStyle(fontFamily = Sans, fontSize = 15.sp, lineHeight = 22.sp, fontFeatureSettings = "tnum"),
+    labelLarge = TextStyle(fontFamily = Sans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"),
     labelMedium = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Medium, fontSize = 13.sp, lineHeight = 18.sp, fontFeatureSettings = "tnum"),
     labelSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, fontFeatureSettings = "tnum")
 )

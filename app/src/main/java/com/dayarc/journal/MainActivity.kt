@@ -130,7 +130,10 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
     val entries by remember(db) { db.entries().observeAll().catch { emit(emptyList()) } }.collectAsState(initial = emptyList())
     val favouriteIds by remember(db) { db.favourites().observeIds().catch { emit(emptyList()) } }.collectAsState(initial = emptyList())
     val storedMode by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[THEME_KEY] } }.collectAsState(initial = null)
-    val onboarded by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[ONBOARDED_KEY] } }.collectAsState(initial = null)
+    // Absent key (fresh install) must map to false, not null: null is the
+    // "DataStore hasn't emitted yet" sentinel below. Mapping absent -> null
+    // left fresh installs on the blank-paper gate forever (v0.2.2 regression).
+    val onboarded by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[ONBOARDED_KEY] ?: false } }.collectAsState(initial = null)
     val notifAsked by remember(context) { context.dataStore.data.catch { emit(emptyPreferences()) }.map { it[NOTIF_ASKED_KEY] ?: false } }.collectAsState(initial = true)
     val mode = storedMode?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: defaultThemeMode()
 
@@ -187,16 +190,18 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
 
     fun finishOnboarding() {
         scope.launch {
+            // Persist first, then recreate: launching the edit async and
+            // recreating immediately could cancel it and bounce a fresh
+            // install straight back to onboarding.
             context.dataStore.edit {
                 it[ONBOARDED_KEY] = true
                 it[GOALS_KEY] = goals.map { g -> g.id }.toSet()
             }
+            LocaleStore.set(context, language)
+            runCatching { ReminderScheduler.scheduleAll(context) }
+            route = Route.Today
+            if (LocaleStore.code(context) != Locale.getDefault().language) activity?.recreate()
         }
-        LocaleStore.set(context, language)
-        ReminderScheduler.scheduleAll(context)
-        route = Route.Today
-        // Apply chosen locale immediately (recreates; onboarding flag already persisted)
-        if (LocaleStore.code(context) != Locale.getDefault().language) activity?.recreate()
     }
 
     DayarcTheme(mode) {

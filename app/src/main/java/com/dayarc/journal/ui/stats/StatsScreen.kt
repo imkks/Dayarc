@@ -42,14 +42,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.dayarc.journal.R
 
-// Dayarc design tokens (design-international v2), private for drop-in use.
-private val Paper = Color(0xFFFAF6EF)
-private val Ink = Color(0xFF23201B)
-private val Muted = Color(0xFF6E675C)
-private val Clay = Color(0xFFB4552D)
-private val Sage = Color(0xFF5F7161)
-private val Hairline = Color(0xFFE7DECF)
-private val CardWhite = Color.White
+// Theme-aware tokens: these screens follow Light/Dark/Sunlight like the rest
+// of the app instead of pinning the light palette.
+private val Paper: Color @Composable get() = MaterialTheme.colorScheme.background
+private val Ink: Color @Composable get() = MaterialTheme.colorScheme.onBackground
+private val Muted: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+private val Clay: Color @Composable get() = MaterialTheme.colorScheme.primary
+private val Hairline: Color @Composable get() = MaterialTheme.colorScheme.outline
+private val CardWhite: Color @Composable get() = MaterialTheme.colorScheme.surface
+private val Sage: Color @Composable get() = MaterialTheme.colorScheme.secondary
 
 /** Icon kinds for badges; drawn on Canvas so no icon-font dependency. */
 enum class BadgeIcon { FirstWeek, EarlyRiser, ThirtyDays, DeepBreath, Gratitude, NightOwl, Generic }
@@ -125,11 +126,6 @@ fun StatsScreen(
 
             Spacer(Modifier.height(20.dp))
             Text(
-                "${state.currentStreakDays} days steady",
-                fontFamily = sansFamily, fontSize = 13.sp, color = Muted,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
                 "Your practice",
                 fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 44.sp, color = Ink,
             )
@@ -140,7 +136,7 @@ fun StatsScreen(
             MoodCard(state.moodLast14Days, serifFamily, sansFamily)
             Spacer(Modifier.height(16.dp))
             WeeklyRhythmCard(state.weeklyRhythm, serifFamily, sansFamily)
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(24.dp))
 
             Text(
                 "Badges",
@@ -261,6 +257,7 @@ private fun MoodCard(mood: List<Float?>, serifFamily: FontFamily, sansFamily: Fo
                     Text(stringResource(R.string.mood_heavy), fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
                 }
                 Spacer(Modifier.size(16.dp))
+                val sage = Sage
                 Canvas(
                     modifier = Modifier
                         .weight(1f)
@@ -279,14 +276,14 @@ private fun MoodCard(mood: List<Float?>, serifFamily: FontFamily, sansFamily: Fo
                         } else {
                             val p = point(index, value)
                             previous?.let { prev ->
-                                drawLine(Sage, prev, p, strokeWidth = 2.4.dp.toPx(), cap = StrokeCap.Round)
+                                drawLine(sage, prev, p, strokeWidth = 2.4.dp.toPx(), cap = StrokeCap.Round)
                             }
                             previous = p
                         }
                     }
                     mood.forEachIndexed { index, value ->
                         if (value != null) {
-                            drawCircle(Sage, radius = 3.4.dp.toPx(), center = point(index, value))
+                            drawCircle(sage, radius = 3.4.dp.toPx(), center = point(index, value))
                         }
                     }
                 }
@@ -361,11 +358,12 @@ private fun BadgeItem(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(modifier = Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+            val ink = Ink; val hairline = Hairline
             Canvas(Modifier.fillMaxSize()) {
                 val radius = size.minDimension / 2f
                 drawCircle(fill, radius = radius, center = center)
                 drawCircle(
-                    color = if (badge.earned) Ink else Hairline,
+                    color = if (badge.earned) ink else hairline,
                     radius = radius - 1.dp.toPx(),
                     center = center,
                     style = Stroke(
@@ -443,15 +441,16 @@ private fun BadgeGlyph(icon: BadgeIcon, tint: Color) {
 
 @Composable
 private fun GearGlyph() {
+    val muted = Muted
     Canvas(Modifier.size(24.dp)) {
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
-        drawCircle(Muted, radius = size.minDimension * 0.20f, center = center, style = stroke)
+        drawCircle(muted, radius = size.minDimension * 0.20f, center = center, style = stroke)
         for (i in 0 until 8) {
             val angle = Math.toRadians(i * 45.0)
             val inner = size.minDimension * 0.32f
             val outer = size.minDimension * 0.46f
             drawLine(
-                Muted,
+                muted,
                 Offset(center.x + inner * kotlin.math.cos(angle).toFloat(),
                     center.y + inner * kotlin.math.sin(angle).toFloat()),
                 Offset(center.x + outer * kotlin.math.cos(angle).toFloat(),
