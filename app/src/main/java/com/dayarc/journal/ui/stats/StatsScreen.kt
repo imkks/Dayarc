@@ -7,6 +7,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,10 +22,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,17 +47,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.dayarc.journal.R
+import com.dayarc.journal.ui.DayarcIcons
 
 // Theme-aware tokens: these screens follow Light/Dark/Sunlight like the rest
 // of the app instead of pinning the light palette.
 private val Paper: Color @Composable get() = MaterialTheme.colorScheme.background
 private val Ink: Color @Composable get() = MaterialTheme.colorScheme.onBackground
 private val Muted: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
-private val Clay: Color @Composable get() = MaterialTheme.colorScheme.primary
 private val Hairline: Color @Composable get() = MaterialTheme.colorScheme.outline
 private val CardWhite: Color @Composable get() = MaterialTheme.colorScheme.surface
 private val Sage: Color @Composable get() = MaterialTheme.colorScheme.secondary
@@ -79,23 +90,27 @@ data class StatsUiState(
     val moodLast14Days: List<Float?>,
     val weeklyRhythm: List<Boolean>,
     val badges: List<DayarcBadge>,
+    val insights: List<Pair<String, String>> = emptyList(),
 )
 
 /**
- * "Your practice" stats screen matching design 11. Bottom navigation is
+ * "Your practice" stats: coach first, one streak line, mood, badges.
+ * Bottom navigation is
  * owned by the lead app shell and intentionally not included here.
  *
  * @param serifFamily pass Newsreader; @param sansFamily pass Inter.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StatsScreen(
     state: StatsUiState,
-    onSettingsClick: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onBadgeClick: (DayarcBadge) -> Unit = {},
     serifFamily: FontFamily = FontFamily.Serif,
     sansFamily: FontFamily = FontFamily.SansSerif,
 ) {
+    var badgesExpanded by rememberSaveable { mutableStateOf(false) }
     Surface(modifier = modifier.fillMaxSize(), color = Paper) {
         Column(
             modifier = Modifier
@@ -107,61 +122,117 @@ fun StatsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.offset(x = (-12).dp).size(48.dp),
+                ) { Icon(DayarcIcons.ArrowBack, contentDescription = "Back", tint = Ink) }
                 Text(
-                    "Dayarc",
-                    fontFamily = serifFamily, fontSize = 24.sp,
-                    fontWeight = FontWeight.SemiBold, color = Ink,
-                    modifier = Modifier.weight(1f),
+                    "Your practice",
+                    fontFamily = serifFamily, fontSize = 28.sp, color = Ink,
                 )
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clickable(onClick = onSettingsClick)
-                        .semantics { contentDescription = "Settings" },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    GearGlyph()
-                }
             }
 
-            Spacer(Modifier.height(20.dp))
-            Text(
-                "Your practice",
-                fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 44.sp, color = Ink,
-            )
-            Spacer(Modifier.height(24.dp))
+            // Reflection coach first, plain text — the insight is the screen.
+            state.insights.take(3).forEach { (title, body) ->
+                Spacer(Modifier.height(24.dp))
+                Text(title, fontFamily = sansFamily, fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold, color = Ink)
+                Spacer(Modifier.height(4.dp))
+                Text(body, fontFamily = sansFamily, fontSize = 16.sp, lineHeight = 23.sp, color = Muted)
+            }
 
-            NumeralsCard(state, serifFamily, sansFamily)
+            Spacer(Modifier.height(28.dp))
+            Text(
+                "${state.currentStreakDays} day streak \u00b7 ${state.ritualDays} ritual days",
+                fontFamily = sansFamily, fontSize = 17.sp, color = Ink,
+            )
             Spacer(Modifier.height(16.dp))
             MoodCard(state.moodLast14Days, serifFamily, sansFamily)
-            Spacer(Modifier.height(16.dp))
-            WeeklyRhythmCard(state.weeklyRhythm, serifFamily, sansFamily)
-            Spacer(Modifier.height(24.dp))
 
-            Text(
-                "Badges",
-                fontFamily = serifFamily, fontSize = 24.sp, color = Ink,
-            )
-            Spacer(Modifier.height(16.dp))
-            state.badges.chunked(3).forEach { rowBadges ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    rowBadges.forEach { badge ->
-                        BadgeItem(
-                            badge = badge,
-                            onClick = { onBadgeClick(badge) },
-                            sansFamily = sansFamily,
-                            modifier = Modifier.weight(1f),
-                        )
+            val earned = state.badges.filter { it.earned }
+            val next = state.badges.filter { !it.earned }
+                .maxByOrNull { badgeProgressFraction(it.detail) }
+            if (earned.isNotEmpty() || next != null) {
+                Spacer(Modifier.height(28.dp))
+                if (earned.isNotEmpty()) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        earned.forEach { badge ->
+                            EarnedMedallion(badge) { onBadgeClick(badge) }
+                        }
                     }
-                    repeat(3 - rowBadges.size) { Spacer(Modifier.weight(1f)) }
+                    Spacer(Modifier.height(16.dp))
                 }
-                Spacer(Modifier.height(24.dp))
+                if (next != null) {
+                    val progress = next.detail.substringBeforeLast(" ").ifBlank { next.detail }
+                    Text(
+                        if (progress.isBlank()) "Next: ${next.label}"
+                        else "Next: ${next.label} \u2014 $progress",
+                        fontFamily = sansFamily, fontSize = 16.sp, color = Muted,
+                    )
+                }
+                TextButton(
+                    onClick = { badgesExpanded = !badgesExpanded },
+                    modifier = Modifier.offset(x = (-12).dp).heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        if (badgesExpanded) "Hide badges" else "All badges",
+                        fontFamily = sansFamily, fontSize = 16.sp, color = Muted,
+                    )
+                }
+                if (badgesExpanded) {
+                    state.badges.chunked(3).forEach { rowBadges ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            rowBadges.forEach { badge ->
+                                BadgeItem(
+                                    badge = badge,
+                                    onClick = { onBadgeClick(badge) },
+                                    sansFamily = sansFamily,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                            repeat(3 - rowBadges.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                        Spacer(Modifier.height(24.dp))
+                    }
+                }
             }
             Spacer(Modifier.height(12.dp))
         }
+    }
+}
+
+/** "4 of 5 sessions" -> 0.8f; unparseable details sort last. */
+private fun badgeProgressFraction(detail: String): Float {
+    val match = Regex("(\\d+)\\s+of\\s+(\\d+)").find(detail) ?: return -1f
+    val done = match.groupValues[1].toFloatOrNull() ?: return -1f
+    val target = match.groupValues[2].toFloatOrNull() ?: return -1f
+    return if (target > 0f) done / target else -1f
+}
+
+@Composable
+private fun EarnedMedallion(badge: DayarcBadge, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clip(CircleShape)
+            .background(Color(0xFFF3EDE2))
+            .border(1.4.dp, Ink, CircleShape)
+            .clickable(onClick = onClick)
+            .semantics {
+                contentDescription = buildString {
+                    append("${badge.label}, earned")
+                    if (badge.detail.isNotBlank()) append(". ${badge.detail}")
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        BadgeGlyph(badge.icon, tint = Ink, glyphSize = 22.dp)
     }
 }
 
@@ -175,57 +246,6 @@ private fun StatsCard(content: @Composable () -> Unit) {
             .border(1.dp, Hairline, RoundedCornerShape(20.dp))
             .padding(24.dp),
     ) { content() }
-}
-
-@Composable
-private fun NumeralsCard(state: StatsUiState, serifFamily: FontFamily, sansFamily: FontFamily) {
-    StatsCard {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = "${state.currentStreakDays} day streak, " +
-                        "${state.ritualDays} ritual days, ${state.minutesCalm} minutes calm"
-                },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Numeral(state.currentStreakDays, "day streak", serifFamily, sansFamily, Modifier.weight(1f))
-            VerticalHairline()
-            Numeral(state.ritualDays, "ritual days", serifFamily, sansFamily, Modifier.weight(1f))
-            VerticalHairline()
-            Numeral(state.minutesCalm, "minutes calm", serifFamily, sansFamily, Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun Numeral(
-    value: Int,
-    label: String,
-    serifFamily: FontFamily,
-    sansFamily: FontFamily,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            value.toString(),
-            fontFamily = serifFamily, fontSize = 40.sp, color = Ink, textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            label,
-            fontFamily = sansFamily, fontSize = 14.sp, color = Muted, textAlign = TextAlign.Center,
-        )
-    }
-}
-
-@Composable
-private fun VerticalHairline() {
-    Box(
-        Modifier
-            .size(width = 1.dp, height = 56.dp)
-            .background(Hairline),
-    )
 }
 
 @Composable
@@ -293,49 +313,6 @@ private fun MoodCard(mood: List<Float?>, serifFamily: FontFamily, sansFamily: Fo
 }
 
 @Composable
-private fun WeeklyRhythmCard(
-    rhythm: List<Boolean>,
-    serifFamily: FontFamily,
-    sansFamily: FontFamily,
-) {
-    val days = listOf("M", "T", "W", "T", "F", "S", "S")
-    val dayNames = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-    val doneCount = rhythm.count { it }
-    StatsCard {
-        Column {
-            Text("Weekly rhythm", fontFamily = serifFamily, fontSize = 24.sp, color = Ink)
-            Spacer(Modifier.height(20.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics {
-                        contentDescription = "Weekly rhythm: ritual done on $doneCount of 7 days" +
-                            dayNames.indices.joinToString("") { i ->
-                                if (rhythm.getOrNull(i) == true) ", ${dayNames[i]} done" else ""
-                            }
-                    },
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                days.forEachIndexed { index, letter ->
-                    val done = rhythm.getOrNull(index) == true
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(letter, fontFamily = sansFamily, fontSize = 14.sp, color = Muted)
-                        Spacer(Modifier.height(12.dp))
-                        Box(
-                            modifier = Modifier
-                                .size(44.dp)
-                                .clip(CircleShape)
-                                .background(if (done) Ink else Color(0xFFF3EDE2))
-                                .border(1.dp, if (done) Ink else Hairline, CircleShape),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun BadgeItem(
     badge: DayarcBadge,
     onClick: () -> Unit,
@@ -385,8 +362,8 @@ private fun BadgeItem(
 
 /** Simple line glyphs; replace with the app icon family when integrating. */
 @Composable
-private fun BadgeGlyph(icon: BadgeIcon, tint: Color) {
-    Canvas(Modifier.size(32.dp)) {
+private fun BadgeGlyph(icon: BadgeIcon, tint: Color, glyphSize: Dp = 32.dp) {
+    Canvas(Modifier.size(glyphSize)) {
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
         val w = size.width
         val h = size.height
@@ -439,24 +416,3 @@ private fun BadgeGlyph(icon: BadgeIcon, tint: Color) {
     }
 }
 
-@Composable
-private fun GearGlyph() {
-    val muted = Muted
-    Canvas(Modifier.size(24.dp)) {
-        val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
-        drawCircle(muted, radius = size.minDimension * 0.20f, center = center, style = stroke)
-        for (i in 0 until 8) {
-            val angle = Math.toRadians(i * 45.0)
-            val inner = size.minDimension * 0.32f
-            val outer = size.minDimension * 0.46f
-            drawLine(
-                muted,
-                Offset(center.x + inner * kotlin.math.cos(angle).toFloat(),
-                    center.y + inner * kotlin.math.sin(angle).toFloat()),
-                Offset(center.x + outer * kotlin.math.cos(angle).toFloat(),
-                    center.y + outer * kotlin.math.sin(angle).toFloat()),
-                stroke.width, StrokeCap.Round,
-            )
-        }
-    }
-}

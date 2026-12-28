@@ -41,6 +41,11 @@ import com.dayarc.journal.ui.weeklyreview.ReviewDayState
 import com.dayarc.journal.ui.weeklyreview.ReviewTheme
 import com.dayarc.journal.ui.weeklyreview.WeeklyReviewScreen
 import com.dayarc.journal.ui.weeklyreview.WeeklyReviewUiState
+import com.dayarc.journal.ui.exercises.GroundingScreen
+import com.dayarc.journal.ui.exercises.MeditationScreen
+import com.dayarc.journal.ui.lock.PinLockScreen
+import com.dayarc.journal.ui.lock.PinSetupScreen
+import com.dayarc.journal.ui.lock.PinStore
 import com.dayarc.journal.widgets.DayarcWidgets
 import com.dayarc.journal.widgets.DeepLinks
 import com.dayarc.journal.widgets.WidgetState
@@ -99,7 +104,11 @@ sealed interface Route {
     data object Settings : Route
     data object Stats : Route
     data object Weekly : Route
-    data class Editor(val title: String, val seed: String) : Route
+    data object Meditation : Route
+    data object Grounding : Route
+    data object PinSetup : Route
+    data class Editor(val title: String, val seed: String,
+                      val entryType: String = "journal", val entryTitle: String = title) : Route
     data class SeriesDetail(val series: Series, val index: Int) : Route
     data class EntryDetail(val entry: Entry) : Route
 }
@@ -138,6 +147,26 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
     val mode = storedMode?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: defaultThemeMode()
 
     var route by remember { mutableStateOf<Route>(Route.Today) }
+    var unlocked by remember { mutableStateOf(!PinStore.isSet(context)) }
+    var pinSet by remember { mutableStateOf(PinStore.isSet(context)) }
+    var importNote by remember { mutableStateOf<String?>(null) }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val text = runCatching {
+                context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            }.getOrNull()
+            val imported = text?.let { parseImport(it) }.orEmpty()
+            val existing = entries.map { listOf(it.epochDay, it.type, it.title, it.body).joinToString("|") }.toSet()
+            var added = 0
+            imported.forEach { e ->
+                if (listOf(e.epochDay, e.type, e.title, e.body).joinToString("|") !in existing) {
+                    db.entries().insert(e); added++
+                }
+            }
+            importNote = if (added > 0) "Imported $added entries" else "Nothing new to import"
+        }
+    }
     var language by rememberSaveable { mutableStateOf(LocaleStore.code(context)) }
     var goals by remember { mutableStateOf<Set<OnboardingGoal>>(emptySet()) }
     val today = LocalDate.now()
@@ -222,7 +251,11 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
             )
             return@DayarcTheme
         }
-        val showTabs = route in listOf(Route.Today, Route.Library, Route.History, Route.Inspirations)
+        if (!unlocked) {
+            PinLockScreen(onUnlocked = { unlocked = true })
+            return@DayarcTheme
+        }
+        val showTabs = route in listOf(Route.Today, Route.Library, Route.History)
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             bottomBar = { if (showTabs) BottomBar(route) { route = it } }
@@ -235,10 +268,12 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
                         onBreathing = { route = Route.Breathing },
                         onSettings = { route = Route.Settings },
                         onStats = { route = Route.Stats },
-                        onWeekly = { route = Route.Weekly })
-                    Route.Library -> LibraryScreen(content,
+                        onWeekly = { route = Route.Weekly }, onQuote = { route = Route.Inspirations })
+                    Route.Library -> LibraryScreen(content, entries,
                         onOpenSeries = { s -> route = Route.SeriesDetail(s, content.series.indexOf(s)) },
-                        onBreathing = { route = Route.Breathing })
+                        onBreathing = { route = Route.Breathing },
+                        onMeditation = { route = Route.Meditation },
+                        onGrounding = { route = Route.Grounding }, onQuotes = { route = Route.Inspirations })
                     Route.History -> HistoryScreen(entries,
                         onOpen = { route = Route.EntryDetail(it) },
                         onWrite = { route = Route.Editor("Free writing", "") })
@@ -249,8 +284,9 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
                                 else db.favourites().add(Favourite(id, System.currentTimeMillis()))
                             }
                         },
-                        onReflect = { q -> route = Route.Editor("Reflect", "“${q.text}” — ${q.displayAttribution}\n\n") })
-                    Route.CheckIn -> CheckInScreen(slot, content.promptFor(today),
+                        onReflect = { q -> route = Route.Editor("Reflect", "“${q.text}” — ${q.displayAttribution}\n\n") },
+                        onBack = { route = Route.Today }, initialQuoteId = content.quoteFor(today).id)
+                    Route.CheckIn -> CheckInScreen(slot, content.promptFor(today), questionFor(content.checkInQuestions, today, slot),
                         onDone = { mood, gratitude ->
                             saveEntry("checkin", "${slot.label} check-in",
                                 gratitude.ifBlank { content.promptFor(today).text }, mood, slot.name)
@@ -272,18 +308,28 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
                     Route.Completion -> CompletionScreen(
                         streak = maxOf(streak, 1),
                         weekDots = Streaks.weekDots(activeDays + today.toEpochDay(), today),
-                        quote = content.quoteFor(today),
+                        quote = content.quoteFor(today), affirmation = content.affirmationFor(today),
                         onBreathing = { route = Route.Breathing }, onHome = { route = Route.Today })
                     Route.Breathing -> BreathingScreen(content.breathingPatterns,
                         onBack = { route = Route.Today },
                         onThoughtRecord = { route = Route.ThoughtRecord },
+                        onGrounding = { route = Route.Grounding },
                         onSessionDone = { cycles -> if (cycles > 0) saveEntry("breathing", "Breathing", "$cycles cycles completed.") })
+                    Route.Meditation -> MeditationScreen(
+                        onBack = { route = Route.Library },
+                        onSessionDone = { minutes -> if (minutes > 0) saveEntry("meditation", "Meditation", "$minutes minutes of meditation.") })
+                    Route.Grounding -> GroundingScreen(
+                        onBack = { route = Route.Library },
+                        onDone = { saveEntry("grounding", "Grounding", "5-4-3-2-1 senses walk completed."); route = Route.Today })
+                    Route.PinSetup -> PinSetupScreen(
+                        onDone = { pinSet = true; route = Route.Settings },
+                        onCancel = { route = Route.Settings })
                     Route.ThoughtRecord -> ThoughtRecordScreen(
                         onBack = { route = Route.Breathing },
                         onSave = { body -> saveEntry("thought", "Thought record", body); route = Route.History })
                     Route.Stats -> StatsScreen(
                         state = statsState(entries, streak, today),
-                        onSettingsClick = { route = Route.Settings },
+                        onBack = { route = Route.Today },
                         serifFamily = Serif, sansFamily = Sans)
                     Route.Weekly -> WeeklyReviewScreen(
                         state = weeklyState(entries, content, today),
@@ -310,6 +356,12 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
                         onStats = { route = Route.Stats },
                         onWeekly = { route = Route.Weekly },
                         onRemindersChanged = { ReminderScheduler.scheduleAll(context) },
+                        pinSet = pinSet,
+                        onPinToggle = {
+                            if (pinSet) { PinStore.clear(context); pinSet = false }
+                            else route = Route.PinSetup
+                        },
+                        onImport = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
                         onExport = {
                             val arr = JSONArray()
                             entries.forEach { e ->
@@ -329,22 +381,31 @@ fun DayarcRoot(deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
                                     val existing = savedId
                                     if (existing == null) {
                                         savedId = db.entries().insert(Entry(epochDay = today.toEpochDay(),
-                                            createdAt = System.currentTimeMillis(), type = "journal", title = title, body = body))
+                                            createdAt = System.currentTimeMillis(), type = r.entryType, title = r.entryTitle, body = body))
                                     } else {
                                         db.entries().update(Entry(id = existing, epochDay = today.toEpochDay(),
-                                            createdAt = System.currentTimeMillis(), type = "journal", title = title, body = body))
+                                            createdAt = System.currentTimeMillis(), type = r.entryType, title = r.entryTitle, body = body))
                                     }
                                 }
                             })
                     }
-                    is Route.SeriesDetail -> SeriesScreen(r.series, r.index,
+                    is Route.SeriesDetail -> SeriesScreen(r.series, r.index, entries,
                         onBack = { route = Route.Library },
-                        onWrite = { title, seed -> route = Route.Editor("${r.series.title}, $title", seed) })
+                        onWrite = { dayNumber, dayTitle, prompt ->
+                            route = Route.Editor(dayTitle, if (prompt.isBlank()) "" else prompt + "\n\n",
+                                entryType = "series",
+                                entryTitle = seriesEntryTitle(r.series.title, dayNumber, dayTitle))
+                        })
                     is Route.EntryDetail -> EntryScreen(r.entry,
                         onBack = { route = Route.History },
                         onDelete = { scope.launch { db.entries().delete(r.entry.id) }; route = Route.History })
                 }
             }
+        }
+        importNote?.let { note ->
+            AlertDialog(onDismissRequest = { importNote = null },
+                title = { Text("Import") }, text = { Text(note) },
+                confirmButton = { TextButton(onClick = { importNote = null }) { Text("Done") } })
         }
     }
 }
@@ -359,23 +420,27 @@ private fun statsState(entries: List<Entry>, streak: Int, today: LocalDate): Sta
     val rhythm = (0..6).map { byDay.containsKey(monday.plusDays(it.toLong()).toEpochDay()) }
     val ritualDays = byDay.keys.size
     val breathingSessions = entries.count { it.type == "breathing" }
-    val checkins = entries.count { it.type == "checkin" }
-    fun badge(id: String, label: String, earned: Boolean, icon: BadgeIcon, detail: String) =
-        DayarcBadge(id, label, earned, icon, detail)
+    val meditationMinutes = entries.filter { it.type == "meditation" }
+        .sumOf { it.body.substringBefore(" ").toIntOrNull() ?: 0 }
+    fun iconFor(id: String) = when (id) {
+        "first_week" -> BadgeIcon.FirstWeek
+        "thirty_days" -> BadgeIcon.ThirtyDays
+        "deep_breath" -> BadgeIcon.DeepBreath
+        "gratitude" -> BadgeIcon.Gratitude
+        "early_riser" -> BadgeIcon.EarlyRiser
+        "night_owl" -> BadgeIcon.NightOwl
+        else -> BadgeIcon.Generic
+    }
     return StatsUiState(
         currentStreakDays = streak,
         ritualDays = ritualDays,
-        minutesCalm = breathingSessions * 2,
+        minutesCalm = breathingSessions * 2 + meditationMinutes,
         moodLast14Days = mood14,
         weeklyRhythm = rhythm,
-        badges = listOf(
-            badge("first_week", "First week", streak >= 7, BadgeIcon.FirstWeek, "$streak of 7 days"),
-            badge("thirty_days", "Thirty days", streak >= 30, BadgeIcon.ThirtyDays, "$streak of 30 days"),
-            badge("deep_breath", "Deep breath", breathingSessions >= 5, BadgeIcon.DeepBreath, "$breathingSessions of 5 sessions"),
-            badge("gratitude", "Gratitude", checkins >= 10, BadgeIcon.Gratitude, "$checkins of 10 check-ins"),
-            badge("early_riser", "Early riser", entries.any { it.slot == "MORNING" }, BadgeIcon.EarlyRiser, "Morning check-in"),
-            badge("night_owl", "Night owl", entries.any { it.slot == "EVENING" }, BadgeIcon.NightOwl, "Evening check-in"),
-        ),
+        badges = Badges.progress(entries, today).map {
+            DayarcBadge(it.id, it.label, it.earned, iconFor(it.id), it.progressText)
+        },
+        insights = ReflectionCoach.insights(entries, today).map { it.title to it.body },
     )
 }
 
@@ -427,10 +492,9 @@ private fun BottomBar(current: Route, onSelect: (Route) -> Unit) {
     val tabs: List<Triple<Route, ImageVector, String>> = listOf(
         Triple(Route.Today, DayarcIcons.Calendar, stringResource(R.string.tab_today)),
         Triple(Route.Library, DayarcIcons.Book, stringResource(R.string.tab_library)),
-        Triple(Route.History, DayarcIcons.History, stringResource(R.string.tab_history)),
-        Triple(Route.Inspirations, DayarcIcons.Quote, stringResource(R.string.tab_inspirations))
+        Triple(Route.History, DayarcIcons.History, stringResource(R.string.tab_history))
     )
-    val dark = current == Route.Inspirations
+    val dark = false
     Row(
         Modifier.fillMaxWidth()
             .background(if (dark) PosterDark else MaterialTheme.colorScheme.background)

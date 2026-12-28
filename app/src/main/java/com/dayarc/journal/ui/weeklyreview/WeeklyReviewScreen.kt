@@ -7,14 +7,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -24,7 +23,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,7 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
@@ -90,19 +88,20 @@ data class WeeklyReviewUiState(
 }
 
 /**
- * Weekly review matching design 13. Presented as a dismissible sheet/screen;
+ * Weekly review: headline, arc, mood, quote, one next step.
+ * Presented as a dismissible sheet/screen;
  * the lead owns presentation (Sunday card entry, share intent, series nav).
  *
  * @param serifFamily pass Newsreader; @param sansFamily pass Inter.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WeeklyReviewScreen(
     state: WeeklyReviewUiState,
     onClose: () -> Unit,
     onShareReview: () -> Unit,
     onStartNextSeries: () -> Unit,
-    onNotNow: () -> Unit,
+    // Kept for call-site compatibility; the close icon is the only "not now".
+    @Suppress("UNUSED_PARAMETER") onNotNow: () -> Unit,
     modifier: Modifier = Modifier,
     serifFamily: FontFamily = FontFamily.Serif,
     sansFamily: FontFamily = FontFamily.SansSerif,
@@ -116,27 +115,20 @@ fun WeeklyReviewScreen(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.End,
             ) {
                 Box(
                     modifier = Modifier
+                        .offset(x = 12.dp)
                         .size(48.dp)
                         .clickable(onClick = onClose)
                         .semantics { contentDescription = "Close weekly review" },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("✕", fontFamily = sansFamily, fontSize = 20.sp, color = Ink)
+                    CloseGlyph()
                 }
-                Text(
-                    "Weekly review",
-                    fontFamily = sansFamily, fontSize = 13.sp,
-                    color = Muted, textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.size(48.dp))
             }
 
-            Spacer(Modifier.height(16.dp))
             Text(
                 state.headline,
                 fontFamily = serifFamily, fontSize = 40.sp, lineHeight = 44.sp, color = Ink,
@@ -151,68 +143,52 @@ fun WeeklyReviewScreen(
             WeekArcCard(state, serifFamily, sansFamily)
             Spacer(Modifier.height(16.dp))
             MoodArcCard(state, serifFamily, sansFamily)
-            Spacer(Modifier.height(24.dp))
-
-            Text("Top themes", fontFamily = sansFamily, fontSize = 16.sp, color = Muted)
-            Spacer(Modifier.height(12.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                state.topThemes.forEach { theme ->
-                    Row(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(CardWhite)
-                            .border(1.dp, Hairline, RoundedCornerShape(24.dp))
-                            .semantics {
-                                contentDescription = "${theme.label}, ${theme.count} times"
-                            }
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(theme.label, fontFamily = sansFamily, fontSize = 16.sp, color = Ink)
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            theme.count.toString(),
-                            fontFamily = sansFamily, fontSize = 15.sp, color = Muted,
-                        )
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(24.dp))
-            QuotePoster(state, serifFamily, sansFamily)
             Spacer(Modifier.height(16.dp))
-            NextSeriesCard(state, onStartNextSeries, serifFamily, sansFamily)
-            Spacer(Modifier.height(24.dp))
+            QuotePoster(state, serifFamily, sansFamily)
+            Spacer(Modifier.height(28.dp))
 
-            Button(
-                onClick = onShareReview,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 60.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Clay, contentColor = Color.White,
-                ),
-            ) {
-                Text(
-                    "Share review",
-                    fontFamily = sansFamily, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
-                )
+            if (state.nextSeriesTitle.isNotBlank()) {
+                Button(
+                    onClick = onStartNextSeries,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 60.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Clay, contentColor = Color.White,
+                    ),
+                ) {
+                    Text(
+                        "Start ${state.nextSeriesTitle}",
+                        fontFamily = sansFamily, fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
             }
-            Spacer(Modifier.height(8.dp))
             TextButton(
-                onClick = onNotNow,
+                onClick = onShareReview,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp),
             ) {
-                Text("Not now", fontFamily = sansFamily, fontSize = 17.sp, color = Muted)
+                Text("Share review", fontFamily = sansFamily, fontSize = 17.sp, color = Muted)
             }
         }
+    }
+}
+
+/** Drawn close icon (no glyph, no icon-font dependency). */
+@Composable
+private fun CloseGlyph() {
+    val ink = Ink
+    Canvas(Modifier.size(22.dp)) {
+        val stroke = 2.2.dp.toPx()
+        drawLine(ink, Offset(size.width * 0.15f, size.height * 0.15f),
+            Offset(size.width * 0.85f, size.height * 0.85f), stroke, StrokeCap.Round)
+        drawLine(ink, Offset(size.width * 0.85f, size.height * 0.15f),
+            Offset(size.width * 0.15f, size.height * 0.85f), stroke, StrokeCap.Round)
     }
 }
 
@@ -492,33 +468,3 @@ private fun QuotePoster(
     }
 }
 
-@Composable
-private fun NextSeriesCard(
-    state: WeeklyReviewUiState,
-    onStartNextSeries: () -> Unit,
-    serifFamily: FontFamily,
-    sansFamily: FontFamily,
-) {
-    ReviewCard {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text("Next week", fontFamily = sansFamily, fontSize = 15.sp, color = Muted)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    state.nextSeriesTitle,
-                    fontFamily = serifFamily, fontSize = 24.sp, color = Ink,
-                )
-            }
-            OutlinedButton(
-                onClick = onStartNextSeries,
-                modifier = Modifier.heightIn(min = 48.dp),
-                shape = RoundedCornerShape(24.dp),
-            ) {
-                Text("Start", fontFamily = sansFamily, fontSize = 16.sp, color = Ink)
-            }
-        }
-    }
-}

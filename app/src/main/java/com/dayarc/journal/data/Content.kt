@@ -7,8 +7,9 @@ import java.time.LocalDate
 
 data class Prompt(val id: String, val theme: String, val text: String, val followUp: String)
 // Everything in Dayarc is free and open: no premium flags, no locked days.
+data class SeriesDay(val title: String, val prompt: String)
 data class Series(val id: String, val title: String, val promise: String, val days: Int,
-                  val arc: List<String>)
+                  val arc: List<SeriesDay>)
 data class Quote(
     val id: String, val text: String, val author: String, val source: String, val tag: String,
     /** true = modern paraphrase; UI must show "after Author", never as verbatim. */
@@ -36,6 +37,7 @@ class ContentPack(
     val series: List<Series>,
     val quotes: List<Quote>,
     val breathingPatterns: List<BreathingPattern>,
+    val checkInQuestions: List<CheckInQuestion> = emptyList(),
 ) {
     fun promptFor(date: LocalDate): Prompt = prompts[DaySeed.indexFor(date, prompts.size, salt = 11L)]
     fun affirmationFor(date: LocalDate): String = affirmations[DaySeed.indexFor(date, affirmations.size, salt = 23L)]
@@ -57,7 +59,7 @@ class ContentPack(
                 if (o is JSONObject) o.optString("text") else o.toString()
             }.filter { it.isNotBlank() }
             val series = root.getJSONArray("series").mapObjects { o ->
-                val arc = o.optJSONArray("arc")?.mapObjects { it.optString("title") } ?: emptyList()
+                val arc = o.optJSONArray("arc")?.mapObjects { SeriesDay(it.optString("title"), it.optString("prompt")) } ?: emptyList()
                 Series(o.getString("id"), o.getString("title"), o.optString("promise"),
                     o.optInt("days", arc.size), arc)
             }
@@ -79,7 +81,7 @@ class ContentPack(
                     o.optString("caution"),
                 )
             }
-            return ContentPack(prompts, affirmations, series, quotes, breathing)
+            return ContentPack(prompts, affirmations, series, quotes, breathing, parseCheckInQuestions(root))
         }
     }
 }

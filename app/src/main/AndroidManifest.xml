@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Dayarc core promise: NO internet permission. Journal never leaves the phone. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Voice dictation (optional, on-device first). Still NO internet permission. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- Reminders (v0.2): notifications + boot re-arm + exact alarms (degrades to inexact if not granted). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

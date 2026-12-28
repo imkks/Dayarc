@@ -12,8 +12,8 @@ android {
         applicationId = "com.dayarc.journal"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.2.4"
+        versionCode = 10
+        versionName = "0.3.3"
     }
     // Stable debug signing: if dayarc-debug.keystore sits at the repo root, every
     // local build shares one identity so updates install over previous builds.

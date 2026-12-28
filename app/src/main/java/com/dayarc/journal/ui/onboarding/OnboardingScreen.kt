@@ -3,8 +3,6 @@ package com.dayarc.journal.ui.onboarding
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -28,10 +25,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -83,22 +76,22 @@ enum class OnboardingGoal(val id: String, val label: String) {
 }
 
 /**
- * Two-step onboarding matching designs 07 (welcome + language) and
- * 08 (questions). State is hoisted: the caller owns [selectedLanguageCode]
- * and [selectedGoals]; this composable only owns the current step.
+ * One-screen onboarding: arc mark, headline, language, Continue.
+ * Goals are no longer asked; [selectedGoals]/[onGoalToggled] stay in the
+ * signature for call-site compatibility and are never invoked.
  *
  * @param serifFamily pass the app's Newsreader family; defaults to platform serif.
  * @param sansFamily pass the app's Inter family; defaults to platform sans.
- * @param onFinish called from the final Continue with the chosen values
- *   already reported through the change callbacks.
- * @param onSkip dignified, equal-weight skip from either step (PRD §8.1).
+ * @param onFinish called from Continue with the language already reported
+ *   through [onLanguageSelected].
+ * @param onSkip dignified, equal-weight skip (PRD \u00a78.1).
  */
 @Composable
 fun OnboardingScreen(
     selectedLanguageCode: String,
     onLanguageSelected: (OnboardingLanguage) -> Unit,
-    selectedGoals: Set<OnboardingGoal>,
-    onGoalToggled: (OnboardingGoal, Boolean) -> Unit,
+    @Suppress("UNUSED_PARAMETER") selectedGoals: Set<OnboardingGoal>,
+    @Suppress("UNUSED_PARAMETER") onGoalToggled: (OnboardingGoal, Boolean) -> Unit,
     onFinish: () -> Unit,
     onSkip: () -> Unit,
     modifier: Modifier = Modifier,
@@ -106,310 +99,72 @@ fun OnboardingScreen(
     serifFamily: FontFamily = FontFamily.Serif,
     sansFamily: FontFamily = FontFamily.SansSerif,
 ) {
-    var step by rememberSaveable { mutableIntStateOf(0) } // 0 = language, 1 = goals
     Surface(modifier = modifier.fillMaxSize(), color = Paper) {
-        if (step == 0) {
-            WelcomeLanguageStep(
-                languages = languages,
-                selectedLanguageCode = selectedLanguageCode,
-                onLanguageSelected = onLanguageSelected,
-                onContinue = { step = 1 },
-                onSkip = onSkip,
-                serifFamily = serifFamily,
-                sansFamily = sansFamily,
-            )
-        } else {
-            GoalsStep(
-                selectedGoals = selectedGoals,
-                onGoalToggled = onGoalToggled,
-                onBack = { step = 0 },
-                onContinue = onFinish,
-                onSkip = onSkip,
-                serifFamily = serifFamily,
-                sansFamily = sansFamily,
-            )
-        }
-    }
-}
-
-@Composable
-private fun WelcomeLanguageStep(
-    languages: List<OnboardingLanguage>,
-    selectedLanguageCode: String,
-    onLanguageSelected: (OnboardingLanguage) -> Unit,
-    onContinue: () -> Unit,
-    onSkip: () -> Unit,
-    serifFamily: FontFamily,
-    sansFamily: FontFamily,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(Modifier.height(24.dp))
-        DayArcMark(Modifier.size(width = 96.dp, height = 48.dp))
-        Spacer(Modifier.height(16.dp))
-        Text(
-            "Dayarc",
-            fontFamily = serifFamily, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold,
-            color = Ink,
-        )
-        Spacer(Modifier.height(32.dp))
-        Text(
-            "The still point of your day",
-            fontFamily = serifFamily, fontSize = 32.sp, lineHeight = 36.sp,
-            color = Ink, textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(
-            "A three-minute ritual, morning to evening",
-            fontFamily = sansFamily, fontSize = 17.sp, lineHeight = 24.sp,
-            color = Muted, textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(32.dp))
-
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(CardWhite)
-                .border(1.dp, Hairline, RoundedCornerShape(20.dp)),
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            languages.forEachIndexed { index, language ->
-                val selected = language.code == selectedLanguageCode
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .selectable(
-                            selected = selected,
-                            role = Role.RadioButton,
-                            onClick = { onLanguageSelected(language) },
-                        )
-                        .semantics {
-                            contentDescription =
-                                "${language.nativeName}${if (selected) ", selected" else ""}"
-                        }
-                        .padding(horizontal = 20.dp, vertical = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        language.nativeName,
-                        fontFamily = sansFamily, fontSize = 18.sp, color = Ink,
-                        modifier = Modifier.weight(1f),
-                    )
-                    SelectionDot(selected = selected)
-                }
-                if (index < languages.lastIndex) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(1.dp)
-                            .background(Hairline),
-                    )
-                }
-            }
-        }
-
-        Spacer(Modifier.height(32.dp))
-        PrimaryButton(text = "Continue", sansFamily = sansFamily, onClick = onContinue)
-        Spacer(Modifier.height(8.dp))
-        TextButton(onClick = onSkip, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Skip for now", fontFamily = sansFamily, fontSize = 16.sp, color = Muted)
-        }
-        Text(
-            "Your journal stays on this phone",
-            fontFamily = sansFamily, fontSize = 14.sp, lineHeight = 20.sp,
-            color = Muted, textAlign = TextAlign.Center,
-        )
-    }
-}
-
-@Composable
-private fun GoalsStep(
-    selectedGoals: Set<OnboardingGoal>,
-    onGoalToggled: (OnboardingGoal, Boolean) -> Unit,
-    onBack: () -> Unit,
-    onContinue: () -> Unit,
-    onSkip: () -> Unit,
-    serifFamily: FontFamily,
-    sansFamily: FontFamily,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 16.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clickable(onClick = onBack)
-                    .semantics { contentDescription = "Back" },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("‹", fontFamily = sansFamily, fontSize = 30.sp, color = Ink)
-            }
-            // Progress: step 2 of 2 in this module (language was step 1).
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 24.dp)
-                    .height(4.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(Hairline)
-                    .semantics { contentDescription = "Step 2 of 2" },
-            ) {
-                Box(
-                    Modifier
-                        .fillMaxWidth(1f)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(Clay),
-                )
-            }
-            TextButton(onClick = onSkip, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.common_skip), fontFamily = sansFamily, fontSize = 17.sp, color = Muted)
-            }
-        }
-
-        Spacer(Modifier.height(24.dp))
-        Text(
-            "What brings you here?",
-            fontFamily = serifFamily, fontSize = 36.sp, lineHeight = 40.sp, color = Ink,
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(
-            "Choose any that fit. You can change this later.",
-            fontFamily = sansFamily, fontSize = 17.sp, lineHeight = 24.sp, color = Muted,
-        )
-        Spacer(Modifier.height(24.dp))
-
-        val goals = OnboardingGoal.entries
-        goals.chunked(2).forEach { rowGoals ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                rowGoals.forEach { goal ->
-                    GoalCard(
-                        goal = goal,
-                        selected = goal in selectedGoals,
-                        onToggle = { checked -> onGoalToggled(goal, checked) },
-                        sansFamily = sansFamily,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                if (rowGoals.size == 1) Spacer(Modifier.weight(1f))
-            }
-            Spacer(Modifier.height(16.dp))
-        }
-
-        Spacer(Modifier.height(32.dp))
-        PrimaryButton(text = "Continue", sansFamily = sansFamily, onClick = onContinue)
-    }
-}
-
-@Composable
-private fun GoalCard(
-    goal: OnboardingGoal,
-    selected: Boolean,
-    onToggle: (Boolean) -> Unit,
-    sansFamily: FontFamily,
-    modifier: Modifier = Modifier,
-) {
-    val shape = RoundedCornerShape(20.dp)
-    Column(
-        modifier = modifier
-            .heightIn(min = 128.dp)
-            .clip(shape)
-            .background(if (selected) Color(0xFFF3EDE2) else CardWhite)
-            .border(
-                width = if (selected) 2.dp else 1.dp,
-                color = if (selected) Ink else Hairline,
-                shape = shape,
+            Spacer(Modifier.height(40.dp))
+            DayArcMark(Modifier.size(width = 96.dp, height = 48.dp))
+            Spacer(Modifier.height(32.dp))
+            Text(
+                "The still point of your day",
+                fontFamily = serifFamily, fontSize = 32.sp, lineHeight = 36.sp,
+                color = Ink, textAlign = TextAlign.Center,
             )
-            .toggleable(value = selected, role = Role.Checkbox, onValueChange = onToggle)
-            .semantics {
-                contentDescription = "${goal.label}${if (selected) ", selected" else ""}"
-            }
-            .padding(16.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
-    ) {
-        GoalGlyph(goal = goal, tint = if (selected) Ink else Muted)
-        Spacer(Modifier.height(28.dp))
-        Text(
-            goal.label,
-            fontFamily = sansFamily, fontSize = 17.sp, lineHeight = 22.sp, color = Ink,
-        )
-    }
-}
+            Spacer(Modifier.height(40.dp))
 
-/** Minimal line glyphs drawn on Canvas — no icon-font dependency. */
-@Composable
-private fun GoalGlyph(goal: OnboardingGoal, tint: Color) {
-    Canvas(Modifier.size(28.dp)) {
-        val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
-        val w = size.width
-        val h = size.height
-        when (goal) {
-            OnboardingGoal.CalmMind -> { // seated figure: head + crossed base
-                drawCircle(tint, radius = w * 0.10f, center = Offset(w / 2, h * 0.22f))
-                drawLine(tint, Offset(w / 2, h * 0.38f), Offset(w / 2, h * 0.68f), stroke.width, StrokeCap.Round)
-                drawLine(tint, Offset(w * 0.18f, h * 0.88f), Offset(w * 0.82f, h * 0.88f), stroke.width, StrokeCap.Round)
-                drawLine(tint, Offset(w * 0.30f, h * 0.68f), Offset(w * 0.18f, h * 0.88f), stroke.width, StrokeCap.Round)
-                drawLine(tint, Offset(w * 0.70f, h * 0.68f), Offset(w * 0.82f, h * 0.88f), stroke.width, StrokeCap.Round)
-            }
-            OnboardingGoal.BuildRoutine -> { // calendar
-                drawRect(tint, Offset(w * 0.12f, h * 0.18f), androidx.compose.ui.geometry.Size(w * 0.76f, h * 0.70f), style = stroke)
-                drawLine(tint, Offset(w * 0.12f, h * 0.38f), Offset(w * 0.88f, h * 0.38f), stroke.width, StrokeCap.Round)
-                drawLine(tint, Offset(w * 0.32f, h * 0.08f), Offset(w * 0.32f, h * 0.26f), stroke.width, StrokeCap.Round)
-                drawLine(tint, Offset(w * 0.68f, h * 0.08f), Offset(w * 0.68f, h * 0.26f), stroke.width, StrokeCap.Round)
-            }
-            OnboardingGoal.SleepBetter -> { // crescent moon
-                val path = Path().apply {
-                    moveTo(w * 0.78f, h * 0.12f)
-                    cubicTo(w * 0.40f, h * 0.20f, w * 0.16f, h * 0.48f, w * 0.24f, h * 0.74f)
-                    cubicTo(w * 0.30f, h * 0.94f, w * 0.58f, h * 1.0f, w * 0.82f, h * 0.86f)
-                    cubicTo(w * 0.58f, h * 0.82f, w * 0.44f, h * 0.64f, w * 0.48f, h * 0.42f)
-                    cubicTo(w * 0.52f, h * 0.24f, w * 0.64f, h * 0.14f, w * 0.78f, h * 0.12f)
-                    close()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(CardWhite)
+                    .border(1.dp, Hairline, RoundedCornerShape(20.dp)),
+            ) {
+                languages.forEachIndexed { index, language ->
+                    val selected = language.code == selectedLanguageCode
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = { onLanguageSelected(language) },
+                            )
+                            .semantics {
+                                contentDescription =
+                                    "${language.nativeName}${if (selected) ", selected" else ""}"
+                            }
+                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            language.nativeName,
+                            fontFamily = sansFamily, fontSize = 18.sp, color = Ink,
+                            modifier = Modifier.weight(1f),
+                        )
+                        SelectionDot(selected = selected)
+                    }
+                    if (index < languages.lastIndex) {
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(Hairline),
+                        )
+                    }
                 }
-                drawPath(path, tint, style = stroke)
             }
-            OnboardingGoal.ThinkClearly -> { // light bulb
-                drawCircle(tint, radius = w * 0.30f, center = Offset(w / 2, h * 0.40f), style = stroke)
-                drawLine(tint, Offset(w * 0.38f, h * 0.78f), Offset(w * 0.62f, h * 0.78f), stroke.width, StrokeCap.Round)
-                drawLine(tint, Offset(w * 0.42f, h * 0.92f), Offset(w * 0.58f, h * 0.92f), stroke.width, StrokeCap.Round)
-            }
-            OnboardingGoal.Gratitude -> { // heart
-                val path = Path().apply {
-                    moveTo(w / 2, h * 0.88f)
-                    cubicTo(w * 0.08f, h * 0.58f, w * 0.10f, h * 0.22f, w * 0.32f, h * 0.16f)
-                    cubicTo(w * 0.44f, h * 0.13f, w / 2, h * 0.22f, w / 2, h * 0.30f)
-                    cubicTo(w / 2, h * 0.22f, w * 0.56f, h * 0.13f, w * 0.68f, h * 0.16f)
-                    cubicTo(w * 0.90f, h * 0.22f, w * 0.92f, h * 0.58f, w / 2, h * 0.88f)
-                    close()
-                }
-                drawPath(path, tint, style = stroke)
-            }
-            OnboardingGoal.HardSeason -> { // mountains
-                val path = Path().apply {
-                    moveTo(w * 0.06f, h * 0.82f)
-                    lineTo(w * 0.38f, h * 0.34f)
-                    lineTo(w * 0.56f, h * 0.58f)
-                    lineTo(w * 0.70f, h * 0.42f)
-                    lineTo(w * 0.94f, h * 0.82f)
-                    close()
-                }
-                drawPath(path, tint, style = stroke)
+
+            Spacer(Modifier.height(32.dp))
+            PrimaryButton(text = "Continue", sansFamily = sansFamily, onClick = onFinish)
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = onSkip, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.common_skip), fontFamily = sansFamily, fontSize = 16.sp, color = Muted)
             }
         }
     }
